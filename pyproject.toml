@@ -84,6 +84,9 @@ Changelog = "https://github.com/176Anjali/CodeInArchitectureOut/releases"
 [tool.hatch.version]
 path = "archilens/__init__.py"
 
+[tool.hatch.build.targets.wheel]
+packages = ["archilens"]
+
 [tool.ruff]
 target-version = "py310"
 line-length = 120
