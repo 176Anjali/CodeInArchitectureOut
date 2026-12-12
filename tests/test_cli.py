@@ -364,7 +364,7 @@ class TestStdoutHygiene:
         base = ArchSnapshot(project_name="T", git_ref="base")
         head = ArchSnapshot(project_name="T", git_ref="head")
         long_row = "| edge | [+] added | New dependency: " + "module:some/very/long/path " * 8 + "| info |"
-        report = "## ArchiLens: Architecture Diff\n\n" + long_row
+        report = "## CodeInArchitectureOut: Architecture Diff\n\n" + long_row
 
         with patch("archilens.analyzers.git_utils.resolve_ref", return_value="abc1234def5"),\
              patch("archilens.analyzers.git_utils.checkout_ref") as mock_ctx, \

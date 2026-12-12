@@ -25,7 +25,7 @@ from archilens.analyzers.git_utils import _extract_tree
 from archilens.analyzers.resolution import _GO_MODULE
 from archilens.analyzers.treesitter import DYNAMIC_IMPORT
 from archilens.cli import main
-from archilens.config import ArchiLensConfig, _parse_config
+from archilens.config import CodeInArchitectureOutConfig, _parse_config
 from archilens.generators.diff_report import REPORT_MARKER, _ai_text, format_diff_as_markdown
 from archilens.generators.mermaid import _member_text, _sequence_text, escape_label, generate_system_context
 from archilens.generators.plantuml import PlantUMLGenerator, _text
@@ -99,7 +99,7 @@ class TestContainment:
         except (OSError, NotImplementedError):
             pytest.skip("this account cannot create symbolic links")
         assert not inside(repo / "app" / "main.py", repo) and inside(repo / "app" / "real.py", repo)
-        files, _ = discover_files(repo, ArchiLensConfig())
+        files, _ = discover_files(repo, CodeInArchitectureOutConfig())
         assert [f.relative_path for f in files] == ["app/real.py"]
 
     def test_the_config_cannot_send_diagrams_outside_the_repository(self, tmp_path):
@@ -174,7 +174,7 @@ class TestHostileNames:
         (tmp_path / "app" / "ok.py").write_text("x = 1\n", encoding="utf-8")
         with contextlib.suppress(OSError):  # Windows refuses the name; the filter is unit-tested above
             (tmp_path / "app" / "bad\nname.py").write_text("x = 1\n", encoding="utf-8")
-        files, _ = discover_files(tmp_path, ArchiLensConfig())
+        files, _ = discover_files(tmp_path, CodeInArchitectureOutConfig())
         assert [f.relative_path for f in files] == ["app/ok.py"]
 
     def test_config_names_are_one_line(self):
@@ -200,7 +200,7 @@ class TestHostileNames:
         klass = _class("K", "app/x\n!include /etc/passwd\n.py")
         module.children = [klass.id]
         snap = ArchSnapshot(project_name="p\n!include /etc/passwd", git_ref="HEAD", nodes=[module, klass])
-        config = ArchiLensConfig()
+        config = CodeInArchitectureOutConfig()
         generator = PlantUMLGenerator(config)
         for output in (generator.component_detail(snap, module.id), generator.system_context(snap), generator.module_architecture(snap)):
             assert output is not None
@@ -214,7 +214,7 @@ class TestHostileNames:
 
     def test_a_heading_cannot_open_a_block_of_its_own(self):
         snap = ArchSnapshot(project_name="Shop\n```mermaid\nflowchart LR\n  ATTACKER[owned]\n```", git_ref="HEAD", nodes=[_module()])
-        config = ArchiLensConfig()
+        config = CodeInArchitectureOutConfig()
         config.project_name = snap.project_name
         markdown = generate_system_context(snap, config)
         first_block = markdown.split("```mermaid\n", 1)[1].split("```", 1)[0]
@@ -255,7 +255,7 @@ class TestPullRequestComment:
     def test_every_report_ends_with_the_hidden_marker(self):
         snap = ArchSnapshot(project_name="p", git_ref="a", nodes=[_module()])
         report = format_diff_as_markdown(compute_diff(snap, snap))
-        assert report.startswith("## ArchiLens: Architecture Diff")
+        assert report.startswith("## CodeInArchitectureOut: Architecture Diff")
         assert report.rstrip().endswith(REPORT_MARKER)
 
     def test_the_action_only_updates_a_comment_its_own_token_wrote(self):
@@ -316,7 +316,7 @@ class TestRulesFileChangedByThePullRequest:
         _commit(repo, {".archilens.yml": "ci:\n  rules: []\n", "app/ui/page.py": "from app.db.store import Store\n"}, "head")
         result = CliRunner().invoke(main, ["diff", "--repo", str(repo), "--base", "base", "--head", "HEAD"])
         assert result.exit_code == 0  # nothing can stop the check passing: the rule is gone
-        report = result.output[result.output.index("## ArchiLens") :]
+        report = result.output[result.output.index("## CodeInArchitectureOut") :]
         notice = next(line for line in report.splitlines() if ".archilens.yml` differs" in line)
         assert notice.startswith("> **`.archilens.yml` differs between `base` and `HEAD`.**")
         assert "review its change first" in notice
@@ -365,7 +365,7 @@ class TestViewer:
     def test_refresh_needs_a_post_with_the_viewers_header(self, viewer):
         assert viewer.get("/api/refresh").status_code == 405  # an <img> on another site sends a GET
         assert viewer.post("/api/refresh").status_code == 403  # and a form sends a bare POST
-        response = viewer.post("/api/refresh", headers={"X-ArchiLens": "refresh"})
+        response = viewer.post("/api/refresh", headers={"X-CodeInArchitectureOut": "refresh"})
         assert response.status_code == 200 and response.get_json() == {"status": "cache cleared"}
 
     def test_scripts_are_pinned_with_integrity_hashes(self, viewer):

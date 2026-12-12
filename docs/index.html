@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ArchiLens — Architecture diagrams, drift detection and AI review for Git repositories</title>
-  <meta name="description" content="ArchiLens reads your Git repository with Tree-sitter, draws C4-style architecture diagrams from system context down to process flows, checks architecture rules, and posts an architecture diff with an optional AI review on every pull request.">
+  <title>CodeInArchitectureOut — Architecture diagrams, drift detection and AI review for Git repositories</title>
+  <meta name="description" content="CodeInArchitectureOut reads your Git repository with Tree-sitter, draws C4-style architecture diagrams from system context down to process flows, checks architecture rules, and posts an architecture diff with an optional AI review on every pull request.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="ArchiLens — see your architecture, keep it that way">
+  <meta property="og:title" content="CodeInArchitectureOut — see your architecture, keep it that way">
   <meta property="og:description" content="Layered architecture diagrams, rules in CI and an AI review on every pull request, straight from your Git repository.">
   <meta property="og:image" content="https://saurabh-oss.github.io/archilens/og.png">
   <meta property="og:url" content="https://saurabh-oss.github.io/archilens/">
@@ -457,7 +457,7 @@
 
 <nav id="nav">
   <div class="container">
-    <a class="logo" href="#top"><span class="hex">⬡</span> ArchiLens <span class="pill" style="margin-left:6px"><span class="dot"></span> v0.19.1</span></a>
+    <a class="logo" href="#top"><span class="hex">⬡</span> CodeInArchitectureOut <span class="pill" style="margin-left:6px"><span class="dot"></span> v0.19.1</span></a>
     <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">☰</button>
     <div class="nav-links" id="navLinks">
       <a href="#how">How it works</a>
@@ -483,7 +483,7 @@
         <span class="eyebrow reveal">Open source · MIT · Runs on your machine</span>
         <h1 class="reveal" style="--i:1">See your architecture.<br><span class="grad-text">Keep it that way.</span></h1>
         <p class="lead reveal" style="--i:2">
-          ArchiLens reads your Git repository with Tree-sitter, draws C4-style diagrams from system context
+          CodeInArchitectureOut reads your Git repository with Tree-sitter, draws C4-style diagrams from system context
           down to process flows, checks the rules you declare, and posts an architecture diff — with an
           optional AI review — on every pull request.
         </p>
@@ -510,7 +510,7 @@
             <div class="plane p0" data-level="0" role="img" aria-label="L0 system context">
               <span class="plane-tag">L0 · SYSTEM</span>
               <svg viewBox="0 0 440 300" aria-hidden="true">
-                <rect class="box hi" x="160" y="118" width="120" height="56" rx="10"/><text x="220" y="151" text-anchor="middle" font-weight="700">ArchiLens</text>
+                <rect class="box hi" x="160" y="118" width="120" height="56" rx="10"/><text x="220" y="151" text-anchor="middle" font-weight="700">CodeInArchitectureOut</text>
                 <rect class="box" x="30" y="44" width="110" height="40" rx="8"/><text x="85" y="69" text-anchor="middle">Git repository</text>
                 <rect class="box" x="300" y="44" width="110" height="40" rx="8"/><text x="355" y="69" text-anchor="middle">Anthropic API</text>
                 <rect class="box" x="165" y="228" width="110" height="40" rx="8"/><text x="220" y="253" text-anchor="middle">MCP clients</text>
@@ -644,7 +644,7 @@
     <div class="reveal">
       <span class="eyebrow">Four levels · C4-inspired</span>
       <h2 class="title">Zoom from the system to a single call. <span class="grad-text">Like a map.</span></h2>
-      <p class="lead">Scroll to dive. These are the real diagrams ArchiLens generated of <em>itself</em> — nothing hand-drawn. On L1, line width shows how many imports a dependency carries.</p>
+      <p class="lead">Scroll to dive. These are the real diagrams CodeInArchitectureOut generated of <em>itself</em> — nothing hand-drawn. On L1, line width shows how many imports a dependency carries.</p>
     </div>
 
     <div class="levels-layout">
@@ -664,7 +664,7 @@
               <button class="tab" role="tab" data-level="2">L2</button>
               <button class="tab" role="tab" data-level="3">L3</button>
             </div>
-            <span class="stage-note"><i class="rec"></i> real output · ArchiLens on ArchiLens
+            <span class="stage-note"><i class="rec"></i> real output · CodeInArchitectureOut on CodeInArchitectureOut
               <span class="zoom" id="zoom" role="group" aria-label="Zoom"><button class="on" data-zoom="fit">Fit</button><button data-zoom="actual">1:1</button></span></span>
           </div>
           <div class="stage-view" id="stageView">
@@ -704,7 +704,7 @@
         <div class="frame-scene">
           <div class="frame" id="frame">
             <div class="frame-bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span class="url">github.com/saurabh-oss/archilens/pull/23</span></div>
-            <img src="images/pr-comment-ai-review.png" width="1712" height="1846" loading="lazy" alt="ArchiLens comment on pull request 23: an AI summary of the architectural change, three points worth a look, and a diagram of the changed modules and dependencies">
+            <img src="images/pr-comment-ai-review.png" width="1712" height="1846" loading="lazy" alt="CodeInArchitectureOut comment on pull request 23: an AI summary of the architectural change, three points worth a look, and a diagram of the changed modules and dependencies">
           </div>
         </div>
         <div class="frame-links">
@@ -733,7 +733,7 @@
           <p>Impact summary, points worth a look, a one-line description of each new module, and the process flow of any entry point the PR adds. Anthropic by default; other providers through LiteLLM.</p>
           <span class="tag">enable-ai: "true"</span>
         </div>
-        <div class="shot"><img src="images/pr-comment-full.png" width="1712" height="2580" loading="lazy" alt="A full ArchiLens pull request comment"></div>
+        <div class="shot"><img src="images/pr-comment-full.png" width="1712" height="2580" loading="lazy" alt="A full CodeInArchitectureOut pull request comment"></div>
       </div>
 
       <div class="card tilt reveal" style="--i:1">
@@ -810,7 +810,7 @@
     <div class="reveal">
       <span class="eyebrow">Get started</span>
       <h2 class="title">Two minutes to your first diagram. <span class="grad-text">Five to your first PR comment.</span></h2>
-      <p class="lead">No sign-up. Without an API key, ArchiLens runs the full static analysis and skips the AI steps.</p>
+      <p class="lead">No sign-up. Without an API key, CodeInArchitectureOut runs the full static analysis and skips the AI steps.</p>
     </div>
 
     <div class="install-layout">
@@ -878,7 +878,7 @@
   <div class="container">
     <div class="cta reveal">
       <h2>Stop drawing diagrams.<br>Start checking them.</h2>
-      <p>ArchiLens is free, MIT-licensed, and runs entirely on your machine or your CI. Your code never leaves them unless you turn the AI on with your own key.</p>
+      <p>CodeInArchitectureOut is free, MIT-licensed, and runs entirely on your machine or your CI. Your code never leaves them unless you turn the AI on with your own key.</p>
       <div class="cta-actions">
         <a class="btn btn-primary" href="https://github.com/saurabh-oss/archilens">★ Star on GitHub</a>
         <a class="btn btn-ghost" href="https://github.com/marketplace/actions/archilens-architecture-analysis">Open on the Marketplace</a>
@@ -892,7 +892,7 @@
 
 <footer>
   <div class="container">
-    <div><span style="color:var(--blue)">⬡</span> ArchiLens · MIT License · built with Claude</div>
+    <div><span style="color:var(--blue)">⬡</span> CodeInArchitectureOut · MIT License · built with Claude</div>
     <div>
       <a href="architecture.html">How it's built</a>
       <a href="https://github.com/saurabh-oss/archilens">GitHub</a>
@@ -1019,7 +1019,7 @@
   const term = $('#term');
   const SESSION = [
     ['cmd', '<span class="t-prompt">$</span> <span class="t-cmd">archilens analyze</span> <span class="t-flag">--repo</span> <span class="t-arg">.</span>'],
-    ['out', '  Analyzing: <span class="t-hi">ArchiLens</span>'],
+    ['out', '  Analyzing: <span class="t-hi">CodeInArchitectureOut</span>'],
     ['out', '  Stage 2: Discovering source files...'],
     ['out', '    Found <span class="t-hi">51</span> source files across <span class="t-hi">13</span> modules'],
     ['out', '  Stage 3: Analyzing dependencies...'],
@@ -1089,7 +1089,7 @@
 `flowchart TB
     classDef system fill:#1168bd,stroke:#5aa0e6,color:#fff
     classDef external fill:#64748b,stroke:#94a3b8,color:#fff
-    SYSTEM["ArchiLens"]:::system
+    SYSTEM["CodeInArchitectureOut"]:::system
     Git_repository["Git repository<br/><small>Analysed working tree and refs</small>"]:::external
     SYSTEM --> Git_repository
     Anthropic_API["Anthropic API<br/><small>Optional AI enrichment</small>"]:::external
@@ -1099,9 +1099,9 @@
 `flowchart LR
     classDef module fill:#1168bd,stroke:#5aa0e6,color:#fff
     subgraph Core["Core"]
-        module_archilens["Archilens<br/><small>Top-level Archilens package whose CLI entry point exposes…</small>"]:::module
-        module_archilens_config["Config<br/><small>Defines typed configuration dataclasses for ArchiLens…</small>"]:::module
-        module_archilens_engine["Engine<br/><small>Orchestrates the end-to-end ArchiLens workflow by…</small>"]:::module
+        module_archilens["CodeInArchitectureOut<br/><small>Top-level CodeInArchitectureOut package whose CLI entry point exposes…</small>"]:::module
+        module_archilens_config["Config<br/><small>Defines typed configuration dataclasses for CodeInArchitectureOut…</small>"]:::module
+        module_archilens_engine["Engine<br/><small>Orchestrates the end-to-end CodeInArchitectureOut workflow by…</small>"]:::module
         module_archilens_models["Models<br/><small>Defines the core Pydantic data models and enums for…</small>"]:::module
         module_archilens_rules["Rules<br/><small>Evaluates configured CI architecture rules against an…</small>"]:::module
         module_archilens_utils["Utils<br/><small>Provides shared helper utilities for the archilens…</small>"]:::module

@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import re
 
-from archilens.config import ArchiLensConfig
+from archilens.config import CodeInArchitectureOutConfig
 from archilens.generators.base import omitted_note, select_l1_edges, stroke_width
 from archilens.generators.d2 import D2Generator
 from archilens.generators.mermaid import generate_module_architecture
@@ -88,7 +88,7 @@ class TestMermaid:
     def test_limit_comes_from_the_config(self):
         from archilens.generators.mermaid import MermaidGenerator
 
-        config = ArchiLensConfig()
+        config = CodeInArchitectureOutConfig()
         config.diagrams.l1_max_edges = 0
         out = MermaidGenerator(config).module_architecture(_snapshot(_dense()))
         assert "Showing" not in out
@@ -97,8 +97,8 @@ class TestMermaid:
 class TestOtherFormats:
     def test_d2_and_plantuml_use_widths_and_the_same_selection(self):
         snap = _snapshot(_dense())
-        d2 = D2Generator(ArchiLensConfig()).module_architecture(snap)
-        puml = PlantUMLGenerator(ArchiLensConfig()).module_architecture(snap)
+        d2 = D2Generator(CodeInArchitectureOutConfig()).module_architecture(snap)
+        puml = PlantUMLGenerator(CodeInArchitectureOutConfig()).module_architecture(snap)
         # D2 rejects fractional widths ("expected stroke-width to be a number between 0 and 15").
         assert len(re.findall(r"^\S+ -> \S+: \{style\.stroke-width: [1-4]\}$", d2, flags=re.MULTILINE)) == 40
         assert len(re.findall(r"^\S+ -\[thickness=\d\]-> \S+$", puml, flags=re.MULTILINE)) == 40

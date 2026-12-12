@@ -1,5 +1,5 @@
 """
-ArchiLens MCP server — exposes architecture knowledge to AI coding agents.
+CodeInArchitectureOut MCP server — exposes architecture knowledge to AI coding agents.
 
 Four tools:
   get_module_context       — What owns this file? What are its dependencies?
@@ -37,7 +37,7 @@ from archilens.models import EdgeType, NodeType
 if TYPE_CHECKING:
     from mcp.server.fastmcp import FastMCP
 
-    from archilens.config import ArchiLensConfig, CIRule
+    from archilens.config import CodeInArchitectureOutConfig, CIRule
     from archilens.models import ArchNode, ArchSnapshot
 
 logger = logging.getLogger(__name__)
@@ -45,7 +45,7 @@ logger = logging.getLogger(__name__)
 # Module-level state populated by init_server() before the server starts.
 _repo_path: Path | None = None
 _snapshot: ArchSnapshot | None = None
-_config: ArchiLensConfig | None = None
+_config: CodeInArchitectureOutConfig | None = None
 _loaded_key: str | None = None  # _state_key() the current _snapshot was built for
 
 
@@ -91,7 +91,7 @@ def _worktree_fingerprint(repo_path: Path) -> str:
 
 def _archilens_version() -> str:
     """
-    Installed ArchiLens version, from package metadata. (Importing ``archilens.__version__``
+    Installed CodeInArchitectureOut version, from package metadata. (Importing ``archilens.__version__``
     would make this package depend on the top-level CLI module, which depends on it.)
     """
     try:
@@ -103,7 +103,7 @@ def _archilens_version() -> str:
 def _state_key(repo_path: Path) -> tuple[str, bool]:
     """
     Identify everything the snapshot depends on: HEAD, uncommitted edits, the
-    .archilens.yml contents and the ArchiLens version (an upgrade can change the
+    .archilens.yml contents and the CodeInArchitectureOut version (an upgrade can change the
     analysis for the same commit). Returns (key, worktree_is_clean).
     """
     config_hash = hashlib.sha1()
@@ -121,12 +121,12 @@ def _ensure_loaded() -> ArchSnapshot:
 
     Called at the start of every tool invocation. The snapshot is rebuilt whenever
     the repository state changes (new commit, uncommitted edits, config change, or
-    an ArchiLens upgrade), so an agent editing files never gets stale answers.
+    an CodeInArchitectureOut upgrade), so an agent editing files never gets stale answers.
     """
     global _snapshot, _config, _loaded_key
     if _repo_path is None:
         raise RuntimeError(
-            "ArchiLens MCP server not initialised — repo_path is not set. Use 'archilens serve-mcp --repo PATH'."
+            "CodeInArchitectureOut MCP server not initialised — repo_path is not set. Use 'archilens serve-mcp --repo PATH'."
         )
 
     key, clean = _state_key(_repo_path)
@@ -268,7 +268,7 @@ def create_mcp_server(host: str = "127.0.0.1", port: int = 8766) -> FastMCP:
     from mcp.server.fastmcp import FastMCP
 
     mcp = FastMCP(
-        "ArchiLens",
+        "CodeInArchitectureOut",
         instructions=(
             "Architecture knowledge graph for the repository. "
             "Call get_architecture_context('L1') first to understand module structure. "

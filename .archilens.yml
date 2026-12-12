@@ -1,10 +1,10 @@
-# ArchiLens's own architecture, checked on every pull request by
+# CodeInArchitectureOut's own architecture, checked on every pull request by
 # .github/workflows/archilens.yml. For an annotated example to start from,
 # run `archilens init` in your repository (or see
 # archilens/templates/archilens.example.yml).
 
 project:
-  name: "ArchiLens"
+  name: "CodeInArchitectureOut"
   description: "Layered architecture diagrams, drift detection and an MCP server for Git repositories"
   type: "library"
 
@@ -59,7 +59,7 @@ ai:
 ci:
   fail_on: "new"
   rules:
-    # The data model is a leaf: everything may use it, it uses nothing else in ArchiLens.
+    # The data model is a leaf: everything may use it, it uses nothing else in CodeInArchitectureOut.
     - name: "models-are-a-leaf"
       type: "forbidden-dependency"
       from: "archilens/models/**"

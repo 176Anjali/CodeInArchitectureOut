@@ -32,7 +32,7 @@ from archilens.models import EdgeType, NodeType
 from archilens.utils import contained_path, md_inline
 
 if TYPE_CHECKING:
-    from archilens.config import ArchiLensConfig
+    from archilens.config import CodeInArchitectureOutConfig
 
 logger = logging.getLogger(__name__)
 
@@ -86,7 +86,7 @@ class EvolutionTimeline:
 
 def analyze_evolution(
     repo_path: Path,
-    config: ArchiLensConfig,
+    config: CodeInArchitectureOutConfig,
     refs: list[str] | None = None,
     use_tags: bool = False,
     max_refs: int = 10,
@@ -96,7 +96,7 @@ def analyze_evolution(
 
     Args:
         repo_path:  Repository root.
-        config:     ArchiLensConfig (used for language filters, excludes, etc.).
+        config:     CodeInArchitectureOutConfig (used for language filters, excludes, etc.).
         refs:       Explicit list of git refs to analyze. If None and
                     *use_tags* is True, picks all semver tags. Otherwise
                     ``evolution.baseline_refs`` from the config, where a
@@ -223,7 +223,7 @@ def generate_timeline_diagram(timeline: EvolutionTimeline) -> str:
 def generate_evolution_report(timeline: EvolutionTimeline) -> str:
     """Generate a detailed markdown report of architecture evolution."""
     parts: list[str] = [
-        f"# ArchiLens Evolution Report — {timeline.project_name}",
+        f"# CodeInArchitectureOut Evolution Report — {timeline.project_name}",
         "",
         f"Analysed **{len(timeline.refs)}** refs from git history.",
         "",
@@ -304,7 +304,7 @@ def generate_evolution_report(timeline: EvolutionTimeline) -> str:
 # ---------------------------------------------------------------------------
 
 
-def _analyse_ref(repo: Any, repo_path: Path, ref: str, config: ArchiLensConfig) -> RefSnapshot | None:
+def _analyse_ref(repo: Any, repo_path: Path, ref: str, config: CodeInArchitectureOutConfig) -> RefSnapshot | None:
     """
     Analyse the architecture at *ref*.
 
@@ -427,7 +427,7 @@ def _try_int(s: str) -> int:
         return 0
 
 
-def _get_lang_extensions(config: ArchiLensConfig) -> set[str]:
+def _get_lang_extensions(config: CodeInArchitectureOutConfig) -> set[str]:
     from archilens.analyzers.discovery import EXTENSION_MAP
 
     if config.analysis.languages:

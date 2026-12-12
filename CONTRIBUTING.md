@@ -1,4 +1,4 @@
-# Contributing to ArchiLens
+# Contributing to CodeInArchitectureOut
 
 Thank you for your interest in contributing! This guide covers everything you need to get started.
 
@@ -54,7 +54,7 @@ tests/               # one file per area: test_resolution.py (import resolution 
 
 Key data flow: `config/` → `engine/` → `analyzers/` → `ArchSnapshot` → `generators/` → diagrams.
 
-Every top-level directory under `archilens/` is a module in ArchiLens's own architecture rules
+Every top-level directory under `archilens/` is a module in CodeInArchitectureOut's own architecture rules
 (`.archilens.yml`); `cli.py` is the only file at the top, and no package may import it.
 
 ---
@@ -116,10 +116,10 @@ Add Tree-sitter support for a new language (Ruby, Rust, C#, etc.):
    (Python's `_helper`, Go's lower case) or by a keyword the parser reports (`TSFunction.private`,
    as for Kotlin's `private fun`).
 6. Add the language to `IMPORT_PATTERNS` in `dependencies.py` (the regex fallback; its keys are also
-   what stops ArchiLens saying the language is "not analysed"), and to `_ECOSYSTEM` in
+   what stops CodeInArchitectureOut saying the language is "not analysed"), and to `_ECOSYSTEM` in
    `archilens/analyzers/external.py` so its third-party imports can reveal external systems.
 7. Add extraction tests and a golden fixture in `tests/test_resolution.py` asserting the module edges
-   a reader would draw by hand. Then run ArchiLens on a real project in that language: every bug the
+   a reader would draw by hand. Then run CodeInArchitectureOut on a real project in that language: every bug the
    example configs found came from doing that.
 
 ### The external-system catalog
@@ -156,7 +156,7 @@ The entire frontend is a single embedded HTML template (`_HTML_TEMPLATE`).
 
 ## Architecture rules for this repository
 
-ArchiLens checks itself. `.archilens.yml` at the repository root declares ArchiLens's capabilities and
+CodeInArchitectureOut checks itself. `.archilens.yml` at the repository root declares CodeInArchitectureOut's capabilities and
 rules (for example, static analysis must not depend on the AI module, and the data model is a leaf).
 Every pull request runs the composite action on the code under review
 (`.github/workflows/archilens.yml`) and posts an architecture-diff comment; a new violation of a

@@ -14,7 +14,7 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from archilens.config import ArchiLensConfig, ConfigError, load_config
+from archilens.config import CodeInArchitectureOutConfig, ConfigError, load_config
 from archilens.models import (
     ArchEdge,
     ArchNode,
@@ -47,8 +47,8 @@ def minimal_repo(tmp_path: Path) -> Path:
 
 
 @pytest.fixture
-def base_config() -> ArchiLensConfig:
-    return ArchiLensConfig(project_name="TestProj")
+def base_config() -> CodeInArchitectureOutConfig:
+    return CodeInArchitectureOutConfig(project_name="TestProj")
 
 
 @pytest.fixture
@@ -147,7 +147,7 @@ class TestEngine:
     def test_generate_diagrams_d2_format(self, tmp_path, sample_snapshot):
         from archilens.config import DiagramConfig
         from archilens.engine import generate_diagrams
-        config = ArchiLensConfig(project_name="T")
+        config = CodeInArchitectureOutConfig(project_name="T")
         config.diagrams = DiagramConfig(format="d2")
         out = tmp_path / "d2out"
         generated = generate_diagrams(sample_snapshot, config, out)
@@ -156,7 +156,7 @@ class TestEngine:
     def test_generate_diagrams_plantuml_format(self, tmp_path, sample_snapshot):
         from archilens.config import DiagramConfig
         from archilens.engine import generate_diagrams
-        config = ArchiLensConfig(project_name="T")
+        config = CodeInArchitectureOutConfig(project_name="T")
         config.diagrams = DiagramConfig(format="plantuml")
         out = tmp_path / "pumlout"
         generated = generate_diagrams(sample_snapshot, config, out)

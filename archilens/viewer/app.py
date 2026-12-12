@@ -1,7 +1,7 @@
 """
 Flask-based interactive architecture viewer.
 
-Runs the full ArchiLens analysis pipeline on demand and serves an
+Runs the full CodeInArchitectureOut analysis pipeline on demand and serves an
 interactive single-page UI with:
   - Sidebar navigation (L0 → L1 → L2 per module → L3 per flow)
   - Cytoscape.js interactive graph for L1 (supports 500+ nodes, click-to-drill)
@@ -22,7 +22,7 @@ from typing import TYPE_CHECKING, Any
 if TYPE_CHECKING:
     from flask import Flask, Response
 
-    from archilens.config import ArchiLensConfig
+    from archilens.config import CodeInArchitectureOutConfig
     from archilens.models import ArchSnapshot
 
 logger = logging.getLogger(__name__)
@@ -74,9 +74,9 @@ def create_app(repo_path: str | Path, use_ai: bool = False, host: str = "127.0.0
     repo_path = Path(repo_path).resolve()
 
     # Cache the snapshot so we don't re-analyse on every request
-    _cache: dict[str, tuple[ArchSnapshot, ArchiLensConfig]] = {}
+    _cache: dict[str, tuple[ArchSnapshot, CodeInArchitectureOutConfig]] = {}
 
-    def _get_snapshot() -> tuple[ArchSnapshot, ArchiLensConfig]:
+    def _get_snapshot() -> tuple[ArchSnapshot, CodeInArchitectureOutConfig]:
         if "analysis" not in _cache:
             config = load_config(repo_path)
             _cache["analysis"] = (analyze_repository(repo_path, config, use_ai=use_ai), config)
@@ -341,7 +341,7 @@ def create_app(repo_path: str | Path, use_ai: bool = False, host: str = "127.0.0
         <img> is enough) or a plain form POST, but not this header, and re-analysis can
         cost AI requests.
         """
-        if request.headers.get("X-ArchiLens") != "refresh":
+        if request.headers.get("X-CodeInArchitectureOut") != "refresh":
             abort(403)
         _cache.clear()
         return jsonify({"status": "cache cleared"})
@@ -385,7 +385,7 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ArchiLens — {{ project_name }}</title>
+  <title>CodeInArchitectureOut — {{ project_name }}</title>
   <!-- Exact versions with integrity hashes: this page shows your repository, so a changed file on the CDN must not run. -->
   <script src="https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.min.js" integrity="sha384-EOXBFmc3gx5mb+vn0vPvvGqACToJD24hhacX5Yx+8NUUQrHIle/Qi5Bg9o3zKwW2" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/cytoscape@3.35.0/dist/cytoscape.min.js" integrity="sha384-kp3V5E6ICGTVK17un/PMnK9szzrW0dQW+dEyUb3B7dKhimb1EVzqm1wZ/Ulo7BJf" crossorigin="anonymous"></script>
@@ -554,7 +554,7 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
 <body>
 
 <header>
-  <h1>ArchiLens</h1>
+  <h1>CodeInArchitectureOut</h1>
   <span>{{ project_name }}</span>
   <span class="ref">{{ git_ref }}</span>
   <div class="actions">
@@ -603,7 +603,7 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
     <div id="diagram-area">
       <div id="mermaid-viewport">
         <div id="empty-state">
-          <h2>Welcome to ArchiLens</h2>
+          <h2>Welcome to CodeInArchitectureOut</h2>
           <p>Select a diagram level from the sidebar.<br>
           Use <strong>Re-analyse</strong> to pick up code changes.</p>
         </div>
@@ -1024,7 +1024,7 @@ async function refreshAnalysis() {
   showLoading('Re-analysing repository...');
   currentId = null;
   if (_cy) { _cy.destroy(); _cy = null; }
-  await fetch('/api/refresh', {method: 'POST', headers: {'X-ArchiLens': 'refresh'}});
+  await fetch('/api/refresh', {method: 'POST', headers: {'X-CodeInArchitectureOut': 'refresh'}});
   await boot();
 }
 

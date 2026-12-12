@@ -1,5 +1,5 @@
 # =============================================================================
-# ArchiLens Configuration
+# CodeInArchitectureOut Configuration
 # =============================================================================
 # Written by `archilens init` for this repository. Everything active below works
 # as is; the commented sections are examples to adapt. Every section is optional.
@@ -26,7 +26,7 @@ analysis:
   # Patterns to leave out, on top of what .gitignore already excludes. Patterns
   # without a leading **/ match at the repository root only.
   #
-  # `exclude` replaces ArchiLens's default list, which is why it is written out in
+  # `exclude` replaces CodeInArchitectureOut's default list, which is why it is written out in
   # full here: delete a line to analyse that folder. In a config written by hand,
   # use `exclude_also` instead: it adds to the defaults and can't lose one.
   exclude:
@@ -73,7 +73,7 @@ diagrams:
 #     modules:
 #       - "{{module_b}}/**"
 
-# External systems appear on the L0 diagram around your system. ArchiLens detects the common ones
+# External systems appear on the L0 diagram around your system. CodeInArchitectureOut detects the common ones
 # from third-party imports (databases, caches, queues, cloud storage, well-known APIs).
 # {{detected_systems}}
 # Declare a system here to describe it yourself, or to add one imports can't reveal. Set

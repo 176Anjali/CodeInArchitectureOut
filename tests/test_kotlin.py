@@ -12,7 +12,7 @@ from pathlib import Path
 
 from archilens.analyzers.resolution import _kotlin_declarations
 from archilens.analyzers.treesitter import extract_from_file
-from archilens.config import ArchiLensConfig
+from archilens.config import CodeInArchitectureOutConfig
 from archilens.engine import analyze_repository
 from archilens.models import ArchSnapshot, DiagramLevel, NodeType
 
@@ -27,7 +27,7 @@ def _repo(root: Path, files: dict[str, str]) -> Path:
 
 
 def _analyze(repo: Path) -> ArchSnapshot:
-    return analyze_repository(repo, ArchiLensConfig(), use_ai=False)
+    return analyze_repository(repo, CodeInArchitectureOutConfig(), use_ai=False)
 
 
 def _edges(snap: ArchSnapshot) -> set[tuple[str, str]]:

@@ -1,5 +1,5 @@
 """
-ArchiLens CLI — command-line interface for architecture visualization.
+CodeInArchitectureOut CLI — command-line interface for architecture visualization.
 
 Usage:
     archilens analyze [--repo PATH] [--no-ai] [--output DIR]
@@ -24,7 +24,7 @@ from rich.markup import escape
 from rich.table import Table
 
 if TYPE_CHECKING:
-    from archilens.config import ArchiLensConfig
+    from archilens.config import CodeInArchitectureOutConfig
     from archilens.models import ArchSnapshot
 
 console = Console(highlight=False)
@@ -52,7 +52,7 @@ def _setup_logging(verbose: bool) -> None:
 
 
 def _config_bytes(directory: Path) -> bytes | None:
-    """The ArchiLens config file in *directory*, or None if it has none."""
+    """The CodeInArchitectureOut config file in *directory*, or None if it has none."""
     for name in (".archilens.yml", ".archilens.yaml"):
         try:
             return (directory / name).read_bytes()
@@ -61,7 +61,7 @@ def _config_bytes(directory: Path) -> bytes | None:
     return None
 
 
-def _configured_output_dir(repo_path: Path, config: ArchiLensConfig) -> Path:
+def _configured_output_dir(repo_path: Path, config: CodeInArchitectureOutConfig) -> Path:
     """``diagrams.output_dir`` from the repository's config, which must stay inside the repository."""
     target = config.output_dir_in(repo_path)
     if target is None:
@@ -75,7 +75,7 @@ def _configured_output_dir(repo_path: Path, config: ArchiLensConfig) -> Path:
 @click.group()
 @click.version_option(package_name="archilens")
 def main() -> None:
-    """ArchiLens — AI-powered architecture visualization for Git repositories."""
+    """CodeInArchitectureOut — AI-powered architecture visualization for Git repositories."""
     _tolerant_streams()
 
 
@@ -322,7 +322,7 @@ def init(repo: str) -> None:
     from archilens.analyzers.discovery import LANGUAGE_NAMES, discover_files
     from archilens.analyzers.external import detect_external_systems
     from archilens.analyzers.layout import ROOT_MODULE
-    from archilens.config import ArchiLensConfig
+    from archilens.config import CodeInArchitectureOutConfig
     from archilens.models import ArchSnapshot
 
     repo_path = Path(repo).resolve()
@@ -333,7 +333,7 @@ def init(repo: str) -> None:
         return
 
     # A quick static discovery (no AI) so the examples use this repository's real modules.
-    defaults = ArchiLensConfig()
+    defaults = CodeInArchitectureOutConfig()
     files, discovered_modules = discover_files(repo_path, defaults)
     sources = [f for f in files if not f.is_test]
     # Root folders that usually hold tooling or test apps rather than product code: excluded in
@@ -517,7 +517,7 @@ def history(repo: str, refs: str | None, use_tags: bool, max_refs: int, output: 
 @click.option("--refresh", is_flag=True, help="Force re-analysis, ignore snapshot cache")
 @click.option("--verbose", "-v", is_flag=True)
 def serve_mcp(repo: str, transport: str, host: str, port: int, refresh: bool, verbose: bool) -> None:
-    """Launch the ArchiLens MCP server for AI coding agents (Claude Code, Cursor, etc.)."""
+    """Launch the CodeInArchitectureOut MCP server for AI coding agents (Claude Code, Cursor, etc.)."""
     _setup_logging(verbose)
 
     repo_path = Path(repo).resolve()
@@ -543,7 +543,7 @@ def serve_mcp(repo: str, transport: str, host: str, port: int, refresh: bool, ve
     init_server(repo_path)
 
     if transport == "sse":
-        console.print("[bold blue]ArchiLens MCP Server[/] (SSE transport)")
+        console.print("[bold blue]CodeInArchitectureOut MCP Server[/] (SSE transport)")
         console.print(f"  Repository : [cyan]{repo_path}[/]")
         console.print(f"  Endpoint   : [bold]http://{host}:{port}/sse[/]")
         console.print()
@@ -552,7 +552,7 @@ def serve_mcp(repo: str, transport: str, host: str, port: int, refresh: bool, ve
         console.print()
     else:
         # stdio: print setup instructions to stderr only — stdout is the MCP wire protocol
-        click.echo(f"ArchiLens MCP Server (stdio) — repo: {repo_path}", err=True)
+        click.echo(f"CodeInArchitectureOut MCP Server (stdio) — repo: {repo_path}", err=True)
         click.echo(
             "Register it with Claude Code:\n"
             f'  claude mcp add archilens -- archilens serve-mcp --repo "{repo_path}"\n'
@@ -604,7 +604,7 @@ def serve(repo: str, host: str, port: int, use_ai: bool, debug: bool) -> None:
         console.print("[red]--debug is only allowed with a loopback --host (127.0.0.1).[/]")
         sys.exit(1)
 
-    console.print("[bold blue]ArchiLens Viewer[/]")
+    console.print("[bold blue]CodeInArchitectureOut Viewer[/]")
     console.print(f"  Repository : [cyan]{repo_path}[/]")
     console.print(f"  AI features: {'[green]enabled[/]' if use_ai else '[dim]disabled (use --ai to enable)[/]'}")
     console.print(f"  URL        : [bold]http://{host}:{port}[/]")
@@ -629,7 +629,7 @@ def _print_summary(snapshot: ArchSnapshot) -> None:
     """Print a rich summary of the analysis results."""
     console.print()
     # escape(): names come from the repository, and "[/bold]" in one would be read as markup
-    console.print(f"[bold blue]ArchiLens Analysis[/]: {escape(snapshot.project_name)}")
+    console.print(f"[bold blue]CodeInArchitectureOut Analysis[/]: {escape(snapshot.project_name)}")
     console.print(f"[dim]Ref: {snapshot.git_ref} | {snapshot.timestamp}[/]")
     console.print()
 

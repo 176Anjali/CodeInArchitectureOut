@@ -14,7 +14,7 @@ from click.testing import CliRunner
 from archilens.analyzers.diff import compute_diff
 from archilens.analyzers.external import CATALOG, detect_external_systems, match_system
 from archilens.cli import main
-from archilens.config import ArchiLensConfig, ExternalSystem
+from archilens.config import CodeInArchitectureOutConfig, ExternalSystem
 from archilens.engine import analyze_repository
 from archilens.generators.d2 import D2Generator
 from archilens.generators.mermaid import generate_system_context
@@ -29,8 +29,8 @@ def _repo(root: Path, files: dict[str, str]) -> Path:
     return root
 
 
-def _detected(repo: Path, config: ArchiLensConfig | None = None) -> dict[str, DetectedSystem]:
-    snap = analyze_repository(repo, config or ArchiLensConfig(), use_ai=False)
+def _detected(repo: Path, config: CodeInArchitectureOutConfig | None = None) -> dict[str, DetectedSystem]:
+    snap = analyze_repository(repo, config or CodeInArchitectureOutConfig(), use_ai=False)
     return {s.name: s for s in snap.detected_systems}
 
 
@@ -152,7 +152,7 @@ class TestEndToEnd:
 
     def test_detection_can_be_turned_off(self, tmp_path):
         repo = _repo(tmp_path, {"app/a.py": "import stripe\n"})
-        config = ArchiLensConfig()
+        config = CodeInArchitectureOutConfig()
         config.analysis.detect_external_systems = False
         assert _detected(repo, config) == {}
 
@@ -165,8 +165,8 @@ class TestEndToEnd:
         assert load_config(tmp_path).analysis.detect_external_systems is True
 
 
-def _snapshot() -> tuple[ArchSnapshot, ArchiLensConfig]:
-    config = ArchiLensConfig()
+def _snapshot() -> tuple[ArchSnapshot, CodeInArchitectureOutConfig]:
+    config = CodeInArchitectureOutConfig()
     config.external_systems = [ExternalSystem(name="Fraud service", type="external_api", description="Scores orders")]
     snap = ArchSnapshot(project_name="Shop", detected_systems=[
         DetectedSystem(name="PostgreSQL", type="database", packages=["psycopg2"], modules=["app/orders", "app/billing"]),
@@ -190,7 +190,7 @@ class TestDiagrams:
         assert "analysis.detect_external_systems: false" in out
 
     def test_no_systems_no_table(self):
-        out = generate_system_context(ArchSnapshot(project_name="Shop"), ArchiLensConfig())
+        out = generate_system_context(ArchSnapshot(project_name="Shop"), CodeInArchitectureOutConfig())
         assert "## External Systems" not in out
 
     def test_d2_and_plantuml(self):

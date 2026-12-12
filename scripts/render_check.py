@@ -1,5 +1,5 @@
 """
-Render every diagram ArchiLens generates with the official tools, and fail on any error.
+Render every diagram CodeInArchitectureOut generates with the official tools, and fail on any error.
 
 Generates all levels (L0-L3) in all three formats for:
   - a feature-rich snapshot (capabilities, external systems, inheritance, an
@@ -29,7 +29,7 @@ import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from archilens.config import ArchiLensConfig, ExternalSystem, load_config
+from archilens.config import CodeInArchitectureOutConfig, ExternalSystem, load_config
 from archilens.engine import analyze_repository
 from archilens.generators.base import get_generator
 from archilens.models import (
@@ -87,7 +87,7 @@ def _functions(file_name: str, module: str, members: list[str]) -> ArchNode:
     )
 
 
-def fixture(name: str, texts: dict[str, str]) -> tuple[ArchSnapshot, ArchiLensConfig]:
+def fixture(name: str, texts: dict[str, str]) -> tuple[ArchSnapshot, CodeInArchitectureOutConfig]:
     """A snapshot exercising every diagram feature; *texts* supplies the names and descriptions."""
     t = texts
     a = _module("src/orders", t["module_a"], t["cap_a"], t["summary_a"])
@@ -143,7 +143,7 @@ def fixture(name: str, texts: dict[str, str]) -> tuple[ArchSnapshot, ArchiLensCo
         detected_patterns=[ArchPattern.LAYERED, ArchPattern.EVENT_DRIVEN],
         capability_map={t["cap_a"]: [a.id], t["cap_b"]: [b.id]},
     )
-    config = ArchiLensConfig()
+    config = CodeInArchitectureOutConfig()
     config.project_name = t["project"]
     config.external_systems = [
         ExternalSystem(name=t["ext_1"], type="database", description=t["ext_1_description"]),

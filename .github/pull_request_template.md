@@ -10,5 +10,5 @@
 
 - [ ] `pytest` passes
 - [ ] `ruff check archilens/ tests/ scripts/`, `ruff format --check archilens/` and `mypy archilens/` pass
-- [ ] `archilens check --repo .` passes (ArchiLens's own architecture rules)
+- [ ] `archilens check --repo .` passes (CodeInArchitectureOut's own architecture rules)
 - [ ] `CHANGELOG.md` has an entry under `[Unreleased]` if users will notice the change

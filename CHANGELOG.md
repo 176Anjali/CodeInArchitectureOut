@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to ArchiLens are documented here.
+All notable changes to CodeInArchitectureOut are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
@@ -21,7 +21,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   - **Columns are capabilities:** each capability is a lane whose box spans the rows its modules
     occupy. Modules with no capability share a lane without a box.
   - **Nothing overlaps, by construction,** and the picture is the same on every load. Measured in
-    a browser on ArchiLens, Django, NestJS and Now in Android (100 modules): no overlapping boxes,
+    a browser on CodeInArchitectureOut, Django, NestJS and Now in Android (100 modules): no overlapping boxes,
     where the force layout had 8 to 14 overlapping pairs on the larger three.
 - A module's box is sized to its label, which now shows its lines of code on a second line. Boxes
   used to be sized by lines of code, so a long name ran outside a small box.
@@ -33,7 +33,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [0.19.0] — 2026-12-08
 
 ### Added
-- **Kotlin.** ArchiLens parses Kotlin with Tree-sitter and resolves its imports, so a Kotlin project
+- **Kotlin.** CodeInArchitectureOut parses Kotlin with Tree-sitter and resolves its imports, so a Kotlin project
   gets dependencies, components and rule checks where it used to get modules with nothing between
   them. Contributed by [hiteshchouhan22](https://github.com/hiteshchouhan22) in
   [#44](https://github.com/saurabh-oss/archilens/pull/44), for
@@ -57,13 +57,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [0.18.3] — 2026-12-07
 
-A security release, from a review of the whole project. Upgrade if you run ArchiLens on
+A security release, from a review of the whole project. Upgrade if you run CodeInArchitectureOut on
 repositories you did not write, on Windows, or in CI on pull requests from other people.
 
 ### Security
 - **Windows: a `git.exe` in the analysed repository could be run.** Windows looks for a program in
-  the current directory before `PATH`, and ArchiLens is usually started inside the repository it
-  analyses. ArchiLens now turns that lookup off for itself and the programs it starts.
+  the current directory before `PATH`, and CodeInArchitectureOut is usually started inside the repository it
+  analyses. CodeInArchitectureOut now turns that lookup off for itself and the programs it starts.
 - **`diff` and `history` could write files outside their temporary directory** from a Git tree
   with an entry named `..`, with GitPython older than 3.2.0. Every extracted path is now checked,
   and the minimum GitPython is 3.2.0.
@@ -165,7 +165,7 @@ repositories you did not write, on Windows, or in CI on pull requests from other
 - **Functions are components.** L2 used to draw classes only, so code written as functions had no
   component diagram: Express had none at all. Now a file's top-level functions are one component,
   named after the file and listing them. Express's `lib` is six boxes (`application.js` with `use`,
-  `route`, `engine`…); ArchiLens itself went from 5 modules with an L2 diagram to all 12.
+  `route`, `engine`…); CodeInArchitectureOut itself went from 5 modules with an L2 diagram to all 12.
   - Methods and nested functions are not a file's functions. A file with public and private
     functions lists the public ones; beside a class, private helpers alone are not a second box.
   - A Vue or Svelte component lists the functions of its script.
@@ -203,7 +203,7 @@ repositories you did not write, on Windows, or in CI on pull requests from other
 
 ### Added
 - **External systems are detected from third-party imports.** Without hand-written config, L0 used to
-  be a single box; the imports ArchiLens already parsed were thrown away. Now a curated catalog of
+  be a single box; the imports CodeInArchitectureOut already parsed were thrown away. Now a curated catalog of
   more than 40 systems across Python, npm, JVM and Go packages puts databases, caches, queues, cloud
   storage and well-known APIs on the L0 diagram, each with the modules that use it. No AI is involved.
   On Django it finds PostgreSQL, MySQL, Oracle, Redis, Memcached and SMTP; on Spring PetClinic, a SQL
@@ -247,7 +247,7 @@ More kinds of projects work. Each gap below was confirmed on a probe project or 
   run) and a note under the module diagram say, for example, "Not analysed: 120 C# files".
 - **Example configs for real projects** in `docs/configs/`: Spring, written against spring-petclinic
   (by hiteshchouhan22, #35), and Django, written against django/django (by Taranemp, #36). The first
-  outside contributions to ArchiLens. Thank you both.
+  outside contributions to CodeInArchitectureOut. Thank you both.
 
 ### Changed
 - CI also runs the tests on Windows and macOS. Two Windows-only bugs had been found by hand.
@@ -293,7 +293,7 @@ More kinds of projects work. Each gap below was confirmed on a probe project or 
 
 ## [0.14.0] — 2026-10-25
 
-Found by running ArchiLens the way a new user would on six more projects: Flask, FastAPI, Django,
+Found by running CodeInArchitectureOut the way a new user would on six more projects: Flask, FastAPI, Django,
 Express, NestJS and Spring PetClinic.
 
 ### Changed
@@ -319,7 +319,7 @@ Express, NestJS and Spring PetClinic.
 
 ## [0.13.0] — 2026-10-25
 
-Found by running ArchiLens on an outside project the way a new user would: gin-gonic/gin, Go.
+Found by running CodeInArchitectureOut on an outside project the way a new user would: gin-gonic/gin, Go.
 
 ### Fixed
 - **`archilens init` broke analysis of Go, Rust, C# and other projects.** The config it wrote had an
@@ -371,7 +371,7 @@ Found by running ArchiLens on an outside project the way a new user would: gin-g
 - **The diff report moved from `archilens.analyzers.diff` to `archilens.generators.diff_report`.**
   Analysis now only produces data, and turning it into Markdown and Mermaid is the generators' job.
   The AI review of PR #22 pointed out that the analyzers depended on the generators, and that PR #22
-  had made that dependency stronger. A new rule in ArchiLens's own `.archilens.yml`,
+  had made that dependency stronger. A new rule in CodeInArchitectureOut's own `.archilens.yml`,
   `analysis-without-rendering`, fails the build if it comes back.
   **If you import it in Python:** `from archilens.generators.diff_report import format_diff_as_markdown`.
   The report itself, the CLI and the GitHub Action are unchanged.
@@ -398,7 +398,7 @@ Found by running ArchiLens on an outside project the way a new user would: gin-g
 - **`enable-ai: "true"` alone no longer adds AI to the uploaded diagrams**; add
   `ai-diagrams: "true"` for that. 0.10.0 workflows that set `enable-ai: "true"` now get the AI
   review in the comment instead.
-- ArchiLens's own PR workflow runs the AI review.
+- CodeInArchitectureOut's own PR workflow runs the AI review.
 
 ---
 
@@ -421,10 +421,10 @@ Fixes found by the first run of the AI features against the live Anthropic API.
 ### Fixed
 - **Process flows now work without configuration.** Flows were only inferred for files listed under
   `analysis.entry_points`. That list is empty by default, so flows were silently skipped. When it is
-  unset, ArchiLens now detects up to 5 entry points from `pyproject.toml` console scripts,
+  unset, CodeInArchitectureOut now detects up to 5 entry points from `pyproject.toml` console scripts,
   `package.json` `bin` / `main`, and conventional file names (`main.go`, `app.py`,
   `*Application.java`, ...), and logs which files it picked. With none found, it says how to
-  configure them. On ArchiLens itself it picks the CLI, the MCP server and the viewer.
+  configure them. On CodeInArchitectureOut itself it picks the CLI, the MCP server and the viewer.
 - `archilens init` no longer writes four example entry-point patterns that matched nothing in most
   repositories and switched the detection off. They are now commented out.
 - AI summaries in the L1 diagram (Mermaid labels, D2 tooltips) are cut at a word boundary and end in
@@ -443,7 +443,7 @@ Fixes found by the first run of the AI features against the live Anthropic API.
 - **The GitHub Action is ready for the Marketplace.** It now lives at the repository root, so workflows
   use `saurabh-oss/archilens@v0.9.0`, and it has the `author` and `branding` (icon and color) the
   Marketplace listing needs. `saurabh-oss/archilens/github_action@<version>` keeps working: that path
-  holds an identical copy, and a test keeps the two files in sync. ArchiLens's own PR workflow now runs
+  holds an identical copy, and a test keeps the two files in sync. CodeInArchitectureOut's own PR workflow now runs
   the root action, the same one Marketplace users get.
 
 ---
@@ -565,18 +565,18 @@ fixture whose names contain quotes, braces, `#`, `;`, `<>` and non-ASCII charact
 ## [0.4.1] — 2026-10-25
 
 ### Added
-- **ArchiLens checks its own pull requests.** The repository's `.archilens.yml` now describes ArchiLens
+- **CodeInArchitectureOut checks its own pull requests.** The repository's `.archilens.yml` now describes CodeInArchitectureOut
   itself (capabilities and rules), and `.github/workflows/archilens.yml` runs the composite action on
   every PR against the code under review.
 - Composite action input **`install`** (default `archilens`): what to `pip install`, so workflows can
   pin a release (`archilens==0.4.1`) or test a local checkout (`.`).
 
 ### Changed
-- **ArchiLens's own dependency cycle is gone.** `config`, `engine` and `rules` are now packages
+- **CodeInArchitectureOut's own dependency cycle is gone.** `config`, `engine` and `rules` are now packages
   (`archilens/config/`, …) instead of modules beside `cli.py`, so the top-level module only holds the
   CLI and nothing depends on it. Import paths are unchanged (`from archilens.config import …`).
   The repository's `no-cycles` rule is now `fail`, with a new rule that nothing imports the CLI.
-- The MCP server reads the ArchiLens version for its cache key from package metadata.
+- The MCP server reads the CodeInArchitectureOut version for its cache key from package metadata.
 
 ### Fixed
 - `archilens init` wrote a minimal stub when installed from PyPI, because the annotated example config
@@ -673,8 +673,8 @@ pointing at generated files not in the repository).
 - **The viewer binds to `127.0.0.1` by default**; `--host` changes it. `--debug` (the Werkzeug
   debugger) is refused unless the host is loopback.
 - **The MCP server re-analyses when the repository changes**: a new commit, uncommitted edits,
-  a `.archilens.yml` change or an ArchiLens upgrade. Previously a snapshot was reused for as long as
-  HEAD stayed the same, including across ArchiLens upgrades.
+  a `.archilens.yml` change or an CodeInArchitectureOut upgrade. Previously a snapshot was reused for as long as
+  HEAD stayed the same, including across CodeInArchitectureOut upgrades.
 - The `serve-mcp` setup hint now shows `claude mcp add` instead of a non-existent config path.
 - The composite action writes the report to the job summary, and no longer fails when it can't
   comment on a fork PR.

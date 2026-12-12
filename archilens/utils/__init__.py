@@ -1,4 +1,4 @@
-"""Utility functions for ArchiLens."""
+"""Utility functions for CodeInArchitectureOut."""
 
 from __future__ import annotations
 

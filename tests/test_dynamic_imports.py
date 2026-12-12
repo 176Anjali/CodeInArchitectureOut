@@ -13,7 +13,7 @@ import pytest
 
 from archilens.analyzers.external import match_system
 from archilens.analyzers.treesitter import DYNAMIC_IMPORT, extract_from_file
-from archilens.config import ArchiLensConfig
+from archilens.config import CodeInArchitectureOutConfig
 from archilens.engine import analyze_repository
 from archilens.models import ArchSnapshot
 
@@ -45,7 +45,7 @@ def _repo(root: Path, files: dict[str, str]) -> Path:
 
 
 def _analyze(repo: Path) -> ArchSnapshot:
-    return analyze_repository(repo, ArchiLensConfig(), use_ai=False)
+    return analyze_repository(repo, CodeInArchitectureOutConfig(), use_ai=False)
 
 
 def _module_edges(snap: ArchSnapshot) -> dict[tuple[str, str], int]:

@@ -1,5 +1,5 @@
 """
-Configuration loader for ArchiLens.
+Configuration loader for CodeInArchitectureOut.
 
 Reads and validates the .archilens.yml configuration file from
 the repository root, providing sensible defaults for any
@@ -162,7 +162,7 @@ class ExternalSystem:
 
 
 @dataclass
-class ArchiLensConfig:
+class CodeInArchitectureOutConfig:
     """Root configuration object."""
 
     project_name: str = "Unnamed Project"
@@ -182,7 +182,7 @@ class ArchiLensConfig:
         ``diagrams.output_dir`` under *repo_path*, or None when it points outside.
 
         The config belongs to the code being analysed, so a path such as ``../../.config``
-        would have ArchiLens write files wherever the user can. ``--output`` on the command
+        would have CodeInArchitectureOut write files wherever the user can. ``--output`` on the command
         line is the user's own choice and is not checked.
         """
         target = repo_path / self.diagrams.output_dir
@@ -200,9 +200,9 @@ class ConfigError(Exception):
     """Raised when .archilens.yml is malformed or contains invalid values."""
 
 
-def load_config(repo_path: str | Path) -> ArchiLensConfig:
+def load_config(repo_path: str | Path) -> CodeInArchitectureOutConfig:
     """
-    Load ArchiLens configuration from a repository.
+    Load CodeInArchitectureOut configuration from a repository.
 
     Looks for .archilens.yml or .archilens.yaml in the repo root.
     Returns default config if no file is found.
@@ -237,7 +237,7 @@ def load_config(repo_path: str | Path) -> ArchiLensConfig:
                 ) from exc
 
     # No config file found — use defaults with auto-detection
-    return ArchiLensConfig()
+    return CodeInArchitectureOutConfig()
 
 
 def _parse_choice(key: str, value: Any, choices: tuple[str, ...]) -> str:
@@ -308,7 +308,7 @@ def _patterns(value: Any, default: list[str]) -> list[str]:
     return [value] if isinstance(value, str) else [str(item) for item in value]
 
 
-def _parse_config(raw: dict[str, Any]) -> ArchiLensConfig:
+def _parse_config(raw: dict[str, Any]) -> CodeInArchitectureOutConfig:
     """Parse raw YAML dict into typed config."""
     # `or {}` / `or []`: a section whose contents are all commented out is YAML null.
     project = raw.get("project") or {}
@@ -318,7 +318,7 @@ def _parse_config(raw: dict[str, Any]) -> ArchiLensConfig:
     ci_raw = raw.get("ci") or {}
     evolution_raw = raw.get("evolution") or {}
 
-    config = ArchiLensConfig(
+    config = CodeInArchitectureOutConfig(
         project_name=_one_line(project.get("name", "Unnamed Project")),
         project_description=project.get("description", ""),
         project_type=project.get("type", "monolith"),

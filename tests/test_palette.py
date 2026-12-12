@@ -1,5 +1,5 @@
 """
-Every box color ArchiLens emits keeps its text readable (WCAG AA, 4.5:1), and every
+Every box color CodeInArchitectureOut emits keeps its text readable (WCAG AA, 4.5:1), and every
 outline is lighter than its fill so boxes stay visible on dark pages (GitHub dark mode).
 External systems used to be white on #999 (2.8:1).
 """

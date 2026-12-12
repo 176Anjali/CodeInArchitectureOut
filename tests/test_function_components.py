@@ -15,7 +15,7 @@ import pytest
 from archilens.analyzers.diff import compute_diff
 from archilens.analyzers.evolution import analyze_evolution
 from archilens.analyzers.treesitter import extract_from_file
-from archilens.config import ArchiLensConfig, load_config
+from archilens.config import CodeInArchitectureOutConfig, load_config
 from archilens.engine import analyze_repository
 from archilens.generators.base import MAX_MEMBERS, get_generator, l2_note, member_names, select_l2
 from archilens.generators.d2 import D2Generator
@@ -32,7 +32,7 @@ def _repo(root: Path, files: dict[str, str]) -> Path:
 
 
 def _analyze(repo: Path) -> ArchSnapshot:
-    return analyze_repository(repo, ArchiLensConfig(), use_ai=False)
+    return analyze_repository(repo, CodeInArchitectureOutConfig(), use_ai=False)
 
 
 def _components(snap: ArchSnapshot) -> dict[str, ArchNode]:
@@ -297,12 +297,12 @@ class TestDiagram:
 
     def test_d2_and_plantuml_show_the_same(self):
         snap = self._small()
-        d2 = D2Generator(ArchiLensConfig()).component_detail(snap, "module:lib")
+        d2 = D2Generator(CodeInArchitectureOutConfig()).component_detail(snap, "module:lib")
         assert d2 is not None
         assert 'c0_utils_js: "utils.js\\nlib/utils.js\\netag()\\nwetag()"' in d2
         assert '"application.js\\nlib/application.js\\n12 functions, 8 listed\\nfn0()' in d2
         assert 'module.c1_application_js -> module.c0_utils_js: "imports"' in d2
-        puml = PlantUMLGenerator(ArchiLensConfig()).component_detail(snap, "module:lib")
+        puml = PlantUMLGenerator(CodeInArchitectureOutConfig()).component_detail(snap, "module:lib")
         assert puml is not None
         assert 'class "utils.js" as functions_lib_utils_js <<functions>> {\n  +etag()\n  +wetag()\n}' in puml
         assert "<<functions>> {\n  12 functions, 8 listed\n  +fn0()\n" in puml
@@ -321,12 +321,12 @@ class TestDiagram:
         assert mermaid is not None
         assert "        +src/routes/#40;app#41;/[id]/#35;1 #123;x#125;.ts\n" in mermaid
         assert "        +$()\n        +$format()\n" in mermaid
-        d2 = D2Generator(ArchiLensConfig()).component_detail(snap, "module:lib")
+        d2 = D2Generator(CodeInArchitectureOutConfig()).component_detail(snap, "module:lib")
         assert d2 is not None and "\\$()\\n\\$format()" in d2
 
     def test_a_function_only_module_gets_an_l2_file(self, tmp_path):
         snap = _analyze(_repo(tmp_path / "repo", EXPRESS))
-        written = get_generator(ArchiLensConfig()).generate_all(snap, tmp_path / "out")
+        written = get_generator(CodeInArchitectureOutConfig()).generate_all(snap, tmp_path / "out")
         assert "L2_lib_components.md" in {p.name for p in written}
         assert "<<functions>>" in (tmp_path / "out" / "L2_lib_components.md").read_text(encoding="utf-8")
 
@@ -368,7 +368,7 @@ class TestLargeModules:
         assert "| K0 | class | lib/K0.py |" in text and "| K9 | class | lib/K9.py |" in text
 
     def test_d2_and_plantuml_respect_the_limit(self):
-        config = ArchiLensConfig()
+        config = CodeInArchitectureOutConfig()
         config.diagrams.l2_max_components = 3
         d2 = D2Generator(config).component_detail(self._large(), "module:lib")
         puml = PlantUMLGenerator(config).component_detail(self._large(), "module:lib")
@@ -377,7 +377,7 @@ class TestLargeModules:
         assert puml.count("\nclass ") == 3 and "' Showing 3 of 10 components" in puml
 
     def test_the_limit_is_configurable(self, tmp_path):
-        assert ArchiLensConfig().diagrams.l2_max_components == 60
+        assert CodeInArchitectureOutConfig().diagrams.l2_max_components == 60
         (tmp_path / ".archilens.yml").write_text("diagrams:\n  l2_max_components: 0\n", encoding="utf-8")
         assert load_config(tmp_path).diagrams.l2_max_components == 0
 
@@ -423,7 +423,7 @@ def test_history_counts_only_dependencies_between_modules(tmp_path):
     git = ["git", "-c", "user.name=t", "-c", "user.email=t@e.com", "-C", str(repo)]
     for args in (["init", "-q", "-b", "main"], ["add", "-A"], ["commit", "-q", "-m", "v1"]):
         subprocess.run([*git, *args], check=True, capture_output=True)
-    (head,) = analyze_evolution(repo, ArchiLensConfig()).refs
+    (head,) = analyze_evolution(repo, CodeInArchitectureOutConfig()).refs
     assert head.dependencies == [("<root>", "lib")] and head.edge_count == 1  # not the 3 imports inside lib
     assert head.node_count == 2 + 4  # 2 modules + 4 files of functions
 

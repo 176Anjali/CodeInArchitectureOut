@@ -13,7 +13,7 @@ from pathlib import Path
 import pytest
 
 from archilens.analyzers.layout import ModuleLayout
-from archilens.config import ArchiLensConfig
+from archilens.config import CodeInArchitectureOutConfig
 from archilens.engine import analyze_repository
 
 
@@ -26,7 +26,7 @@ def _repo(root: Path, files: dict[str, str]) -> Path:
 
 
 def _edges(repo: Path, **analysis: object) -> set[tuple[str, str]]:
-    config = ArchiLensConfig()
+    config = CodeInArchitectureOutConfig()
     for key, value in analysis.items():
         setattr(config.analysis, key, value)
     snap = analyze_repository(repo, config, use_ai=False)
@@ -38,12 +38,12 @@ def _edges(repo: Path, **analysis: object) -> set[tuple[str, str]]:
 
 
 def _modules(repo: Path) -> list[str]:
-    snap = analyze_repository(repo, ArchiLensConfig(), use_ai=False)
+    snap = analyze_repository(repo, CodeInArchitectureOutConfig(), use_ai=False)
     return sorted(n.id.removeprefix("module:") for n in snap.get_module_nodes())
 
 
 def _class_names(repo: Path) -> set[str]:
-    snap = analyze_repository(repo, ArchiLensConfig(), use_ai=False)
+    snap = analyze_repository(repo, CodeInArchitectureOutConfig(), use_ai=False)
     return {n.name for n in snap.nodes if n.id.startswith("class:")}
 
 

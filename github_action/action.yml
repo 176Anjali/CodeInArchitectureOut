@@ -17,7 +17,7 @@ inputs:
   install:
     description: >-
       What to pip-install: a version spec such as "archilens==0.19.1" to pin a release
-      (recommended), or a local path such as "." to test ArchiLens's own checkout.
+      (recommended), or a local path such as "." to test CodeInArchitectureOut's own checkout.
     required: false
     default: "archilens"
   enable-ai:
@@ -69,7 +69,7 @@ runs:
       with:
         python-version: "3.12"
 
-    - name: Install ArchiLens
+    - name: Install CodeInArchitectureOut
       shell: bash
       env:
         ARCHILENS_INSTALL: ${{ inputs.install }}
@@ -156,7 +156,7 @@ runs:
           // Every report starts with this heading and ends with the hidden marker. They
           // identify our earlier comment, so the PR gets one comment that is updated, not
           // one per push.
-          const marker = '## ArchiLens: Architecture Diff';
+          const marker = '## CodeInArchitectureOut: Architecture Diff';
           const hiddenMarker = '<!-- archilens:architecture-diff -->';
           // Only a comment this workflow's token wrote. Anyone can post the heading: a
           // comment found by its text alone could be a maintainer's quote, which would be
@@ -194,7 +194,7 @@ runs:
             // PRs from forks get a read-only token, so commenting is refused (403).
             // The report is still in the job summary; don't fail the run over it.
             if (error.status === 403) {
-              core.warning('ArchiLens could not comment on this PR (read-only token, e.g. a fork PR). The report is in the job summary.');
+              core.warning('CodeInArchitectureOut could not comment on this PR (read-only token, e.g. a fork PR). The report is in the job summary.');
             } else {
               throw error;
             }
@@ -214,5 +214,5 @@ runs:
       env:
         VIOLATIONS: ${{ steps.drift.outputs.violations-count }}
       run: |
-        echo "::error::ArchiLens found $VIOLATIONS architecture rule violation(s), at least one with action 'fail'. See the PR comment or the diff step for details."
+        echo "::error::CodeInArchitectureOut found $VIOLATIONS architecture rule violation(s), at least one with action 'fail'. See the PR comment or the diff step for details."
         exit 1

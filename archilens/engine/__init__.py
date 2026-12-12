@@ -1,5 +1,5 @@
 """
-Main orchestrator for ArchiLens analysis pipeline.
+Main orchestrator for CodeInArchitectureOut analysis pipeline.
 
 Coordinates the full flow: discovery → static analysis → AI augmentation
 → diagram generation → output.
@@ -25,7 +25,7 @@ from archilens.analyzers.dependencies import analyze_dependencies, compute_metri
 from archilens.analyzers.discovery import Module, SourceFile, discover_files
 from archilens.analyzers.embedded import script_source
 from archilens.analyzers.external import detect_external_systems
-from archilens.config import ArchiLensConfig, load_config
+from archilens.config import CodeInArchitectureOutConfig, load_config
 from archilens.generators.base import get_generator
 from archilens.models import ArchDiff, ArchEdge, ArchNode, ArchSnapshot
 from archilens.utils import module_matches
@@ -41,12 +41,12 @@ _UNANALYZED_WARNED: set[str] = set()
 
 def analyze_repository(
     repo_path: str | Path,
-    config: ArchiLensConfig | None = None,
+    config: CodeInArchitectureOutConfig | None = None,
     use_ai: bool = True,
     git_ref: str = "HEAD",
 ) -> ArchSnapshot:
     """
-    Run the full ArchiLens analysis pipeline on a repository.
+    Run the full CodeInArchitectureOut analysis pipeline on a repository.
 
     Pipeline stages:
     1. Load configuration
@@ -186,7 +186,7 @@ def analyze_repository(
 
 def generate_diagrams(
     snapshot: ArchSnapshot,
-    config: ArchiLensConfig,
+    config: CodeInArchitectureOutConfig,
     output_dir: str | Path | None = None,
 ) -> list[Path]:
     """Generate all diagrams from an architecture snapshot."""
@@ -209,7 +209,7 @@ def review_diff(
     diff: ArchDiff,
     head: ArchSnapshot,
     head_dir: Path,
-    config: ArchiLensConfig,
+    config: CodeInArchitectureOutConfig,
     changed: list[tuple[str, str]],
 ) -> str | None:
     """
@@ -320,7 +320,7 @@ def _module_outlines(files: list[SourceFile]) -> dict[str, str]:
 
 def _apply_capability_mappings(
     snapshot: ArchSnapshot,
-    config: ArchiLensConfig,
+    config: CodeInArchitectureOutConfig,
 ) -> None:
     """Map modules to business capabilities based on config."""
     for cap in config.capabilities:

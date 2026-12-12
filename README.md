@@ -9,9 +9,9 @@ CodeInArchitectureOut analyses your codebase and generates interactive, hierarch
 
 ---
 
-## How ArchiLens Compares
+## How CodeInArchitectureOut Compares
 
-| Capability | CodeBoarding | GitDiagram | **ArchiLens** |
+| Capability | CodeBoarding | GitDiagram | **CodeInArchitectureOut** |
 |---|---|---|---|
 | How the architecture is derived | Static analysis + LLM | LLM | **Static analysis (Tree-sitter); LLM optional** |
 | Runs with no LLM at all | ✗ | ✗ | **✓** |
@@ -44,7 +44,7 @@ capability. Corrections welcome — please open an issue.</sub>
 > - **Go**: module paths.
 >
 > C#, Rust, Ruby, PHP, C/C++, Swift and Scala files are found and grouped into modules, but their
-> imports and classes are not read yet. ArchiLens says so, in `init`, in the `analyze` log and under the
+> imports and classes are not read yet. CodeInArchitectureOut says so, in `init`, in the `analyze` log and under the
 > module diagram, rather than drawing modules with nothing between them.
 
 ---
@@ -108,7 +108,7 @@ systems and module rules are commented examples built from your real module path
 ```bash
 # Full analysis, with AI summaries if the `ai` extra is installed and Anthropic
 # credentials are available (ANTHROPIC_API_KEY or `ant auth login`). Otherwise
-# ArchiLens prints one warning saying what's missing and runs the static analysis.
+# CodeInArchitectureOut prints one warning saying what's missing and runs the static analysis.
 python -m archilens analyze --repo .
 
 # Static analysis only, never calls an LLM
@@ -179,7 +179,7 @@ module dependencies appeared or disappeared at each ref, and the overall change 
 
 ### MCP Server for AI Coding Agents
 
-ArchiLens can serve its architecture model to coding agents (Claude Code, Cursor and other MCP clients),
+CodeInArchitectureOut can serve its architecture model to coding agents (Claude Code, Cursor and other MCP clients),
 so an agent can check where code belongs and whether a new import is allowed *before* it edits.
 
 ```bash
@@ -200,7 +200,7 @@ archilens serve-mcp --repo /path/to/repo --transport sse --port 8766
 | `find_capability_owner(feature_description)` | Which module and capability a feature most likely belongs to |
 
 The server re-analyses automatically when the repository changes: a new commit, uncommitted edits,
-a change to `.archilens.yml`, or an ArchiLens upgrade. Snapshots of clean work trees are cached in
+a change to `.archilens.yml`, or an CodeInArchitectureOut upgrade. Snapshots of clean work trees are cached in
 `~/.archilens/snapshots.db`; `--refresh` clears the cache for the repository.
 
 ---
@@ -245,7 +245,7 @@ analysis:
 
 #### How files are grouped into modules
 
-A module is a directory. ArchiLens first finds the *source roots*: the repository root, Python source
+A module is a directory. CodeInArchitectureOut first finds the *source roots*: the repository root, Python source
 roots such as `src/`, JVM roots such as `src/main/java`, directories with a `go.mod`, and JS/TS workspace
 packages (directories with their own `package.json`). Below a root it skips directories that contain no
 files and only one subdirectory, such as Java's `com/acme/shop` or a lone `src/<package>`, and the next
@@ -292,7 +292,7 @@ capabilities:
 
 ### External Systems
 
-The L0 diagram shows what your system talks to. **ArchiLens detects the common ones from your
+The L0 diagram shows what your system talks to. **CodeInArchitectureOut detects the common ones from your
 third-party imports, with no configuration and no AI:** `psycopg2` means PostgreSQL,
 `@aws-sdk/client-s3` means Amazon S3, `org.springframework.kafka` means Kafka,
 `github.com/redis/go-redis` means Redis. On Django it finds PostgreSQL, MySQL, Oracle, Redis,
@@ -408,7 +408,7 @@ ai:
   signature outline of each new module.
 
 **Entry points.** Process flows start from entry points, one AI request each. If `analysis.entry_points`
-is not set, ArchiLens detects up to 5, in this order:
+is not set, CodeInArchitectureOut detects up to 5, in this order:
 
 1. Console scripts in `pyproject.toml` (`[project.scripts]`, `[project.gui-scripts]`,
    `[tool.poetry.scripts]`), and `bin` and `main` in `package.json`. A target only counts if it is a
@@ -425,7 +425,7 @@ the next run and their summaries don't change wording.
 
 **What it used.** `analyze` logs the AI usage of each run, and the `diff --ai` report credits it under
 the summary, e.g. *AI usage: 1 request: 1,039 input and 275 output tokens*, or *answered from cache*.
-Input includes prompt-cache reads and writes, and output includes thinking. ArchiLens reports tokens
+Input includes prompt-cache reads and writes, and output includes thinking. CodeInArchitectureOut reports tokens
 rather than dollars because prices change; see [Anthropic's pricing](https://www.anthropic.com/pricing)
 for your model.
 
@@ -487,7 +487,7 @@ archilens check --repo . --json-output
 
 ## GitHub Actions Integration
 
-### Using the ArchiLens action
+### Using the CodeInArchitectureOut action
 
 The action is listed on the [GitHub Marketplace](https://github.com/marketplace/actions/archilens-architecture-analysis). The composite action runs the analysis, posts (and on later pushes, updates) one architecture-diff
 comment per pull request, and uploads the diagrams as a workflow artifact. The comment opens with a
@@ -531,7 +531,7 @@ jobs:
 | `fail-on-violations` | `false` | Fail the job when the PR introduces a violation of a rule with `action: "fail"` |
 | `diagrams-output` | `.archilens/diagrams` | Where diagrams are written |
 
-With `enable-ai`, the action keeps ArchiLens's AI answer cache between runs (`actions/cache`), so a
+With `enable-ai`, the action keeps CodeInArchitectureOut's AI answer cache between runs (`actions/cache`), so a
 re-run, or a push that doesn't change what a request contains, costs nothing.
 
 [Here is a complete comment](https://raw.githubusercontent.com/saurabh-oss/archilens/master/docs/images/pr-comment-full.png), as the action posted it on PR #23.
@@ -579,7 +579,7 @@ jobs:
 
       - name: Commit Diagrams
         run: |
-          git config user.name "ArchiLens Bot"
+          git config user.name "CodeInArchitectureOut Bot"
           git config user.email "archilens[bot]@users.noreply.github.com"
           git add .archilens/diagrams/
           git diff --cached --quiet || git commit -m "docs: update architecture diagrams [skip ci]"
@@ -603,14 +603,14 @@ jobs:
         run: python -m archilens diff --base "origin/$BASE_REF" --head HEAD
 ```
 
-**The rules file comes from the pull request.** On a pull request ArchiLens reads `.archilens.yml`
+**The rules file comes from the pull request.** On a pull request CodeInArchitectureOut reads `.archilens.yml`
 from the pull request itself, so a PR can remove or relax the rules that judge it. When the file
 differs between base and head, the report opens with a notice saying so. If your rules are a gate,
 add `.archilens.yml` to `CODEOWNERS`; [SECURITY.md](SECURITY.md) has the details.
 
 ---
 
-## Architecture of ArchiLens Itself
+## Architecture of CodeInArchitectureOut Itself
 
 ```
 archilens/
@@ -657,7 +657,7 @@ archilens/
 │       └── archilens.example.yml # Annotated config written by `archilens init`
 ├── docs/
 │   ├── index.html                # GitHub Pages landing site
-│   ├── architecture.html         # How ArchiLens is built: pipeline, decisions, its own diagram
+│   ├── architecture.html         # How CodeInArchitectureOut is built: pipeline, decisions, its own diagram
 │   └── configs/                  # Example configs: Spring, Django, NestJS
 ├── scripts/
 │   └── render_check.py           # Renders every diagram format with the official tools (CI)
@@ -665,11 +665,11 @@ archilens/
 ├── github_action/
 │   └── action.yml                # Identical copy for the older `.../github_action@` path
 ├── tests/                        # pytest suite (CLI, analysis, generators, MCP, viewer)
-├── .archilens.yml                # ArchiLens's own architecture rules, checked on every PR
+├── .archilens.yml                # CodeInArchitectureOut's own architecture rules, checked on every PR
 ├── .github/workflows/
 │   ├── ci.yml                    # Tests (Linux, Windows, macOS), Ruff, mypy, diagram rendering
 │   ├── publish.yml               # PyPI release on v*.*.* tags
-│   └── archilens.yml             # Runs the ArchiLens action on ArchiLens's own PRs
+│   └── archilens.yml             # Runs the CodeInArchitectureOut action on CodeInArchitectureOut's own PRs
 ├── pyproject.toml                # Project metadata + dependencies
 └── README.md
 ```
@@ -788,7 +788,7 @@ Contributions are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) has the setup and 
    and PHP have no issue yet.
 2. **Example configs:** one for an application (a Go service, say) would show layering rules that the
    three framework examples in [`docs/configs/`](docs/configs/) don't.
-3. **The external-system catalog:** a package ArchiLens should recognise is a one-line change in
+3. **The external-system catalog:** a package CodeInArchitectureOut should recognise is a one-line change in
    `archilens/analyzers/external.py`.
 4. **Pattern detection:** more architectural patterns (CQRS, Saga, ...).
 

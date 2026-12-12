@@ -1,6 +1,6 @@
 """
 Project types that used to come out empty: modern Node (.mjs/.cjs/.mts/.cts), Vue and
-Svelte single-file components, and languages ArchiLens finds but cannot analyse yet,
+Svelte single-file components, and languages CodeInArchitectureOut finds but cannot analyse yet,
 which now say so instead of drawing modules with nothing between them.
 """
 
@@ -16,7 +16,7 @@ from archilens.analyzers.dependencies import ANALYZED_LANGUAGES, unanalyzed_lang
 from archilens.analyzers.discovery import EXTENSION_MAP, LANGUAGE_NAMES, discover_files
 from archilens.analyzers.embedded import script_source
 from archilens.cli import main
-from archilens.config import ArchiLensConfig
+from archilens.config import CodeInArchitectureOutConfig
 from archilens.engine import analyze_repository
 from archilens.generators.d2 import D2Generator
 from archilens.generators.mermaid import generate_module_architecture
@@ -34,7 +34,7 @@ def _repo(root: Path, files: dict[str, str]) -> Path:
 
 
 def _analyze(repo: Path) -> ArchSnapshot:
-    return analyze_repository(repo, ArchiLensConfig(), use_ai=False)
+    return analyze_repository(repo, CodeInArchitectureOutConfig(), use_ai=False)
 
 
 def _module_edges(snap: ArchSnapshot) -> set[tuple[str, str]]:
@@ -55,7 +55,7 @@ class TestModernNode:
             "types/api.mts": 'import type { Shape } from "../lib/shape.cjs";\nexport type Api = Shape;\n',
             "lib/shape.cts": "export interface Shape { id: string }\n",
         })
-        files, _ = discover_files(repo, ArchiLensConfig())
+        files, _ = discover_files(repo, CodeInArchitectureOutConfig())
         assert {f.relative_path: f.language for f in files} == {
             "index.mjs": "javascript", "lib/helper.mjs": "javascript", "tools/build.cjs": "javascript",
             "lib/legacy.cjs": "javascript", "types/api.mts": "typescript", "lib/shape.cts": "typescript",
@@ -128,7 +128,7 @@ class TestLanguagesNotAnalysedYet:
             "Shop/Orders/tests/OrderTests.cs": "class OrderTests {}\n",
             "core/lib.rs": "pub fn f() {}\n",
         })
-        files, _ = discover_files(repo, ArchiLensConfig())
+        files, _ = discover_files(repo, CodeInArchitectureOutConfig())
         assert unanalyzed_languages(files) == {"C#": 2, "Rust": 1}
 
     def test_the_note_names_languages_most_files_first(self):
@@ -144,12 +144,12 @@ class TestLanguagesNotAnalysedYet:
             _analyze(repo)  # diff and history analyse the same repository more than once
         warnings = [r.getMessage() for r in caplog.records if "Not analysed" in r.getMessage()]
         assert warnings == [
-            "Not analysed: 1 C# file. ArchiLens groups them into modules but does not read their imports or "
+            "Not analysed: 1 C# file. CodeInArchitectureOut groups them into modules but does not read their imports or "
             "classes yet, so those modules show no dependencies."
         ]
         assert "> **Not analysed: 1 C# file." in generate_module_architecture(snap)
-        assert "# Not analysed: 1 C# file." in D2Generator(ArchiLensConfig()).module_architecture(snap)
-        assert "' Not analysed: 1 C# file." in PlantUMLGenerator(ArchiLensConfig()).module_architecture(snap)
+        assert "# Not analysed: 1 C# file." in D2Generator(CodeInArchitectureOutConfig()).module_architecture(snap)
+        assert "' Not analysed: 1 C# file." in PlantUMLGenerator(CodeInArchitectureOutConfig()).module_architecture(snap)
 
     def test_fully_supported_project_gets_no_note(self, tmp_path):
         snap = _analyze(_repo(tmp_path, {"a/x.py": "import b.y\n", "b/y.py": "z = 1\n"}))

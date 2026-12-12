@@ -1,7 +1,7 @@
 """
 Example apps, docs and benchmarks at the repository root are not architecture;
 init also leaves out tooling and integration-test folders, visibly. Found by
-running ArchiLens on Express, FastAPI, NestJS and Flask.
+running CodeInArchitectureOut on Express, FastAPI, NestJS and Flask.
 """
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ from click.testing import CliRunner
 
 from archilens.analyzers.discovery import discover_files
 from archilens.cli import _tolerant_streams, main
-from archilens.config import ArchiLensConfig, load_config
+from archilens.config import CodeInArchitectureOutConfig, load_config
 
 
 def _repo(root: Path, files: list[str]) -> Path:
@@ -25,7 +25,7 @@ def _repo(root: Path, files: list[str]) -> Path:
 
 
 def _paths(repo: Path) -> set[str]:
-    files, _ = discover_files(repo, ArchiLensConfig())
+    files, _ = discover_files(repo, CodeInArchitectureOutConfig())
     return {f.relative_path for f in files}
 
 
@@ -68,7 +68,7 @@ def test_init_leaves_out_tooling_and_integration_folders_and_says_so(tmp_path):
     assert "#   - integration" not in written  # not offered as a module either
     config = load_config(tmp_path)
     # The written list starts from the defaults, so nothing they cover is lost.
-    assert set(ArchiLensConfig().analysis.exclude) <= set(config.analysis.exclude)
+    assert set(CodeInArchitectureOutConfig().analysis.exclude) <= set(config.analysis.exclude)
     assert _paths_with(tmp_path, config) == {"packages/core/a.py", "packages/core/b.py", "packages/common/c.py"}
 
 
@@ -78,7 +78,7 @@ def test_init_keeps_folders_it_has_no_reason_to_doubt(tmp_path):
     assert "Left out" not in result.output
 
 
-def _paths_with(repo: Path, config: ArchiLensConfig) -> set[str]:
+def _paths_with(repo: Path, config: CodeInArchitectureOutConfig) -> set[str]:
     files, _ = discover_files(repo, config)
     return {f.relative_path for f in files}
 

@@ -14,7 +14,7 @@ from pathlib import Path
 import pytest
 
 from archilens.analyzers.evolution import RefSnapshot
-from archilens.config import ArchiLensConfig, Capability, CIRule, ExternalSystem
+from archilens.config import CodeInArchitectureOutConfig, Capability, CIRule, ExternalSystem
 from archilens.models import (
     ArchEdge,
     ArchNode,
@@ -237,7 +237,7 @@ class TestDiffCompute:
     def test_check_rules_no_layer_skip(self):
         from archilens.analyzers.diff import check_rules, compute_diff
         rule = CIRule(name="no-layer-skip", action="fail", from_pattern="ui/*", to_pattern="db/*")
-        config = ArchiLensConfig()
+        config = CodeInArchitectureOutConfig()
         config.ci.rules = [rule]
 
         edge = ArchEdge(source="module:ui/app", target="module:db/repo",
@@ -288,7 +288,7 @@ class TestDiffCompute:
         head = self._snap(nodes=[_module_node("module:new", "New")], ref="v2")
         diff = compute_diff(base, head)
         md = format_diff_as_markdown(diff)
-        assert "## ArchiLens" in md
+        assert "## CodeInArchitectureOut" in md
         assert "v1" in md
         assert "v2" in md
 
@@ -412,7 +412,7 @@ class TestMermaidL1Capabilities:
     def test_l0_with_external_systems_and_flows(self, two_module_snap):
         from archilens.generators.mermaid import generate_system_context
 
-        config = ArchiLensConfig()
+        config = CodeInArchitectureOutConfig()
         config.external_systems = [
             ExternalSystem(name="Stripe", type="external_api", description="Payments"),
             ExternalSystem(name="Redis", type="cache", description="Cache"),
@@ -468,7 +468,7 @@ class TestMermaidIndex:
         from archilens.generators.mermaid import MermaidGenerator
 
         two_module_snap.capability_map = {"Commerce": ["module:orders"]}
-        config = ArchiLensConfig()
+        config = CodeInArchitectureOutConfig()
         gen = MermaidGenerator(config)
         fake_files = [Path("L0.md"), Path("L1.md"), Path("INDEX.md")]
         result = gen.index(two_module_snap, fake_files)
@@ -484,7 +484,7 @@ class TestEngineHelpers:
     def test_apply_capability_mappings(self, two_module_snap):
         from archilens.engine import _apply_capability_mappings
 
-        config = ArchiLensConfig()
+        config = CodeInArchitectureOutConfig()
         # _apply_capability_mappings resolves via node.file_path or node.id.replace("module:", "")
         config.capabilities = [
             Capability(name="Payments", modules=["payments"]),
@@ -505,7 +505,7 @@ class TestEngineHelpers:
         payments.file_path = "src/payments"
         snap = ArchSnapshot(project_name="Shop", nodes=[orders, payments])
 
-        config = ArchiLensConfig()
+        config = CodeInArchitectureOutConfig()
         config.capabilities = [Capability(name="Order Management", modules=["src/orders/**"])]
         _apply_capability_mappings(snap, config)
 
@@ -516,7 +516,7 @@ class TestEngineHelpers:
     def test_apply_capability_mappings_no_match(self, two_module_snap):
         from archilens.engine import _apply_capability_mappings
 
-        config = ArchiLensConfig()
+        config = CodeInArchitectureOutConfig()
         config.capabilities = [Capability(name="Infra", modules=["module:infra/*"])]
         _apply_capability_mappings(two_module_snap, config)
         assert "Infra" not in two_module_snap.capability_map
@@ -580,7 +580,7 @@ class TestGeneratorTextSafety:
     def test_file_names_are_portable_and_unique(self, tmp_path):
         from archilens.generators.base import get_generator
 
-        config = ArchiLensConfig()
+        config = CodeInArchitectureOutConfig()
         snap = ArchSnapshot(project_name="t", nodes=[
             ArchNode(id="module:api/orders", name="Orders: <EU>", node_type=NodeType.MODULE, level=DiagramLevel.MODULE,
                      file_path="api/orders", children=["class:a.py:A"]),
@@ -606,7 +606,7 @@ class TestGeneratorTextSafety:
                             label="2 imports", weight=2)],
             capability_map={"Core": ["module:a"]},
         )
-        out = D2Generator(ArchiLensConfig()).module_architecture(snap)
+        out = D2Generator(CodeInArchitectureOutConfig()).module_architecture(snap)
         # The full path into the capability container; line width (not a label) shows the 2 imports.
         assert "cap_0_Core.module_a -> module_b: {style.stroke-width: 4}" in out.splitlines()
 
@@ -617,7 +617,7 @@ class TestGeneratorTextSafety:
             FlowStep(order=1, actor="A", action="call: {x}", target="B", condition="ok"),
             FlowStep(order=2, actor="B", action="emit", target="C", is_async=True),
         ])
-        out = D2Generator(ArchiLensConfig()).process_flow(flow)
+        out = D2Generator(CodeInArchitectureOutConfig()).process_flow(flow)
         assert ".->" not in out
         assert 'g0: "if ok" {' in out
         assert '  a0_A -> a1_B: "call: {x}"' in out

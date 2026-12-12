@@ -37,7 +37,7 @@ logger = logging.getLogger(__name__)
 # ---------------------------------------------------------------------------
 
 # Patterns for extracting imports across languages. Its keys, plus the script hosts
-# (Vue, Svelte), are the languages ArchiLens reads imports and classes from.
+# (Vue, Svelte), are the languages CodeInArchitectureOut reads imports and classes from.
 IMPORT_PATTERNS: dict[str, list[re.Pattern[str]]] = {
     "python": [
         re.compile(r"^\s*import\s+([\w.]+)", re.MULTILINE),
@@ -563,7 +563,7 @@ def _file_component(components_in: dict[str, list[ArchNode]], file_path: str) ->
     return declared[0].id if len(declared) == 1 else None
 
 
-#: Languages whose imports and classes ArchiLens reads. Files in any other language are
+#: Languages whose imports and classes CodeInArchitectureOut reads. Files in any other language are
 #: still grouped into modules, but those modules get no dependencies or components.
 ANALYZED_LANGUAGES = frozenset(IMPORT_PATTERNS) | SCRIPT_HOSTS
 

@@ -17,7 +17,7 @@ from pathlib import Path
 
 from archilens.analyzers.entry_points import detect_entry_points
 from archilens.analyzers.layout import ModuleLayout
-from archilens.config import ArchiLensConfig
+from archilens.config import CodeInArchitectureOutConfig
 from archilens.utils import has_control_chars, inside
 
 logger = logging.getLogger(__name__)
@@ -136,7 +136,7 @@ class Module:
 
 def discover_files(
     repo_path: str | Path,
-    config: ArchiLensConfig,
+    config: CodeInArchitectureOutConfig,
 ) -> tuple[list[SourceFile], dict[str, Module]]:
     """
     Discover all source files in the repository and organize them into modules.

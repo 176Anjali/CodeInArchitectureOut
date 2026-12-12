@@ -15,10 +15,10 @@ from click.testing import CliRunner
 
 from archilens.analyzers.discovery import discover_files
 from archilens.cli import main
-from archilens.config import ArchiLensConfig, _parse_config, load_config
+from archilens.config import CodeInArchitectureOutConfig, _parse_config, load_config
 
 ROOT = Path(__file__).parent.parent
-DEFAULTS = ArchiLensConfig().analysis.exclude
+DEFAULTS = CodeInArchitectureOutConfig().analysis.exclude
 
 FILES = {
     "src/app/service.py": "class Service:\n    pass\n",
@@ -43,7 +43,7 @@ def _analysed_folders(repo: Path) -> set[str]:
 
 
 def test_defaults_have_nothing_extra():
-    analysis = ArchiLensConfig().analysis
+    analysis = CodeInArchitectureOutConfig().analysis
     assert analysis.exclude_also == []
     assert analysis.excluded() == DEFAULTS
 
@@ -88,7 +88,7 @@ def test_init_writes_the_full_list_and_says_why(tmp_path):
     result = CliRunner().invoke(main, ["init", "--repo", str(repo)])
     assert result.exit_code == 0, result.output
     text = (repo / ".archilens.yml").read_text(encoding="utf-8")
-    assert "`exclude` replaces ArchiLens's default list" in text
+    assert "`exclude` replaces CodeInArchitectureOut's default list" in text
     assert "  # exclude_also:\n" in text  # offered, commented out
     analysis = load_config(repo).analysis
     assert set(DEFAULTS) <= set(analysis.exclude) and analysis.exclude_also == []

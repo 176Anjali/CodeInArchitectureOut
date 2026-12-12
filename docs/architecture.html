@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>How ArchiLens is built — the approach, the pipeline and the decisions behind it</title>
-  <meta name="description" content="A technical tour of ArchiLens: how it turns a Git repository into a dependency graph without running it, what it is built with, and the architectural decisions behind it.">
+  <title>How CodeInArchitectureOut is built — the approach, the pipeline and the decisions behind it</title>
+  <meta name="description" content="A technical tour of CodeInArchitectureOut: how it turns a Git repository into a dependency graph without running it, what it is built with, and the architectural decisions behind it.">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="How ArchiLens is built">
-  <meta property="og:description" content="From an import statement to an arrow on a diagram: the pipeline, the tools and the decisions behind ArchiLens.">
+  <meta property="og:title" content="How CodeInArchitectureOut is built">
+  <meta property="og:description" content="From an import statement to an arrow on a diagram: the pipeline, the tools and the decisions behind CodeInArchitectureOut.">
   <meta property="og:image" content="https://saurabh-oss.github.io/archilens/og.png">
   <meta property="og:url" content="https://saurabh-oss.github.io/archilens/architecture.html">
   <meta name="twitter:card" content="summary_large_image">
@@ -171,7 +171,7 @@
 
 <nav>
   <div class="container">
-    <a class="logo" href="./"><span class="hex">⬡</span> ArchiLens</a>
+    <a class="logo" href="./"><span class="hex">⬡</span> CodeInArchitectureOut</a>
     <div class="nav-links">
       <a class="sec" href="#approach">Approach</a>
       <a class="sec" href="#pipeline">Pipeline</a>
@@ -191,7 +191,7 @@
     <span class="eyebrow">Under the hood</span>
     <h1>From an import statement to <span class="grad-text">an arrow on a diagram.</span></h1>
     <p class="lead">
-      ArchiLens reads a Git repository without running it, turns its imports into a dependency graph,
+      CodeInArchitectureOut reads a Git repository without running it, turns its imports into a dependency graph,
       and produces diagrams, rule checks and pull-request reports from that one graph. This page explains
       how it does that, what it is built with, and the decisions behind it.
     </p>
@@ -211,7 +211,7 @@
   <div class="container">
     <span class="eyebrow">The approach</span>
     <h2>Derive a model from the code. Everything else is a view of it.</h2>
-    <p class="sub">Most architecture tools either draw a diagram once or ask a language model to describe the code. ArchiLens does neither. It builds a model deterministically and treats diagrams, rules and reports as different ways of looking at it.</p>
+    <p class="sub">Most architecture tools either draw a diagram once or ask a language model to describe the code. CodeInArchitectureOut does neither. It builds a model deterministically and treats diagrams, rules and reports as different ways of looking at it.</p>
     <div class="three">
       <div class="tile"><div class="n">01</div><h3>Static first</h3><p>Parsing, import resolution, the graph, the rules and the diff use no AI. The same commit always gives the same result, which is what lets it gate a build.</p></div>
       <div class="tile"><div class="n">02</div><h3>AI only describes</h3><p>With your own key, a model adds module summaries, process flows and a review of each pull request. No rule and no exit code depends on what it writes.</p></div>
@@ -254,7 +254,7 @@
   <div class="container">
     <span class="eyebrow">A worked example</span>
     <h2>What happens to one import.</h2>
-    <p class="sub">The step that matters most is resolution. An import is only a string until ArchiLens finds the file it means, and only a file in the repository can become a dependency.</p>
+    <p class="sub">The step that matters most is resolution. An import is only a string until CodeInArchitectureOut finds the file it means, and only a file in the repository can become a dependency.</p>
     <div class="trace">
       <div class="hop"><div class="k">In the source</div><pre>// orders/OrderService.kt
 import <em>com.acme.billing.Invoice</em></pre><p>Tree-sitter finds the import node. A comment or a string that looks like an import is not one.</p></div>
@@ -302,18 +302,18 @@ flowchart LR
 <section id="itself">
   <div class="container">
     <span class="eyebrow">Its own architecture</span>
-    <h2>ArchiLens, as ArchiLens sees it.</h2>
-    <p class="sub">This is the module diagram ArchiLens generates for its own repository: every box and arrow below comes from its imports. The five groups are business capabilities declared in its <code>.archilens.yml</code>, and line width shows how many imports a dependency carries.</p>
+    <h2>CodeInArchitectureOut, as CodeInArchitectureOut sees it.</h2>
+    <p class="sub">This is the module diagram CodeInArchitectureOut generates for its own repository: every box and arrow below comes from its imports. The five groups are business capabilities declared in its <code>.archilens.yml</code>, and line width shows how many imports a dependency carries.</p>
     <div class="diagram">
       <div class="bar"><span class="real"><b>Real output</b> · <code>archilens analyze</code> on this repository at v0.19.0</span><span>drawn top-down here to fit the page</span></div>
-      <div class="canvas"><div class="mermaid-out" style="--min:900px" role="img" aria-label="Module diagram of ArchiLens. Core holds the CLI, config, engine, models, rules and utils. Static Analysis holds the analyzers. Diagram Generation holds the generators. AI Enrichment holds the AI module. Integrations holds the viewer and the MCP server. The engine depends on analyzers, generators and AI; nothing depends on the CLI; models depend on nothing."></div></div>
+      <div class="canvas"><div class="mermaid-out" style="--min:900px" role="img" aria-label="Module diagram of CodeInArchitectureOut. Core holds the CLI, config, engine, models, rules and utils. Static Analysis holds the analyzers. Diagram Generation holds the generators. AI Enrichment holds the AI module. Integrations holds the viewer and the MCP server. The engine depends on analyzers, generators and AI; nothing depends on the CLI; models depend on nothing."></div></div>
       <script type="text/plain" class="mermaid-src">
 flowchart TB
     classDef module fill:#1168bd,stroke:#5aa0e6,color:#fff
     classDef small fill:#2a74c4,stroke:#7cb4ec,color:#fff
 
     subgraph Core["Core"]
-        module_archilens["Archilens"]:::module
+        module_archilens["CodeInArchitectureOut"]:::module
         module_archilens_config["Config"]:::module
         module_archilens_engine["Engine"]:::module
         module_archilens_models["Models"]:::module
@@ -386,10 +386,10 @@ flowchart TB
     linkStyle 0 stroke-width:4px
       </script>
     </div>
-    <p class="caption">"Archilens" is the top-level module, which holds only the command-line interface. It imports eight other modules; nothing imports it.</p>
+    <p class="caption">"CodeInArchitectureOut" is the top-level module, which holds only the command-line interface. It imports eight other modules; nothing imports it.</p>
 
     <h3 style="margin-top:44px">The rules it holds itself to</h3>
-    <p class="sub" style="margin-top:8px">The same file declares seven rules, checked on every pull request to this repository by the ArchiLens action. They are the architecture above, written down so it cannot drift.</p>
+    <p class="sub" style="margin-top:8px">The same file declares seven rules, checked on every pull request to this repository by the CodeInArchitectureOut action. They are the architecture above, written down so it cannot drift.</p>
     <ul class="rules">
       <li><code>models-are-a-leaf</code><br>The data model imports nothing else in the package.</li>
       <li><code>analysis-without-ai</code><br>Static analysis never imports the AI code.</li>
@@ -406,7 +406,7 @@ flowchart TB
   <div class="container">
     <span class="eyebrow">On a pull request</span>
     <h2>Two analyses, one comparison.</h2>
-    <p class="sub">The diff is not a text diff. ArchiLens analyses the base commit and the head commit separately and compares the two snapshots. It reads both trees straight from Git's object store into temporary directories, so the working tree is never touched and no hook runs.</p>
+    <p class="sub">The diff is not a text diff. CodeInArchitectureOut analyses the base commit and the head commit separately and compares the two snapshots. It reads both trees straight from Git's object store into temporary directories, so the working tree is never touched and no hook runs.</p>
     <div class="diagram">
       <div class="bar"><b>What the GitHub Action does on each push to a pull request</b><span>the model step runs only with <code>enable-ai</code></span></div>
       <div class="canvas"><div class="mermaid-out" style="--min:760px" role="img" aria-label="Sequence: the GitHub Action passes the base and head commits to archilens diff, which reads both trees from Git, analyses each, compares the snapshots, asks the rule engine which violations are new, optionally asks a model for a review, and returns a report that the action posts as one updated comment."></div></div>
@@ -476,7 +476,7 @@ sequenceDiagram
         <p><span class="lbl why">Why</span>Unit tests passed on syntax the renderers rejected, and every language change found bugs on real code. CI renders each diagram with the official tools, and changes are run on projects such as Django, NestJS and Now in Android.</p>
         <p><span class="lbl cost">Cost</span>A slower CI job, and manual runs before a release.</p></div>
       <div class="decision"><h3>Its own rules, enforced on itself</h3>
-        <p><span class="lbl why">Why</span>The seven rules above run on every pull request to ArchiLens. They have caught real drift, such as the command line quietly gaining a ninth dependency.</p>
+        <p><span class="lbl why">Why</span>The seven rules above run on every pull request to CodeInArchitectureOut. They have caught real drift, such as the command line quietly gaining a ninth dependency.</p>
         <p><span class="lbl cost">Cost</span>Some changes need a detour to keep a boundary intact.</p></div>
     </div>
   </div>
@@ -514,7 +514,7 @@ sequenceDiagram
     <ul class="limits">
       <li><b>Dependencies are imports.</b> Injection by string token, reflection and container lookups are not seen.</li>
       <li><b>Modules are directories.</b> A codebase organised some other way needs configuration.</li>
-      <li><b>Six languages are parsed.</b> C#, Rust, Ruby and PHP files are grouped into modules but not analysed, and ArchiLens says so on the diagram.</li>
+      <li><b>Six languages are parsed.</b> C#, Rust, Ruby and PHP files are grouped into modules but not analysed, and CodeInArchitectureOut says so on the diagram.</li>
       <li><b>Process flows come from a model.</b> They are inferred from entry-point files and can be wrong.</li>
       <li><b>The rules file is read from the pull request.</b> A pull request can change the rules that judge it, so the report says when it has.</li>
     </ul>
@@ -530,7 +530,7 @@ sequenceDiagram
 
 <footer>
   <div class="container">
-    <div><span style="color:var(--blue)">⬡</span> ArchiLens · MIT License · built with Claude</div>
+    <div><span style="color:var(--blue)">⬡</span> CodeInArchitectureOut · MIT License · built with Claude</div>
     <div>
       <a href="./">Overview</a>
       <a href="https://github.com/saurabh-oss/archilens">GitHub</a>

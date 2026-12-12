@@ -1,6 +1,6 @@
-# ArchiLens on ArchiLens: every pull request is checked against the rules in
+# CodeInArchitectureOut on CodeInArchitectureOut: every pull request is checked against the rules in
 # .archilens.yml, using the composite action from this checkout and the
-# ArchiLens code under review (install: "."). The comment opens with an AI
+# CodeInArchitectureOut code under review (install: "."). The comment opens with an AI
 # review; PRs from forks get no secrets, so theirs is the static report.
 
 name: Architecture
@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   archilens:
-    name: ArchiLens
+    name: CodeInArchitectureOut
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

@@ -10,7 +10,7 @@ from pathlib import Path
 
 from archilens.analyzers.discovery import discover_files
 from archilens.analyzers.entry_points import MAX_DETECTED
-from archilens.config import ArchiLensConfig
+from archilens.config import CodeInArchitectureOutConfig
 from archilens.generators.base import shorten
 from archilens.generators.mermaid import MermaidGenerator, generate_module_architecture
 from archilens.models import ArchNode, ArchSnapshot, DiagramLevel, NodeType, ProcessFlow
@@ -24,8 +24,8 @@ def _repo(tmp_path: Path, files: dict[str, str]) -> Path:
     return tmp_path
 
 
-def _entries(repo: Path, config: ArchiLensConfig | None = None) -> dict[str, str]:
-    files, _ = discover_files(repo, config or ArchiLensConfig())
+def _entries(repo: Path, config: CodeInArchitectureOutConfig | None = None) -> dict[str, str]:
+    files, _ = discover_files(repo, config or CodeInArchitectureOutConfig())
     return {f.relative_path: f.entry_type for f in files if f.is_entry_point}
 
 
@@ -122,7 +122,7 @@ class TestLimitsAndConfig:
 
     def test_configured_entry_points_replace_detection(self, tmp_path):
         repo = _repo(tmp_path, {"main.go": "package main\n", "handlers/orders.go": ""})
-        config = ArchiLensConfig()
+        config = CodeInArchitectureOutConfig()
         config.analysis.entry_points = [{"pattern": "handlers/*.go", "type": "http_handler"}]
         assert _entries(repo, config) == {"handlers/orders.go": "http_handler"}
 
@@ -164,14 +164,14 @@ class TestDiagramText:
         assert "<small>Handles order placement | cancellation and refunds for…</small>" in diagram
 
     def test_index_describes_each_diagram(self, tmp_path):
-        MermaidGenerator(ArchiLensConfig()).generate_all(_snapshot(), tmp_path)
+        MermaidGenerator(CodeInArchitectureOutConfig()).generate_all(_snapshot(), tmp_path)
         index = (tmp_path / "INDEX.md").read_text(encoding="utf-8")
         assert "| Level | Diagram | Description |" in index
         assert "| Modules, grouped by business capability, and the dependencies between them |" in index
         assert "| Customer pays for a cart. |" in index
 
     def test_index_description_cannot_break_the_table(self):
-        index = MermaidGenerator(ArchiLensConfig()).index(
+        index = MermaidGenerator(CodeInArchitectureOutConfig()).index(
             _snapshot(), [Path("L2_orders_components.md")], {"L2_orders_components.md": "Orders | refunds"}
         )
         assert "| Orders \\| refunds |" in index

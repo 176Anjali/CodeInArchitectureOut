@@ -318,7 +318,7 @@ def test_action_counts_violations_by_the_marker_the_report_uses():
 
 
 def test_repository_config_passes_its_own_fail_rules():
-    """ArchiLens's own .archilens.yml (also enforced in CI by .github/workflows/archilens.yml)."""
+    """CodeInArchitectureOut's own .archilens.yml (also enforced in CI by .github/workflows/archilens.yml)."""
     from archilens.engine import analyze_repository
 
     repo = Path(__file__).parent.parent

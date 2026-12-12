@@ -16,7 +16,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from archilens.config import ArchiLensConfig
+from archilens.config import CodeInArchitectureOutConfig
 from archilens.generators.base import (
     L1_MAX_EDGES,
     L2_MAX_COMPONENTS,
@@ -61,7 +61,7 @@ class MermaidGenerator(DiagramGenerator):
 
 def generate_all_diagrams(
     snapshot: ArchSnapshot,
-    config: ArchiLensConfig,
+    config: CodeInArchitectureOutConfig,
     output_dir: str | Path,
 ) -> list[Path]:
     """Generate all configured diagram levels (Mermaid format)."""
@@ -75,7 +75,7 @@ def generate_all_diagrams(
 
 def generate_system_context(
     snapshot: ArchSnapshot,
-    config: ArchiLensConfig,
+    config: CodeInArchitectureOutConfig,
 ) -> str:
     """Generate L0 System Context diagram."""
     lines = [

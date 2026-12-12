@@ -39,7 +39,7 @@ def test_ai_is_opt_in():
     assert action["inputs"]["enable-ai"]["default"] == "false"
     assert action["inputs"]["ai-diagrams"]["default"] == "false"
     steps = {step["name"]: step for step in action["runs"]["steps"]}
-    assert '[ "$ENABLE_AI" = "true" ]' in steps["Install ArchiLens"]["run"]
+    assert '[ "$ENABLE_AI" = "true" ]' in steps["Install CodeInArchitectureOut"]["run"]
     # AI diagrams cost about a request per module per run, so they need both switches.
     assert (
         "(inputs.enable-ai != 'true' || inputs.ai-diagrams != 'true') && '--no-ai'"
@@ -63,7 +63,7 @@ def test_ai_answers_are_cached_between_runs_only_with_ai():
     assert "github.run_id" in cache["with"]["key"]
     assert cache["with"]["key"].startswith(cache["with"]["restore-keys"].split("$")[0])
     names = list(steps)
-    assert names.index("Install ArchiLens") < names.index("Restore the AI answer cache")
+    assert names.index("Install CodeInArchitectureOut") < names.index("Restore the AI answer cache")
     assert names.index("Restore the AI answer cache") < names.index("Run Architecture Analysis")
 
 

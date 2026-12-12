@@ -1,1 +1,1 @@
-"""Interactive web viewer for ArchiLens architecture diagrams."""
+"""Interactive web viewer for CodeInArchitectureOut architecture diagrams."""

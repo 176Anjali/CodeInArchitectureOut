@@ -1,5 +1,5 @@
 """
-Tests for ArchiLens core analysis pipeline.
+Tests for CodeInArchitectureOut core analysis pipeline.
 """
 
 from pathlib import Path
@@ -8,7 +8,7 @@ import pytest
 
 from archilens.analyzers.dependencies import analyze_dependencies
 from archilens.analyzers.discovery import discover_files
-from archilens.config import ArchiLensConfig, load_config
+from archilens.config import CodeInArchitectureOutConfig, load_config
 from archilens.models import DiagramLevel
 
 # ---------------------------------------------------------------------------
@@ -76,8 +76,8 @@ def sample_repo(tmp_path: Path) -> Path:
 
 
 @pytest.fixture
-def default_config() -> ArchiLensConfig:
-    return ArchiLensConfig(
+def default_config() -> CodeInArchitectureOutConfig:
+    return CodeInArchitectureOutConfig(
         project_name="Test Project",
         analysis=__import__("archilens.config", fromlist=["AnalysisConfig"]).AnalysisConfig(
             languages=["python"],

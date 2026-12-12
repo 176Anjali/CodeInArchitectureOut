@@ -1,12 +1,12 @@
 name: Feature request
-description: Something ArchiLens should do, or do differently
+description: Something CodeInArchitectureOut should do, or do differently
 labels: ["enhancement"]
 body:
   - type: textarea
     id: problem
     attributes:
       label: The problem
-      description: What are you trying to do, and where does ArchiLens get in the way? Start from the situation, not the solution.
+      description: What are you trying to do, and where does CodeInArchitectureOut get in the way? Start from the situation, not the solution.
       placeholder: "Our monorepo has 300 modules, so even with l1_max_edges the module diagram is too dense to review in a PR."
     validations:
       required: true

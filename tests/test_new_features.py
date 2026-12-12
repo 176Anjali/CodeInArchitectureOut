@@ -17,7 +17,7 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from archilens.config import AnalysisConfig, ArchiLensConfig
+from archilens.config import AnalysisConfig, CodeInArchitectureOutConfig
 from archilens.models import (
     ArchEdge,
     ArchNode,
@@ -60,8 +60,8 @@ def sample_repo(tmp_path: Path) -> Path:
 
 
 @pytest.fixture
-def default_config() -> ArchiLensConfig:
-    return ArchiLensConfig(
+def default_config() -> CodeInArchitectureOutConfig:
+    return CodeInArchitectureOutConfig(
         project_name="Test Project",
         analysis=AnalysisConfig(languages=["python"]),
     )
@@ -685,7 +685,7 @@ class TestViewer:
     def test_index_returns_200(self, viewer_app):
         resp = viewer_app.get("/")
         assert resp.status_code == 200
-        assert b"ArchiLens" in resp.data
+        assert b"CodeInArchitectureOut" in resp.data
 
     def test_nav_returns_json_list(self, viewer_app):
         resp = viewer_app.get("/api/nav")
@@ -732,7 +732,7 @@ class TestViewer:
         # Pre-warm the cache
         viewer_app.get("/api/nav")
         # Refresh
-        resp = viewer_app.post("/api/refresh", headers={"X-ArchiLens": "refresh"})  # a POST: it changes state
+        resp = viewer_app.post("/api/refresh", headers={"X-CodeInArchitectureOut": "refresh"})  # a POST: it changes state
         assert resp.status_code == 200
         data = resp.get_json()
         assert data["status"] == "cache cleared"

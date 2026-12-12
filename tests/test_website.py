@@ -42,12 +42,12 @@ def test_three_diagrams_each_with_a_text_alternative():
 
 
 def test_its_own_diagram_names_every_module_of_the_package():
-    # "ArchiLens, as ArchiLens sees it" must not go stale when a module is added or removed.
+    # "CodeInArchitectureOut, as CodeInArchitectureOut sees it" must not go stale when a module is added or removed.
     packages = {p.name for p in (ROOT / "archilens").iterdir() if p.is_dir() and (p / "__init__.py").exists()}
     packages -= {"templates"}  # holds a YAML file, no Python to analyse
     drawn = set(re.findall(r"module_archilens_(\w+)\[", _diagrams()[1]))
     assert drawn == packages
-    assert 'module_archilens["Archilens"]' in _diagrams()[1]  # the top-level module: cli.py
+    assert 'module_archilens["CodeInArchitectureOut"]' in _diagrams()[1]  # the top-level module: cli.py
 
 
 def test_it_lists_the_rules_the_repository_really_has():

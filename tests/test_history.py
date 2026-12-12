@@ -13,7 +13,7 @@ from pathlib import Path
 import pytest
 
 from archilens.analyzers.evolution import analyze_evolution, generate_evolution_report
-from archilens.config import ArchiLensConfig
+from archilens.config import CodeInArchitectureOutConfig
 
 pytestmark = pytest.mark.skipif(shutil.which("git") is None, reason="git is not installed")
 
@@ -53,12 +53,12 @@ def repo(tmp_path: Path) -> Path:
 
 
 def test_default_refs_are_tags_then_head(repo):
-    timeline = analyze_evolution(repo, ArchiLensConfig())
+    timeline = analyze_evolution(repo, CodeInArchitectureOutConfig())
     assert [s.ref for s in timeline.refs] == ["v1.0", "v2.0", "HEAD"]
 
 
 def test_each_ref_is_really_analysed(repo):
-    timeline = analyze_evolution(repo, ArchiLensConfig())
+    timeline = analyze_evolution(repo, CodeInArchitectureOutConfig())
     v1, v2, head = timeline.refs
     assert sorted(v1.modules) == ["app/orders", "app/payments"]
     assert v1.dependencies == []
@@ -71,7 +71,7 @@ def test_each_ref_is_really_analysed(repo):
 
 
 def test_module_and_dependency_changes_between_refs(repo):
-    timeline = analyze_evolution(repo, ArchiLensConfig())
+    timeline = analyze_evolution(repo, CodeInArchitectureOutConfig())
     assert ("app/shipping", "v2.0") in timeline.additions
     assert timeline.dependency_additions == [
         ("app/orders", "app/payments", "v2.0"),
@@ -82,24 +82,24 @@ def test_module_and_dependency_changes_between_refs(repo):
 
 
 def test_configured_globs_expand_to_tags_and_missing_refs_are_skipped(repo):
-    config = ArchiLensConfig()
+    config = CodeInArchitectureOutConfig()
     config.baseline_refs = ["no-such-branch", "tags/v1*"]
     assert [s.ref for s in analyze_evolution(repo, config).refs] == ["v1.0", "HEAD"]
 
 
 def test_explicit_refs_are_used_as_given(repo):
-    timeline = analyze_evolution(repo, ArchiLensConfig(), refs=["v2.0", "v1.0"])
+    timeline = analyze_evolution(repo, CodeInArchitectureOutConfig(), refs=["v2.0", "v1.0"])
     assert [s.ref for s in timeline.refs] == ["v2.0", "v1.0"]
 
 
 def test_head_not_repeated_when_it_is_the_last_tag(repo):
     _git(repo, "tag", "v3.0")
-    assert [s.ref for s in analyze_evolution(repo, ArchiLensConfig()).refs] == ["v1.0", "v2.0", "v3.0"]
+    assert [s.ref for s in analyze_evolution(repo, CodeInArchitectureOutConfig()).refs] == ["v1.0", "v2.0", "v3.0"]
 
 
 def test_working_tree_is_untouched(repo):
     before = (repo / "app/shipping/carrier.py").read_text(encoding="utf-8")
-    analyze_evolution(repo, ArchiLensConfig())
+    analyze_evolution(repo, CodeInArchitectureOutConfig())
     assert (repo / "app/shipping/carrier.py").read_text(encoding="utf-8") == before
     status = subprocess.run(["git", "-C", str(repo), "status", "--porcelain"], capture_output=True, text=True)
     assert status.stdout == ""

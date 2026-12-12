@@ -13,7 +13,7 @@ import re
 from abc import ABC, abstractmethod
 from pathlib import Path
 
-from archilens.config import ArchiLensConfig
+from archilens.config import CodeInArchitectureOutConfig
 from archilens.models import ArchEdge, ArchNode, ArchSnapshot, NodeType, ProcessFlow
 from archilens.utils import md_inline
 
@@ -24,7 +24,7 @@ class DiagramGenerator(ABC):
     #: File extension for generated files (without leading dot)
     extension: str = "md"
 
-    def __init__(self, config: ArchiLensConfig) -> None:
+    def __init__(self, config: CodeInArchitectureOutConfig) -> None:
         self.config = config
 
     def generate_all(
@@ -118,7 +118,7 @@ class DiagramGenerator(ABC):
         """Generate an INDEX.md linking all diagrams (format-agnostic)."""
         descriptions = descriptions or {}
         lines = [
-            f"# ArchiLens — {md_inline(snapshot.project_name)}",
+            f"# CodeInArchitectureOut — {md_inline(snapshot.project_name)}",
             "",
             f"*Generated from `{snapshot.git_ref or 'HEAD'}`*",
             f"*Format: {self.__class__.__name__.replace('Generator', '')}*",
@@ -264,7 +264,7 @@ def component_kind(node: ArchNode) -> str:
     return "functions" if node.node_type == NodeType.FUNCTION else node.node_type.value
 
 
-def l0_systems(snapshot: ArchSnapshot, config: ArchiLensConfig) -> list[tuple[str, str, str, str]]:
+def l0_systems(snapshot: ArchSnapshot, config: CodeInArchitectureOutConfig) -> list[tuple[str, str, str, str]]:
     """
     The external systems L0 draws, as (name, type, description, source): those declared in the
     config, then those detected from imports (which never repeat a declared one).
@@ -311,7 +311,7 @@ def _unique(preferred: str, fallback: str, used: set[str]) -> str:
     return f"{preferred}_{n}"
 
 
-def get_generator(config: ArchiLensConfig) -> DiagramGenerator:
+def get_generator(config: CodeInArchitectureOutConfig) -> DiagramGenerator:
     """Instantiate the correct generator for ``config.diagrams.format``."""
     fmt = (config.diagrams.format or "mermaid").lower()
 

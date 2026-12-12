@@ -1,5 +1,5 @@
 """
-Screenshot the ArchiLens comment on a public pull request, as GitHub renders it
+Screenshot the CodeInArchitectureOut comment on a public pull request, as GitHub renders it
 (used for docs/images/). Needs Playwright and an installed Chrome:
 
     pip install playwright
@@ -19,7 +19,7 @@ with sync_playwright() as p:
     # Wide enough that GitHub gives the comment room for the whole change diagram.
     page = browser.new_page(viewport={"width": 1600, "height": 1000}, device_scale_factor=2, color_scheme="light")
     page.goto(url, wait_until="networkidle", timeout=90_000)
-    body = page.locator(".markdown-body").filter(has_text="ArchiLens: Architecture Diff").first
+    body = page.locator(".markdown-body").filter(has_text="CodeInArchitectureOut: Architecture Diff").first
     body.scroll_into_view_if_needed()
     # The Mermaid diagram renders inside an iframe; wait for its SVG.
     page.frame_locator(".markdown-body iframe").first.locator("svg").first.wait_for(timeout=60_000)

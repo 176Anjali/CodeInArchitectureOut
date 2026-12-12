@@ -14,7 +14,7 @@ import pytest
 
 from archilens.ai import _SUMMARY_TOOL, AIClient, generate_module_summaries, module_outline
 from archilens.ai.cache import AICache
-from archilens.config import AIConfig, ArchiLensConfig, Capability
+from archilens.config import AIConfig, CodeInArchitectureOutConfig, Capability
 from archilens.models import ArchNode, ArchSnapshot, DiagramLevel, NodeType
 
 
@@ -94,7 +94,7 @@ class TestCache:
 
         (tmp_path / ".archilens.yml").write_text("ai:\n  cache: false\n", encoding="utf-8")
         assert load_config(tmp_path).ai.cache is False
-        assert ArchiLensConfig().ai.cache is True
+        assert CodeInArchitectureOutConfig().ai.cache is True
 
 
 # ---------------------------------------------------------------------------
@@ -171,7 +171,7 @@ class TestSummaries:
         (tmp_path / "app/orders/routes.py").write_text("def create_order():\n    pass\n", encoding="utf-8")
         (tmp_path / "app/billing").mkdir(parents=True)
         (tmp_path / "app/billing/x.py").write_text("class Invoice:\n    pass\n", encoding="utf-8")
-        config = ArchiLensConfig()
+        config = CodeInArchitectureOutConfig()
         config.analysis.entry_points = [{"pattern": "**/routes.py", "type": "event_handler"}]
         config.capabilities = [Capability(name="Billing", modules=["app/billing/**"])]
         config.ai.cache = False
@@ -259,7 +259,7 @@ class TestOptionalAIExtra:
         (tmp_path / "a").mkdir()
         (tmp_path / "a/x.py").write_text("class X: pass\n", encoding="utf-8")
         with caplog.at_level(logging.WARNING):
-            snap = analyze_repository(tmp_path, ArchiLensConfig(), use_ai=True)
+            snap = analyze_repository(tmp_path, CodeInArchitectureOutConfig(), use_ai=True)
         assert len(snap.get_module_nodes()) == 1
         warnings = [r.getMessage() for r in caplog.records if r.levelno >= logging.WARNING]
         assert len(warnings) == 1 and "archilens[ai]" in warnings[0]

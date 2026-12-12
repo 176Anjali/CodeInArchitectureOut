@@ -21,7 +21,7 @@ from unittest.mock import MagicMock, patch
 import pytest
 from click.testing import CliRunner
 
-from archilens.config import AIConfig, ArchiLensConfig, ConfigError, load_config
+from archilens.config import AIConfig, CodeInArchitectureOutConfig, ConfigError, load_config
 from archilens.models import (
     ArchEdge,
     ArchNode,
@@ -63,7 +63,7 @@ class TestDiscovery:
     def _discover(self, repo: Path) -> list[str]:
         from archilens.analyzers.discovery import discover_files
 
-        files, _ = discover_files(repo, ArchiLensConfig())
+        files, _ = discover_files(repo, CodeInArchitectureOutConfig())
         return [f.relative_path for f in files]
 
     def test_skips_dot_venv_and_dependency_dirs_without_git(self, tmp_path):
@@ -123,7 +123,7 @@ class TestDiscovery:
         from archilens.engine import analyze_repository
 
         _write(tmp_path, {"app/core.py": "class Core: pass\n", "tests/__init__.py": "", "tests/conftest.py": ""})
-        snap = analyze_repository(tmp_path, ArchiLensConfig(), use_ai=False)
+        snap = analyze_repository(tmp_path, CodeInArchitectureOutConfig(), use_ai=False)
         assert [n.id for n in snap.get_module_nodes()] == ["module:app"]
 
 
@@ -205,7 +205,7 @@ class TestReproducibleOutput:
         snap = ArchSnapshot(project_name="T", git_ref="HEAD", timestamp="2026-10-24T10:00:00+00:00",
                             nodes=[_module("module:app", "App")])
         for fmt in ("mermaid", "d2", "plantuml"):
-            config = ArchiLensConfig()
+            config = CodeInArchitectureOutConfig()
             config.diagrams.format = fmt
             out = tmp_path / fmt
             get_generator(config).generate_all(snap, out)
@@ -220,8 +220,8 @@ class TestReproducibleOutput:
         })
         outputs = []
         for run in ("one", "two"):
-            snap = analyze_repository(repo, ArchiLensConfig(), use_ai=False)
-            files = generate_diagrams(snap, ArchiLensConfig(), tmp_path / run)
+            snap = analyze_repository(repo, CodeInArchitectureOutConfig(), use_ai=False)
+            files = generate_diagrams(snap, CodeInArchitectureOutConfig(), tmp_path / run)
             outputs.append({f.name: f.read_text(encoding="utf-8") for f in files})
         assert outputs[0] == outputs[1]
 
@@ -253,7 +253,7 @@ class TestLabelEscaping:
     def test_d2_tooltip_is_escaped(self):
         from archilens.generators.d2 import D2Generator
 
-        out = D2Generator(ArchiLensConfig()).module_architecture(self._snap())
+        out = D2Generator(CodeInArchitectureOutConfig()).module_architecture(self._snap())
         tooltip = next(line.strip() for line in out.splitlines() if "tooltip:" in line)
         assert tooltip.startswith('tooltip: "') and tooltip.endswith('"')
         assert '\\"checkout\\"' in tooltip
@@ -460,7 +460,7 @@ class TestAIClient:
         with patch("archilens.ai.AIClient.check_ready", return_value="no Anthropic credentials found"), \
              patch("archilens.engine.generate_module_summaries") as summaries, \
              caplog.at_level(logging.WARNING):
-            snap = analyze_repository(tmp_path, ArchiLensConfig(), use_ai=True)
+            snap = analyze_repository(tmp_path, CodeInArchitectureOutConfig(), use_ai=True)
         summaries.assert_not_called()
         assert len(snap.get_module_nodes()) == 2
         warnings = [r for r in caplog.records if r.levelno >= logging.WARNING]

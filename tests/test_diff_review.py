@@ -261,7 +261,7 @@ class TestEndToEnd:
         result = self._run(pr_repo, "--ai")
         assert result.exit_code == 0
         assert "No AI review: no Anthropic credentials found" in result.output
-        assert "## ArchiLens: Architecture Diff" in result.output and "### Summary" not in result.output
+        assert "## CodeInArchitectureOut: Architecture Diff" in result.output and "### Summary" not in result.output
 
     def test_unexpected_error_still_writes_the_static_report(self, pr_repo, tmp_path):
         out = tmp_path / "report.md"
@@ -273,7 +273,7 @@ class TestEndToEnd:
             result = self._run(pr_repo, "--ai", "--output", str(out))
         assert result.exit_code == 0
         assert "No AI review: unexpected error (boom)" in result.output
-        assert out.read_text(encoding="utf-8").startswith("## ArchiLens: Architecture Diff")
+        assert out.read_text(encoding="utf-8").startswith("## CodeInArchitectureOut: Architecture Diff")
 
 
 def test_edge_descriptions_name_modules_by_path():
