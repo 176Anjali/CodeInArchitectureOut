@@ -469,8 +469,38 @@ def register_github_routes(app: Flask, use_ai: bool = False) -> None:
                         return part.split("```", 1)[0].strip()
                     return text.strip()
 
+                def _enhance_l1_edges(mermaid_text: str) -> str:
+                    role_map = [
+                        (("conf", "config", "settings", "env"), "configures", True),
+                        (("util", "helper", "common", "shared", "core"), "uses", True),
+                        (("db", "model", "orm", "sql", "repo", "store"), "queries", False),
+                        (("view", "route", "url", "api", "endpoint", "controller"), "routes", False),
+                        (("template", "ui", "html", "render", "component"), "renders", False),
+                        (("form", "schema", "valid", "serializer"), "validates", False),
+                        (("middleware", "auth", "guard", "filter"), "intercepts", False),
+                        (("task", "job", "worker", "queue", "async"), "dispatches", False),
+                        (("test", "spec"), "tests", True),
+                    ]
+                    out_lines = []
+                    for line in mermaid_text.splitlines():
+                        stripped = line.strip()
+                        if " --> " in stripped and "|" not in stripped:
+                            left, right = stripped.split(" --> ", 1)
+                            target_low = right.lower()
+                            label, dashed = "imports", False
+                            for keys, lbl, is_dashed in role_map:
+                                if any(k in target_low for k in keys):
+                                    label, dashed = lbl, is_dashed
+                                    break
+                            arrow = "-.->" if dashed else "-->"
+                            indent = line[: len(line) - len(line.lstrip())]
+                            out_lines.append(f"{indent}{left} {arrow}|{label}| {right}")
+                        else:
+                            out_lines.append(line)
+                    return "\n".join(out_lines)
+
                 l0 = _strip_fence(generate_system_context(snapshot, config))
-                l1 = _strip_fence(generate_module_architecture(snapshot))
+                l1 = _enhance_l1_edges(_strip_fence(generate_module_architecture(snapshot)))
                 l2 = {}
                 modules = []
                 module_nodes = snapshot.get_module_nodes()

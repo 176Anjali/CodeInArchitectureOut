@@ -62,6 +62,17 @@ L3: Process Flows          ← Runtime request lifecycles (AI-inferred)
 
 ## Quick Start
 
+### Launch the Web UI (GitHub URL Analyzer)
+
+```bash
+python -m archilens serve
+```
+
+This automatically opens the **CodeInArchitectureOut** web interface (`http://127.0.0.1:8765/github`), where you can:
+- Paste any public **GitHub repository URL** or `owner/repo` (fetched in memory via GitHub's zipball API—**no local `git clone`**).
+- View **L0 (Overview)**, **L1 (Modules with labeled & differentiated edges)**, and **L2 (Components)** Mermaid diagrams.
+- Copy Mermaid code, export SVGs, and copy the **GitHub Sync** workflow to auto-update diagrams on every commit.
+
 ### Prerequisites
 
 - Python 3.10+
