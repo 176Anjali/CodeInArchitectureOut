@@ -9,7 +9,7 @@ business capability mapping.
 
 import os
 
-__version__ = "0.19.1"
+__version__ = "1.0.0"
 
 # Windows looks for a program in the current directory before PATH. CodeInArchitectureOut runs `git`, and
 # its current directory is usually the repository being analysed, so a `git.exe` committed to
