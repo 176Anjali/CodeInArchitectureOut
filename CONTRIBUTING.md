@@ -196,12 +196,12 @@ mypy archilens/
 
 ## Reporting Issues
 
-Open an issue at https://github.com/saurabh-oss/archilens/issues/new/choose. The bug form asks for
+Open an issue at https://github.com/176Anjali/CodeInArchitectureOut/issues/new/choose. The bug form asks for
 the details we need: the command, `archilens --version`, OS and Python version, and ideally a public
 repository and commit to reproduce it on. Questions go to
-[Discussions](https://github.com/saurabh-oss/archilens/discussions), and security problems to a
+[Discussions](https://github.com/176Anjali/CodeInArchitectureOut/discussions), and security problems to a
 private report (see [SECURITY.md](SECURITY.md)).
 
 Looking for a first contribution? Issues labelled
-[good first issue](https://github.com/saurabh-oss/archilens/labels/good%20first%20issue) are scoped
+[good first issue](https://github.com/176Anjali/CodeInArchitectureOut/labels/good%20first%20issue) are scoped
 to be done without knowing the whole codebase.
