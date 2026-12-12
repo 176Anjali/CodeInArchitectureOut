@@ -616,6 +616,13 @@ def serve(repo: str, host: str, port: int, use_ai: bool, debug: bool) -> None:
     )
     console.print()
 
+    import threading
+    import webbrowser
+
+    url = f"http://{host}:{port}/github"
+    if not debug:
+        threading.Timer(1.0, lambda: webbrowser.open(url)).start()
+
     app = create_app(repo_path, use_ai=use_ai, host=host)
     app.run(host=host, port=port, debug=debug)
 

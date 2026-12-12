@@ -346,6 +346,10 @@ def create_app(repo_path: str | Path, use_ai: bool = False, host: str = "127.0.0
         _cache.clear()
         return jsonify({"status": "cache cleared"})
 
+    from archilens.viewer.github_ui import register_github_routes
+
+    register_github_routes(app, use_ai=use_ai)
+
     return app
 
 
