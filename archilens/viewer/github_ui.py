@@ -192,12 +192,18 @@ _GITHUB_UI_HTML = r"""<!DOCTYPE html>
     }
     .diagram-canvas {
       padding: 28px;
-      min-height: 440px;
+      min-height: 600px;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: center;
       overflow: auto;
       background: #070d1d;
+    }
+    .diagram-canvas svg {
+      width: 100%;
+      max-width: 1150px;
+      height: auto;
+      min-height: 480px;
     }
     .status {
       text-align: center;
@@ -248,7 +254,6 @@ _GITHUB_UI_HTML = r"""<!DOCTYPE html>
     </div>
     <div class="nav-actions">
       <button class="btn" onclick="openSyncModal()">GitHub Sync Setup</button>
-      <a class="btn" href="/">Local Viewer</a>
     </div>
   </header>
 
@@ -279,6 +284,9 @@ _GITHUB_UI_HTML = r"""<!DOCTYPE html>
         </div>
         <div class="toolbar-right">
           <select id="moduleSelect" style="display:none;" onchange="renderCurrent()"></select>
+          <button class="btn" onclick="zoomDiagram(0.85)">-</button>
+          <button class="btn" onclick="zoomDiagram(1, true)">Fit</button>
+          <button class="btn" onclick="zoomDiagram(1.15)">+</button>
           <button class="btn" onclick="copyMermaid()">Copy Mermaid</button>
           <button class="btn" onclick="downloadSvg()">Export SVG</button>
         </div>
@@ -324,6 +332,16 @@ jobs:
 
     let currentData = null;
     let currentLevel = 'l0';
+    let currentZoom = 1;
+
+    function zoomDiagram(factor, reset = false) {
+      currentZoom = reset ? 1 : Math.min(2.5, Math.max(0.4, currentZoom * factor));
+      const svg = document.querySelector('#diagramCanvas svg');
+      if (svg) {
+        svg.style.transform = `scale(${currentZoom})`;
+        svg.style.transformOrigin = 'top center';
+      }
+    }
 
     function quickRun(repo) {
       document.getElementById('repoInput').value = repo;
@@ -472,32 +490,90 @@ def register_github_routes(app: Flask, use_ai: bool = False) -> None:
                 def _enhance_l1_edges(mermaid_text: str) -> str:
                     role_map = [
                         (("conf", "config", "settings", "env"), "configures", True),
-                        (("util", "helper", "common", "shared", "core"), "uses", True),
-                        (("db", "model", "orm", "sql", "repo", "store"), "queries", False),
-                        (("view", "route", "url", "api", "endpoint", "controller"), "routes", False),
-                        (("template", "ui", "html", "render", "component"), "renders", False),
+                        (("cache", "redis", "memcache"), "caches", True),
+                        (("util", "helper", "common", "shared"), "uses helpers", True),
+                        (("lib", "core", "engine"), "calls core", False),
+                        (("db", "model", "orm", "sql", "repo", "store", "r2"), "persists / queries", False),
+                        (("view", "route", "url", "api", "endpoint", "controller", "server"), "routes to", False),
+                        (("template", "ui", "html", "render", "component", "app", "page"), "renders", False),
                         (("form", "schema", "valid", "serializer"), "validates", False),
                         (("middleware", "auth", "guard", "filter"), "intercepts", False),
-                        (("task", "job", "worker", "queue", "async"), "dispatches", False),
-                        (("test", "spec"), "tests", True),
+                        (("task", "job", "worker", "queue", "async", "dispatch"), "dispatches", False),
+                        (("hook", "event", "signal"), "triggers", False),
+                        (("script", "cli"), "executes", True),
+                        (("test", "spec"), "verifies", True),
                     ]
-                    out_lines = []
+                    layer_rules = [
+                        ("UI_LAYER", "UI & PRESENTATION", ("ui", "view", "page", "component", "template", "app", "render", "hook", "diagram", "video")),
+                        ("API_LAYER", "API & SERVER", ("server", "api", "route", "controller", "endpoint", "mcp", "middleware", "auth", "dispatch")),
+                        ("CORE_LAYER", "CORE & DOMAIN", ("core", "engine", "lib", "feature", "service", "model", "schema", "form", "util", "script", "src", "root")),
+                        ("INFRA_LAYER", "STORAGE & INFRA", ("db", "store", "cache", "redis", "r2", "cloudflare", "conf", "config", "env", "test")),
+                    ]
+                    nodes: dict[str, str] = {}
+                    edges: list[str] = []
                     for line in mermaid_text.splitlines():
                         stripped = line.strip()
-                        if " --> " in stripped and "|" not in stripped:
+                        if not stripped or stripped.startswith(("flowchart", "graph", "%%", "classDef", "style", "subgraph", "end")):
+                            continue
+                        if " --> " in stripped:
                             left, right = stripped.split(" --> ", 1)
                             target_low = right.lower()
-                            label, dashed = "imports", False
+                            label, dashed = "depends on", False
                             for keys, lbl, is_dashed in role_map:
                                 if any(k in target_low for k in keys):
                                     label, dashed = lbl, is_dashed
                                     break
                             arrow = "-.->" if dashed else "-->"
-                            indent = line[: len(line) - len(line.lstrip())]
-                            out_lines.append(f"{indent}{left} {arrow}|{label}| {right}")
-                        else:
-                            out_lines.append(line)
-                    return "\n".join(out_lines)
+                            edges.append(f"    {left} {arrow}|{label}| {right}")
+                        elif "[" in stripped and "]" in stripped:
+                            nid = stripped.split("[", 1)[0].strip()
+                            nodes[nid] = stripped
+
+                    if not nodes:
+                        return mermaid_text
+
+                    def _shape_node(nid: str, decl: str, layer_id: str) -> str:
+                        label = decl.split("[", 1)[1].rsplit("]", 1)[0].strip()
+                        low = label.lower()
+                        if any(k in low for k in ("db", "store", "cache", "redis", "r2", "sql", "model")):
+                            return f"{nid}[({label})]:::{layer_id}"
+                        if any(k in low for k in ("conf", "config", "env", "hook", "middleware")):
+                            return f"{nid}{{{{{label}}}}}:::{layer_id}"
+                        if layer_id in ("UI_LAYER", "API_LAYER") or any(k in low for k in ("root", "app", "server", "api")):
+                            return f"{nid}([{label}]):::{layer_id}"
+                        return f"{nid}({label}):::{layer_id}"
+
+                    buckets: dict[str, list[str]] = {lid: [] for lid, _, _ in layer_rules}
+                    for nid, decl in nodes.items():
+                        low = decl.lower()
+                        placed = False
+                        for lid, _, keys in layer_rules:
+                            if any(k in low for k in keys):
+                                buckets[lid].append(_shape_node(nid, decl, lid))
+                                placed = True
+                                break
+                        if not placed:
+                            buckets["CORE_LAYER"].append(_shape_node(nid, decl, "CORE_LAYER"))
+
+                    out = ["flowchart TD"]
+                    for lid, title, _ in layer_rules:
+                        if buckets[lid]:
+                            out.append(f'    subgraph {lid}["{title}"]')
+                            for decl in buckets[lid]:
+                                out.append(f"        {decl}")
+                            out.append("    end")
+                    out.extend(edges)
+                    out.extend([
+                        "    classDef UI_LAYER fill:#1d4ed8,stroke:#60a5fa,color:#ffffff,stroke-width:1.5px",
+                        "    classDef API_LAYER fill:#c2410c,stroke:#fb923c,color:#ffffff,stroke-width:1.5px",
+                        "    classDef CORE_LAYER fill:#0369a1,stroke:#38bdf8,color:#ffffff,stroke-width:1.5px",
+                        "    classDef INFRA_LAYER fill:#6d28d9,stroke:#c4b5fd,color:#ffffff,stroke-width:1.5px",
+                        "    style UI_LAYER fill:#0f1d3a,stroke:#3b82f6,stroke-width:1.5px,color:#93c5fd",
+                        "    style API_LAYER fill:#1e1429,stroke:#f97316,stroke-width:1.5px,color:#fdba74",
+                        "    style CORE_LAYER fill:#0c1a2b,stroke:#38bdf8,stroke-width:1.5px,color:#7dd3fc",
+                        "    style INFRA_LAYER fill:#141824,stroke:#a78bfa,stroke-width:1.5px,color:#c4b5fd",
+                    ])
+                    return "\n".join(out)
 
                 l0 = _strip_fence(generate_system_context(snapshot, config))
                 l1 = _enhance_l1_edges(_strip_fence(generate_module_architecture(snapshot)))
