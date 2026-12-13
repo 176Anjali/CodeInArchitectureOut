@@ -229,7 +229,13 @@ _GITHUB_UI_HTML = r"""<!DOCTYPE html>
       border-radius: 16px;
       max-width: 680px;
       width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
       padding: 24px;
+    }
+    .modal pre {
+      max-height: 52vh;
+      overflow: auto;
     }
     .modal h2 { font-size: 1.2rem; margin-bottom: 8px; }
     .modal p { color: var(--muted); font-size: 0.9rem; margin-bottom: 14px; }
@@ -312,7 +318,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: 176Anjali/CodeInArchitectureOut@v1.0.0
+      - uses: 176Anjali/CodeInArchitectureOut@main
       - name: Commit updated diagrams
         run: |
           git config user.name "github-actions[bot]"
@@ -320,6 +326,11 @@ jobs:
           git add .archilens/
           git diff --staged --quiet || git commit -m "chore: sync architecture diagrams"
           git push</pre>
+      <ol style="color:var(--muted); font-size:0.85rem; padding-left:20px; margin-bottom:16px; line-height:1.6;">
+        <li>Create <code>.github/workflows/codeinarchitectureout-sync.yml</code> in your repository and paste the workflow above.</li>
+        <li>Commit and push it to your <code>main</code> (or <code>master</code>) branch.</li>
+        <li>Open your repository's <strong>Actions</strong> tab on GitHub to verify <strong>CodeInArchitectureOut Sync</strong> runs automatically on every push.</li>
+      </ol>
       <div style="display:flex; justify-content:flex-end; gap:10px;">
         <button class="btn" onclick="copySyncYaml()">Copy Workflow</button>
         <button class="btn btn-primary" onclick="closeSyncModal()">Done</button>
