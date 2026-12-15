@@ -3,12 +3,100 @@
 from __future__ import annotations
 
 import re
+from typing import Any
 
 from codeinarchitectureout.models.architecture import ArchitectureModel, EdgeKind
 
 
 def _safe_id(name: str) -> str:
     return re.sub(r"[^A-Za-z0-9_]", "_", name) or "node"
+
+
+# Layer configuration: defines display order, label, colors, and shapes
+_LAYER_CONFIG: dict[str, dict[str, Any]] = {
+    "ui": {
+        "order": 0,
+        "label": "UI & PRESENTATION",
+        "fill": "#1d4ed8",
+        "stroke": "#60a5fa",
+        "subgraph_fill": "#0f1d3a",
+        "subgraph_stroke": "#3b82f6",
+        "subgraph_color": "#93c5fd",
+        "shape": "rounded",      # (["label"])
+    },
+    "api": {
+        "order": 1,
+        "label": "API & SERVER",
+        "fill": "#c2410c",
+        "stroke": "#fb923c",
+        "subgraph_fill": "#1e1429",
+        "subgraph_stroke": "#f97316",
+        "subgraph_color": "#fdba74",
+        "shape": "rounded",      # (["label"])
+    },
+    "core": {
+        "order": 2,
+        "label": "CORE & DOMAIN",
+        "fill": "#0369a1",
+        "stroke": "#38bdf8",
+        "subgraph_fill": "#0c1a2b",
+        "subgraph_stroke": "#38bdf8",
+        "subgraph_color": "#7dd3fc",
+        "shape": "rectangle",    # ("label")
+    },
+    "infra": {
+        "order": 3,
+        "label": "STORAGE & INFRA",
+        "fill": "#6d28d9",
+        "stroke": "#c4b5fd",
+        "subgraph_fill": "#141824",
+        "subgraph_stroke": "#a78bfa",
+        "subgraph_color": "#c4b5fd",
+        "shape": "stadium",      # [("label")]
+    },
+    "test": {
+        "order": 4,
+        "label": "TESTING",
+        "fill": "#166534",
+        "stroke": "#4ade80",
+        "subgraph_fill": "#052e16",
+        "subgraph_stroke": "#22c55e",
+        "subgraph_color": "#86efac",
+        "shape": "hexagon",      # {{"label"}}
+    },
+}
+
+
+def _get_layer_config(layer: str) -> dict[str, Any]:
+    """Get layer configuration with fallback to core."""
+    return _LAYER_CONFIG.get(layer, _LAYER_CONFIG["core"])
+
+
+def _get_detected_layers(model: ArchitectureModel) -> list[str]:
+    """Get layers that actually have modules, ordered by display priority."""
+    present_layers = {mod.layer for mod in model.modules}
+    # Sort by configured order, unknown layers go to the end
+    return sorted(
+        present_layers,
+        key=lambda layer: _LAYER_CONFIG.get(layer, {}).get("order", 99),
+    )
+
+
+_SHAPE_TEMPLATES = {
+    "rounded": '{nid}(["{label}"]):::{class_name}',
+    "stadium": '{nid}[("{label}")]:::{class_name}',
+    "hexagon": '{nid}{{{{"{label}"}}}}:::{class_name}',
+    "rectangle": '{nid}("{label}"):::{class_name}',
+}
+
+
+def _node_declaration(nid: str, label: str, layer: str) -> str:
+    """Generate Mermaid node declaration with layer-appropriate shape."""
+    cfg = _get_layer_config(layer)
+    shape = cfg["shape"]
+    class_name = f"{layer.upper()}_LAYER"
+    template = _SHAPE_TEMPLATES.get(shape, _SHAPE_TEMPLATES["rectangle"])
+    return template.format(nid=nid, label=label, class_name=class_name)
 
 
 def generate_l0_mermaid(model: ArchitectureModel) -> str:
@@ -39,54 +127,57 @@ def generate_l0_mermaid(model: ArchitectureModel) -> str:
 
 
 def generate_l1_mermaid(model: ArchitectureModel) -> str:
-    """L1: High-Level Architecture with color-coded layers, distinct shapes, and labeled edges."""
-    layer_meta = [
-        ("ui", "UI_LAYER", "UI & PRESENTATION"),
-        ("api", "API_LAYER", "API & SERVER"),
-        ("core", "CORE_LAYER", "CORE & DOMAIN"),
-        ("infra", "INFRA_LAYER", "STORAGE & INFRA"),
-    ]
-    buckets: dict[str, list[str]] = {lid: [] for _, lid, _ in layer_meta}
+    """L1: High-Level Architecture with dynamic layers, consistent shapes, and labeled edges."""
+    detected_layers = _get_detected_layers(model)
+    if not detected_layers:
+        return "flowchart TD\n    EMPTY[\"No modules detected\"]"
 
+    # Group modules by layer
+    buckets: dict[str, list[str]] = {layer: [] for layer in detected_layers}
     for mod in model.modules:
         nid = _safe_id(mod.id)
         label = f"{mod.name}<br/>{mod.total_loc} LOC"
-        lid = next((l_id for key, l_id, _ in layer_meta if key == mod.layer), "CORE_LAYER")
-        low = mod.name.lower()
-        if any(k in low for k in ("db", "store", "cache", "redis", "sql", "model")):
-            decl = f'{nid}[("{label}")]:::{lid}'
-        elif any(k in low for k in ("conf", "config", "env", "hook", "middleware")):
-            decl = f'{nid}{{{{"{label}"}}}}:::{lid}'
-        elif lid in ("UI_LAYER", "API_LAYER"):
-            decl = f'{nid}(["{label}"]):::{lid}'
-        else:
-            decl = f'{nid}("{label}"):::{lid}'
-        buckets[lid].append(decl)
+        decl = _node_declaration(nid, label, mod.layer)
+        buckets[mod.layer].append(decl)
 
     lines = ["flowchart TD"]
-    for _, lid, title in layer_meta:
-        if buckets[lid]:
-            lines.append(f'    subgraph {lid}["{title}"]')
-            for decl in buckets[lid]:
-                lines.append(f"        {decl}")
-            lines.append("    end")
+    # Add graph layout hints for better spacing
+    lines.append("    %% Layout configuration")
+    lines.append("    direction TD")
+    lines.append("    ranksep: 80")
+    lines.append("    nodesep: 40")
 
+    # Render subgraphs for each detected layer (only if they have modules)
+    for layer in detected_layers:
+        if not buckets[layer]:
+            continue
+        cfg = _get_layer_config(layer)
+        class_name = f"{layer.upper()}_LAYER"
+        lines.append(f'    subgraph {class_name}["{cfg["label"]}"]')
+        for decl in buckets[layer]:
+            lines.append(f"        {decl}")
+        lines.append("    end")
+
+    # Render edges
     for edge in model.edges:
         src = _safe_id(edge.source)
         dst = _safe_id(edge.target)
         arrow = "-.->" if edge.kind in (EdgeKind.CONFIG, EdgeKind.UTILITY) else "-->"
         lines.append(f"    {src} {arrow}|{edge.label}| {dst}")
 
-    lines.extend([
-        "    classDef UI_LAYER fill:#1d4ed8,stroke:#60a5fa,color:#ffffff,stroke-width:1.5px",
-        "    classDef API_LAYER fill:#c2410c,stroke:#fb923c,color:#ffffff,stroke-width:1.5px",
-        "    classDef CORE_LAYER fill:#0369a1,stroke:#38bdf8,color:#ffffff,stroke-width:1.5px",
-        "    classDef INFRA_LAYER fill:#6d28d9,stroke:#c4b5fd,color:#ffffff,stroke-width:1.5px",
-        "    style UI_LAYER fill:#0f1d3a,stroke:#3b82f6,stroke-width:1.5px,color:#93c5fd",
-        "    style API_LAYER fill:#1e1429,stroke:#f97316,stroke-width:1.5px,color:#fdba74",
-        "    style CORE_LAYER fill:#0c1a2b,stroke:#38bdf8,stroke-width:1.5px,color:#7dd3fc",
-        "    style INFRA_LAYER fill:#141824,stroke:#a78bfa,stroke-width:1.5px,color:#c4b5fd",
-    ])
+    # Add classDef styles for all detected layers
+    for layer in detected_layers:
+        cfg = _get_layer_config(layer)
+        class_name = f"{layer.upper()}_LAYER"
+        lines.append(
+            f"    classDef {class_name} fill:{cfg['fill']},stroke:{cfg['stroke']},"
+            f"color:#ffffff,stroke-width:1.5px"
+        )
+        lines.append(
+            f"    style {class_name} fill:{cfg['subgraph_fill']},stroke:{cfg['subgraph_stroke']},"
+            f"stroke-width:1.5px,color:{cfg['subgraph_color']}"
+        )
+
     return "\n".join(lines)
 
 

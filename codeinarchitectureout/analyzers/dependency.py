@@ -44,11 +44,13 @@ _EXT_LANG = {
 
 def _classify_layer(module_name: str) -> str:
     low = module_name.lower()
+    if any(k in low for k in ("test", "tests", "spec", "specs", "__test__")):
+        return "test"
     if any(k in low for k in ("ui", "view", "page", "component", "template", "web", "app", "frontend")):
         return "ui"
     if any(k in low for k in ("api", "server", "route", "controller", "endpoint", "cli")):
         return "api"
-    if any(k in low for k in ("db", "store", "cache", "model", "conf", "config", "infra", "test")):
+    if any(k in low for k in ("db", "store", "cache", "model", "conf", "config", "infra")):
         return "infra"
     return "core"
 
@@ -135,7 +137,7 @@ def analyze_directory(
     for mod_name, mod in modules_map.items():
         for fnode in mod.files:
             for imp in fnode.imports:
-                parts = [p for p in imp.replace("/", ".").split(".") if p]
+                parts = [p for p in imp.replace("/", ".").split(".") if p]  # type: ignore[assignment]
                 for part in parts:
                     if part in module_names and part != mod_name:
                         key = (mod_name, part)

@@ -4,8 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "codeinarchitectureout"
-version = "1.0.0"
-description = "Independent software architecture analysis & Mermaid visualization for local and GitHub repositories"
+dynamic = ["version"]  # single source: archilens/__init__.py
+description = "AI-powered layered architecture & process flow visualization for Git repositories"
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.10"
@@ -73,7 +73,7 @@ mcp = [
 ]
 
 [project.scripts]
-codeinarchitectureout = "codeinarchitectureout.cli:main"
+archilens = "archilens.cli:main"
 
 [project.urls]
 Homepage = "https://176Anjali.github.io/CodeInArchitectureOut/"
@@ -82,10 +82,10 @@ Issues = "https://github.com/176Anjali/CodeInArchitectureOut/issues"
 Changelog = "https://github.com/176Anjali/CodeInArchitectureOut/releases"
 
 [tool.hatch.version]
-path = "codeinarchitectureout/__init__.py"
+path = "archilens/__init__.py"
 
 [tool.hatch.build.targets.wheel]
-packages = ["codeinarchitectureout"]
+packages = ["archilens"]
 
 [tool.ruff]
 target-version = "py310"

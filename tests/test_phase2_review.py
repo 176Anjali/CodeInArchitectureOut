@@ -14,7 +14,6 @@ from unittest.mock import patch
 
 from codeinarchitectureout.analyzers import analyze_directory
 from codeinarchitectureout.analyzers.github_repo import GitHubMemoryFetcher
-from codeinarchitectureout.parsers import MultiLangParser, PythonAstParser
 
 
 class TestPhase2Review(unittest.TestCase):

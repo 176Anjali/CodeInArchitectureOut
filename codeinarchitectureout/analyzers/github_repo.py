@@ -8,9 +8,9 @@ import tempfile
 import urllib.error
 import urllib.request
 import zipfile
+from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
-from typing import Iterator
 
 _GITHUB_URL_RE = re.compile(
     r"^(?:https?://)?(?:www\.)?github\.com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+?)(?:\.git)?(?:/.*)?$"
@@ -50,7 +50,7 @@ class GitHubMemoryFetcher:
         )
         try:
             with urllib.request.urlopen(req, timeout=self.timeout) as resp:
-                return resp.read()
+                return resp.read()  # type: ignore[no-any-return]
         except urllib.error.HTTPError as exc:
             if exc.code == 404:
                 raise ValueError(f"Repository '{owner}/{repo}' not found or is private.") from exc

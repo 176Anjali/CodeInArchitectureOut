@@ -17,9 +17,8 @@ class TestPhase8Security(unittest.TestCase):
             zf.writestr("../../evil.txt", "malicious")
         with patch.object(GitHubMemoryFetcher, "fetch_zip_bytes", return_value=buf.getvalue()):
             fetcher = GitHubMemoryFetcher()
-            with self.assertRaises(ValueError):
-                with fetcher.open_in_memory("owner/repo"):
-                    pass
+            with self.assertRaises(ValueError), fetcher.open_in_memory("owner/repo"):
+                pass
 
 
 if __name__ == "__main__":
