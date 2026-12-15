@@ -88,7 +88,15 @@ def analyze_directory(
             continue
 
         rel = file_path.relative_to(root)
-        mod_name = rel.parts[0] if len(rel.parts) > 1 else "root"
+        parts = rel.parts
+        if len(parts) >= 4 and parts[0] == "src":
+            mod_name = parts[2]
+        elif len(parts) >= 3 and parts[0] == "src":
+            mod_name = parts[1]
+        elif len(parts) > 1:
+            mod_name = parts[0]
+        else:
+            mod_name = "root"
         if mod_name not in modules_map:
             modules_map[mod_name] = ModuleNode(
                 id=mod_name,

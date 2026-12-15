@@ -26,8 +26,13 @@ class PythonAstParser(BaseParser):
             if isinstance(node, ast.Import):
                 for alias in node.names:
                     imports.append(alias.name)
-            elif isinstance(node, ast.ImportFrom) and node.module:
-                imports.append(node.module)
+            elif isinstance(node, ast.ImportFrom):
+                prefix = "." * node.level
+                if node.module:
+                    imports.append(f"{prefix}{node.module}")
+                elif node.level > 0:
+                    for alias in node.names:
+                        imports.append(f"{prefix}{alias.name}")
 
         for node in tree.body:
             if isinstance(node, (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):

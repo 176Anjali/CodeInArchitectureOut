@@ -67,8 +67,12 @@ class GitHubMemoryFetcher:
         zip_bytes = self.fetch_zip_bytes(owner, repo, branch=branch)
 
         with tempfile.TemporaryDirectory(prefix=f"ciao_{owner}_{repo}_") as tmp_dir:
-            tmp_path = Path(tmp_dir)
+            tmp_path = Path(tmp_dir).resolve()
             with zipfile.ZipFile(io.BytesIO(zip_bytes)) as zf:
+                for member in zf.infolist():
+                    dest = (tmp_path / member.filename).resolve()
+                    if not dest.is_relative_to(tmp_path):
+                        raise ValueError(f"Unsafe path in archive: {member.filename}")
                 zf.extractall(tmp_path)
 
             subdirs = [p for p in tmp_path.iterdir() if p.is_dir()]
