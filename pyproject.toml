@@ -82,7 +82,7 @@ Issues = "https://github.com/176Anjali/CodeInArchitectureOut/issues"
 Changelog = "https://github.com/176Anjali/CodeInArchitectureOut/releases"
 
 [tool.hatch.version]
-path = "archilens/__init__.py"
+path = "codeinarchitectureout/__init__.py"
 
 [tool.hatch.build.targets.wheel]
 packages = ["codeinarchitectureout"]

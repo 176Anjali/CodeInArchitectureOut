@@ -73,7 +73,13 @@ Understanding an unfamiliar codebase or keeping architecture documentation synch
 ## Technology Stack
 
 - **Language**: Python `>=3.10`
-- **Core Libraries**: `click`, `pydantic`, `flask`
+- **Core Dependencies** (from `pyproject.toml`): `click`, `pydantic`, `pyyaml`, `rich`, `networkx`, `gitpython`, `tree-sitter`
+- **Optional Extras**:
+  - `viewer`: `flask`, `werkzeug` (for the Web UI)
+  - `ai`: `anthropic` (optional AI enrichment)
+  - `litellm`: `litellm` (optional alternative LLM providers)
+  - `mcp`: `mcp` (optional MCP server)
+  - `dev`: `pytest`, `pytest-cov`, `pytest-asyncio`, `ruff`, `mypy`, `pre-commit`
 - **Frontend**: HTML/CSS/JS with `Mermaid.js` (Cobalt & Electric Orange theme)
 - **Packaging**: `hatchling` (`pyproject.toml`)
 
@@ -116,7 +122,7 @@ From the Web UI, you can preview and export:
 ## GitHub Repository Analysis and GitHub Sync
 
 - **GitHub URL Analysis**: Paste any public GitHub URL or `owner/repo` into the Web UI or CLI. `GitHubMemoryFetcher` downloads the repository zipball into RAM, extracts it to an ephemeral temporary directory, analyzes it, and deletes the temporary directory immediately.
-- **GitHub Sync**: Use the **GitHub Sync Setup** modal in the Web UI to copy `.github/workflows/codeinarchitectureout-sync.yml` (backed by [action.yml](action.yml)). Enable **Read and write permissions** under **Settings → Actions → General → Workflow permissions** so pushes to `main`/`master` automatically update `ARCHITECTURE.md`.
+- **GitHub Sync**: Use the **GitHub Sync Setup** modal in the Web UI to copy the workflow snippet (backed by [action.yml](action.yml)) into your target repository. Enable **Read and write permissions** under **Settings → Actions → General → Workflow permissions** in your target repository if you want commits to push updated `ARCHITECTURE.md` files. *(Note: End-to-end execution in a separate repository should be verified after adding the workflow there.)*
 
 ## Project Structure
 
@@ -150,7 +156,7 @@ CodeInArchitectureOut/
 
 ## Testing
 
-Run the full unit and integration test suite:
+Run the unit and integration test suite (matches `.github/workflows/ci.yml`):
 
 ```bash
 python -m unittest discover -s tests -p "test_phase*.py" -v
