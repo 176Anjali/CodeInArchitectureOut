@@ -143,7 +143,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: 176Anjali/CodeInArchitectureOut@main</pre>
+      - uses: 176Anjali/CodeInArchitectureOut@main
+      - name: Commit updated documentation
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add ARCHITECTURE.md
+          git diff --staged --quiet || git commit -m "chore: sync architecture documentation"
+          git push</pre>
       <div style="display:flex; justify-content:flex-end; gap:10px;">
         <button class="btn" onclick="navigator.clipboard.writeText(document.getElementById('syncYaml').textContent)">Copy Workflow</button>
         <button class="btn btn-primary" onclick="document.getElementById('syncModal').style.display='none'">Done</button>
