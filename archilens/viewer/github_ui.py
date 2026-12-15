@@ -328,7 +328,8 @@ jobs:
           git push</pre>
       <ol style="color:var(--muted); font-size:0.85rem; padding-left:20px; margin-bottom:16px; line-height:1.6;">
         <li>Create <code>.github/workflows/codeinarchitectureout-sync.yml</code> in your repository and paste the workflow above.</li>
-        <li>Commit and push it to your <code>main</code> (or <code>master</code>) branch.</li>
+        <li>In your GitHub repo, go to <strong>Settings → Actions → General → Workflow permissions</strong>, select <strong>Read and write permissions</strong>, and click <strong>Save</strong>.</li>
+        <li>Commit and push the workflow to your <code>main</code> (or <code>master</code>) branch.</li>
         <li>Open your repository's <strong>Actions</strong> tab on GitHub to verify <strong>CodeInArchitectureOut Sync</strong> runs automatically on every push.</li>
       </ol>
       <div style="display:flex; justify-content:flex-end; gap:10px;">
