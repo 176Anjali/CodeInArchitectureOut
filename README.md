@@ -92,8 +92,8 @@ pip install "archilens[viewer]"    # interactive web viewer
 pip install "archilens[mcp]"       # MCP server for coding agents
 
 # From source (development)
-git clone https://github.com/saurabh-oss/archilens.git
-cd archilens
+git clone https://github.com/176Anjali/CodeInArchitectureOut.git
+cd CodeInArchitectureOut
 python -m pip install -e ".[dev,viewer,mcp,ai]"
 ```
 
@@ -523,7 +523,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0   # the diff needs the base commit
-      - uses: saurabh-oss/archilens@v0.19.1
+      - uses: 176Anjali/CodeInArchitectureOut@main
         with:
           fail-on-violations: "true"   # fail the job on rules with action: "fail"
           # Optional AI review in the PR comment, billed to your own key:
@@ -545,13 +545,13 @@ jobs:
 With `enable-ai`, the action keeps CodeInArchitectureOut's AI answer cache between runs (`actions/cache`), so a
 re-run, or a push that doesn't change what a request contains, costs nothing.
 
-[Here is a complete comment](https://raw.githubusercontent.com/saurabh-oss/archilens/master/docs/images/pr-comment-full.png), as the action posted it on PR #23.
+[Here is a complete comment](https://raw.githubusercontent.com/176Anjali/CodeInArchitectureOut/master/docs/images/pr-comment-full.png), as the action posted it on PR #23.
 
 Outputs: `diagrams-path`, `has-changes`, `violations-count`. The report is also written to the job
 summary. On pull requests from forks, GitHub gives the workflow a read-only token, so the comment can't be
 posted; the action logs a warning and carries on.
 
-Workflows written for 0.8.0 and earlier as `uses: saurabh-oss/archilens/github_action@<version>` keep
+Workflows written for 0.8.0 and earlier as `uses: 176Anjali/CodeInArchitectureOut/github_action@<version>` keep
 working: that path holds an identical copy of the action.
 
 ### Writing the workflow yourself
@@ -730,8 +730,8 @@ archilens/
 
 ```bash
 # Clone the repository
-git clone https://github.com/saurabh-oss/archilens.git
-cd archilens
+git clone https://github.com/176Anjali/CodeInArchitectureOut.git
+cd CodeInArchitectureOut
 
 # Create virtual environment
 python -m venv .venv
@@ -781,7 +781,7 @@ python scripts/render_check.py
 
 **Next, in this order:**
 
-- [ ] Rust ([#30](https://github.com/saurabh-oss/archilens/issues/30), open for a contributor), then C#,
+- [ ] Rust ([#30](https://github.com/176Anjali/CodeInArchitectureOut/issues/30), open for a contributor), then C#,
       Ruby and PHP
 - [ ] A `layers` rule type: declare an ordered stack once instead of one forbidden-dependency rule per pair
 - [ ] GitLab merge-request comments, and SARIF output for code-scanning tools
@@ -795,7 +795,7 @@ python scripts/render_check.py
 
 Contributions are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) has the setup and the steps for each area:
 
-1. **Language parsers:** Rust ([#30](https://github.com/saurabh-oss/archilens/issues/30)) is open; C#, Ruby
+1. **Language parsers:** Rust ([#30](https://github.com/176Anjali/CodeInArchitectureOut/issues/30)) is open; C#, Ruby
    and PHP have no issue yet.
 2. **Example configs:** one for an application (a Go service, say) would show layering rules that the
    three framework examples in [`docs/configs/`](docs/configs/) don't.
@@ -807,8 +807,8 @@ Contributions are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) has the setup and 
 
 ## Getting help
 
-- **Questions:** [Discussions](https://github.com/saurabh-oss/archilens/discussions)
-- **Bugs and feature requests:** [Issues](https://github.com/saurabh-oss/archilens/issues/new/choose)
+- **Questions:** [Discussions](https://github.com/176Anjali/CodeInArchitectureOut/discussions)
+- **Bugs and feature requests:** [Issues](https://github.com/176Anjali/CodeInArchitectureOut/issues/new/choose)
 - **Security problems:** report privately, see [SECURITY.md](SECURITY.md)
 
 ## License

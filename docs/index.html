@@ -673,7 +673,7 @@
           </div>
           <div class="stage-foot">
             <span id="stageFile"><code>L0_system_context.md</code></span>
-            <span>Mermaid · also D2 and PlantUML · <a href="https://github.com/saurabh-oss/archilens/tree/master/.archilens.yml">the config behind it</a></span>
+            <span>Mermaid · also D2 and PlantUML · <a href="https://github.com/176Anjali/CodeInArchitectureOut/tree/master/.archilens.yml">the config behind it</a></span>
           </div>
         </div>
       </div>
@@ -701,13 +701,13 @@
       <div class="reveal" style="--i:1">
         <div class="frame-scene">
           <div class="frame" id="frame">
-            <div class="frame-bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span class="url">github.com/saurabh-oss/archilens/pull/23</span></div>
+            <div class="frame-bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span class="url">github.com/176Anjali/CodeInArchitectureOut/pull/23</span></div>
             <img src="images/pr-comment-ai-review.png" width="1712" height="1846" loading="lazy" alt="CodeInArchitectureOut comment on pull request 23: an AI summary of the architectural change, three points worth a look, and a diagram of the changed modules and dependencies">
           </div>
         </div>
         <div class="frame-links">
           <a href="images/pr-comment-full.png">The whole comment ↗</a>
-          <a href="https://github.com/saurabh-oss/archilens/pull/23">The pull request ↗</a>
+          <a href="https://github.com/176Anjali/CodeInArchitectureOut/pull/23">The pull request ↗</a>
         </div>
       </div>
     </div>
@@ -850,7 +850,7 @@
     <span class="k">steps</span>:
       - <span class="k">uses</span>: actions/checkout@v7
         <span class="k">with</span>: { <span class="k">fetch-depth</span>: <span class="n">0</span> }      <span class="c"># the diff needs the base commit</span>
-      - <span class="k">uses</span>: saurabh-oss/archilens@v0.19.1
+      - <span class="k">uses</span>: 176Anjali/CodeInArchitectureOut@main
         <span class="k">with</span>:
           <span class="k">fail-on-violations</span>: <span class="s">"true"</span>
           <span class="c"># optional AI review, billed to your own key:</span>
@@ -891,10 +891,10 @@
     <div><span style="color:var(--blue)">⬡</span> CodeInArchitectureOut · MIT License · built with Claude</div>
     <div>
       <a href="architecture.html">How it's built</a>
-      <a href="https://github.com/saurabh-oss/archilens">GitHub</a>
-      <a href="https://github.com/saurabh-oss/archilens/blob/master/CHANGELOG.md">Changelog</a>
-      <a href="https://github.com/saurabh-oss/archilens/issues">Issues</a>
-      <a href="https://github.com/saurabh-oss/archilens/blob/master/LICENSE">License</a>
+      <a href="https://github.com/176Anjali/CodeInArchitectureOut">GitHub</a>
+      <a href="https://github.com/176Anjali/CodeInArchitectureOut/blob/master/CHANGELOG.md">Changelog</a>
+      <a href="https://github.com/176Anjali/CodeInArchitectureOut/issues">Issues</a>
+      <a href="https://github.com/176Anjali/CodeInArchitectureOut/blob/master/LICENSE">License</a>
     </div>
   </div>
 </footer>
@@ -1293,7 +1293,7 @@
         // Mermaid records the drawing's natural width as an inline max-width; 1:1 mode uses it.
         const nat = views[i].querySelector('svg')?.style.maxWidth; if (nat) views[i].style.setProperty('--natural', nat);
       } catch (err) {
-        views[i].innerHTML = `<div class="fallback">Could not render this diagram here. <a href="https://github.com/saurabh-oss/archilens">See it in the repository.</a></div>`;
+        views[i].innerHTML = `<div class="fallback">Could not render this diagram here. <a href="https://github.com/176Anjali/CodeInArchitectureOut">See it in the repository.</a></div>`;
         console.warn('mermaid', err);
       }
     }
