@@ -461,14 +461,14 @@ def register_github_routes(app: Flask, use_ai: bool = False) -> None:
     """Register GitDiagram-style GitHub URL routes and in-memory analysis API."""
     from flask import jsonify, render_template_string, request
 
-    from archilens.config import load_config
-    from archilens.engine import analyze_repository
-    from archilens.generators.mermaid import (
+    from codeinarchitectureout.config import load_config
+    from codeinarchitectureout.engine import analyze_repository
+    from codeinarchitectureout.generators.mermaid import (
         generate_component_detail,
         generate_module_architecture,
         generate_system_context,
     )
-    from archilens.utils.github_fetcher import GitHubMemoryFetcher
+    from codeinarchitectureout.utils.github_fetcher import GitHubMemoryFetcher
 
     @app.route("/github")
     @app.route("/<owner>/<repo>")

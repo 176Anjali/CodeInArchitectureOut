@@ -21,9 +21,9 @@ from collections import defaultdict
 
 import networkx as nx
 
-from archilens.config import CIRule
-from archilens.models import ArchSnapshot, EdgeType, RuleViolation
-from archilens.utils import module_matches
+from codeinarchitectureout.config import CIRule
+from codeinarchitectureout.models import ArchSnapshot, EdgeType, RuleViolation
+from codeinarchitectureout.utils import module_matches
 
 _MODULE = "module:"
 

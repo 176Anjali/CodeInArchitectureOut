@@ -2,7 +2,7 @@
 
 **Independent software architecture analysis, Mermaid diagram generation, and documentation tool for local folders and public GitHub repositories.**
 
-🌐 **Website:** [CodeInArchitectureOut Website](https://176Anjali.github.io/archilens/)  
+🌐 **Website:** [CodeInArchitectureOut Website](https://176Anjali.github.io/codeinarchitectureout/)  
 📦 **Repository:** [GitHub Repository](https://github.com/176Anjali/CodeInArchitectureOut)
 
 ---
@@ -96,7 +96,7 @@ python -m pip install -e ".[viewer]"
 ### Web Interface
 
 ```bash
-python -m archilens serve
+python -m codeinarchitectureout serve
 ```
 
 Opens `http://127.0.0.1:8765/` automatically in your default browser. Enter any public GitHub URL (`https://github.com/owner/repo` or `owner/repo`) or local folder path.
@@ -105,10 +105,10 @@ Opens `http://127.0.0.1:8765/` automatically in your default browser. Enter any 
 
 ```bash
 # Show package version and status
-python -m archilens info
+python -m codeinarchitectureout info
 
 # Analyze a local folder or public GitHub repository and write ARCHITECTURE.md
-python -m archilens analyze . -o ARCHITECTURE.md
+python -m codeinarchitectureout analyze . -o ARCHITECTURE.md
 ```
 
 ## Generated Documentation and Export Formats
@@ -127,8 +127,8 @@ From the Web UI, you can preview and export:
 ## Project Structure
 
 ```text
-archilens/
-├── archilens/
+codeinarchitectureout/
+├── codeinarchitectureout/
 │   ├── __init__.py
 │   ├── __main__.py
 │   ├── cli.py                  # CLI commands: info, analyze, serve

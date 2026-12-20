@@ -16,7 +16,7 @@ import sqlite3
 import time
 from pathlib import Path
 
-from archilens.models import ArchSnapshot
+from codeinarchitectureout.models import ArchSnapshot
 
 logger = logging.getLogger(__name__)
 

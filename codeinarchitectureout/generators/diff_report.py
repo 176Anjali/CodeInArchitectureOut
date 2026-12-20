@@ -10,10 +10,10 @@ from __future__ import annotations
 
 import re
 
-from archilens.generators.base import shorten
-from archilens.generators.mermaid import escape_label, sanitize_id, sequence_diagram
-from archilens.models import ArchDiff, DiffReview, EdgeType
-from archilens.utils import md_inline
+from codeinarchitectureout.generators.base import shorten
+from codeinarchitectureout.generators.mermaid import escape_label, sanitize_id, sequence_diagram
+from codeinarchitectureout.models import ArchDiff, DiffReview, EdgeType
+from codeinarchitectureout.utils import md_inline
 
 #: At the end of every report. With the author check in the GitHub Action, it is how the
 #: action finds its own earlier comment: the visible heading alone can be posted by anyone.

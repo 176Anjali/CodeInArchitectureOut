@@ -15,7 +15,7 @@ from contextlib import contextmanager
 from pathlib import Path
 from typing import Any
 
-from archilens.utils import contained_path
+from codeinarchitectureout.utils import contained_path
 
 logger = logging.getLogger(__name__)
 

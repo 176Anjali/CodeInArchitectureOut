@@ -13,9 +13,9 @@ import re
 from abc import ABC, abstractmethod
 from pathlib import Path
 
-from archilens.config import CodeInArchitectureOutConfig
-from archilens.models import ArchEdge, ArchNode, ArchSnapshot, NodeType, ProcessFlow
-from archilens.utils import md_inline
+from codeinarchitectureout.config import CodeInArchitectureOutConfig
+from codeinarchitectureout.models import ArchEdge, ArchNode, ArchSnapshot, NodeType, ProcessFlow
+from codeinarchitectureout.utils import md_inline
 
 
 class DiagramGenerator(ABC):
@@ -316,14 +316,14 @@ def get_generator(config: CodeInArchitectureOutConfig) -> DiagramGenerator:
     fmt = (config.diagrams.format or "mermaid").lower()
 
     if fmt == "d2":
-        from archilens.generators.d2 import D2Generator
+        from codeinarchitectureout.generators.d2 import D2Generator
 
         return D2Generator(config)
     elif fmt in ("plantuml", "puml"):
-        from archilens.generators.plantuml import PlantUMLGenerator
+        from codeinarchitectureout.generators.plantuml import PlantUMLGenerator
 
         return PlantUMLGenerator(config)
     else:
-        from archilens.generators.mermaid import MermaidGenerator
+        from codeinarchitectureout.generators.mermaid import MermaidGenerator
 
         return MermaidGenerator(config)

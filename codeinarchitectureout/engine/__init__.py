@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-from archilens.ai import (
+from codeinarchitectureout.ai import (
     AIClient,
     detect_patterns,
     generate_module_summaries,
@@ -20,15 +20,15 @@ from archilens.ai import (
     module_outline,
     review_architecture_diff,
 )
-from archilens.ai.cache import AICache
-from archilens.analyzers.dependencies import analyze_dependencies, compute_metrics, unanalyzed_languages
-from archilens.analyzers.discovery import Module, SourceFile, discover_files
-from archilens.analyzers.embedded import script_source
-from archilens.analyzers.external import detect_external_systems
-from archilens.config import CodeInArchitectureOutConfig, load_config
-from archilens.generators.base import get_generator
-from archilens.models import ArchDiff, ArchEdge, ArchNode, ArchSnapshot
-from archilens.utils import module_matches
+from codeinarchitectureout.ai.cache import AICache
+from codeinarchitectureout.analyzers.dependencies import analyze_dependencies, compute_metrics, unanalyzed_languages
+from codeinarchitectureout.analyzers.discovery import Module, SourceFile, discover_files
+from codeinarchitectureout.analyzers.embedded import script_source
+from codeinarchitectureout.analyzers.external import detect_external_systems
+from codeinarchitectureout.config import CodeInArchitectureOutConfig, load_config
+from codeinarchitectureout.generators.base import get_generator
+from codeinarchitectureout.models import ArchDiff, ArchEdge, ArchNode, ArchSnapshot
+from codeinarchitectureout.utils import module_matches
 
 if TYPE_CHECKING:
     import networkx as nx

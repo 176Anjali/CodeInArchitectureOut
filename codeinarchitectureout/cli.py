@@ -24,8 +24,8 @@ from rich.markup import escape
 from rich.table import Table
 
 if TYPE_CHECKING:
-    from archilens.config import CodeInArchitectureOutConfig
-    from archilens.models import ArchSnapshot
+    from codeinarchitectureout.config import CodeInArchitectureOutConfig
+    from codeinarchitectureout.models import ArchSnapshot
 
 console = Console(highlight=False)
 
@@ -116,8 +116,8 @@ def analyze(
     """Analyze a repository and generate architecture diagrams."""
     _setup_logging(verbose)
 
-    from archilens.config import ConfigError, load_config
-    from archilens.engine import analyze_repository, generate_diagrams
+    from codeinarchitectureout.config import ConfigError, load_config
+    from codeinarchitectureout.engine import analyze_repository, generate_diagrams
 
     repo_path = Path(repo).resolve()
     if not repo_path.exists():
@@ -177,11 +177,11 @@ def diff(repo: str, base: str, head: str, output: str | None, use_ai: bool, verb
     """Compare architecture between two Git refs (drift detection)."""
     _setup_logging(verbose)
 
-    from archilens.analyzers.diff import check_rules, compute_diff
-    from archilens.analyzers.git_utils import changed_files, checkout_ref, resolve_ref
-    from archilens.config import ConfigError, load_config
-    from archilens.engine import analyze_repository, review_diff
-    from archilens.generators.diff_report import format_diff_as_markdown
+    from codeinarchitectureout.analyzers.diff import check_rules, compute_diff
+    from codeinarchitectureout.analyzers.git_utils import changed_files, checkout_ref, resolve_ref
+    from codeinarchitectureout.config import ConfigError, load_config
+    from codeinarchitectureout.engine import analyze_repository, review_diff
+    from codeinarchitectureout.generators.diff_report import format_diff_as_markdown
 
     # stdout carries only the markdown report (it gets redirected into PR
     # comments), so every status and error message in this command uses stderr.
@@ -262,9 +262,9 @@ def check(repo: str, json_output: bool, verbose: bool) -> None:
     """Check the working tree against the rules in .archilens.yml (exit 1 on a 'fail' rule)."""
     _setup_logging(verbose)
 
-    from archilens.config import ConfigError, load_config
-    from archilens.engine import analyze_repository
-    from archilens.rules import evaluate_rules
+    from codeinarchitectureout.config import ConfigError, load_config
+    from codeinarchitectureout.engine import analyze_repository
+    from codeinarchitectureout.rules import evaluate_rules
 
     repo_path = Path(repo).resolve()
     if not repo_path.exists():
@@ -318,12 +318,12 @@ def init(repo: str) -> None:
     """Write a .archilens.yml for this repository, with its languages and modules filled in."""
     from collections import Counter
 
-    from archilens.analyzers.dependencies import analyze_dependencies, unanalyzed_languages
-    from archilens.analyzers.discovery import LANGUAGE_NAMES, discover_files
-    from archilens.analyzers.external import detect_external_systems
-    from archilens.analyzers.layout import ROOT_MODULE
-    from archilens.config import CodeInArchitectureOutConfig
-    from archilens.models import ArchSnapshot
+    from codeinarchitectureout.analyzers.dependencies import analyze_dependencies, unanalyzed_languages
+    from codeinarchitectureout.analyzers.discovery import LANGUAGE_NAMES, discover_files
+    from codeinarchitectureout.analyzers.external import detect_external_systems
+    from codeinarchitectureout.analyzers.layout import ROOT_MODULE
+    from codeinarchitectureout.config import CodeInArchitectureOutConfig
+    from codeinarchitectureout.models import ArchSnapshot
 
     repo_path = Path(repo).resolve()
     config_path = repo_path / ".archilens.yml"
@@ -354,7 +354,7 @@ def init(repo: str) -> None:
     systems = detect_external_systems(graph.graph.get("unresolved_imports", []))
 
     # The annotated template ships inside the package, so `init` works from a pip install.
-    template = (Path(__file__).parent / "templates" / "archilens.example.yml").read_text(encoding="utf-8")
+    template = (Path(__file__).parent / "templates" / "codeinarchitectureout.example.yml").read_text(encoding="utf-8")
     values = {
         "project_name": repo_path.name.replace('"', ""),
         "languages": ", ".join(lang for lang, _ in languages.most_common()) or "none yet",
@@ -408,12 +408,12 @@ def history(repo: str, refs: str | None, use_tags: bool, max_refs: int, output: 
     """Analyse architecture evolution across git history (tags / refs)."""
     _setup_logging(verbose)
 
-    from archilens.analyzers.evolution import (
+    from codeinarchitectureout.analyzers.evolution import (
         analyze_evolution,
         generate_evolution_report,
         generate_timeline_diagram,
     )
-    from archilens.config import ConfigError, load_config
+    from codeinarchitectureout.config import ConfigError, load_config
 
     repo_path = Path(repo).resolve()
     if not repo_path.exists():
@@ -529,13 +529,13 @@ def serve_mcp(repo: str, transport: str, host: str, port: int, refresh: bool, ve
     try:
         import mcp.server.fastmcp  # noqa: F401  (the server module only imports it when building the server)
 
-        from archilens.mcp.server import create_mcp_server, init_server
+        from codeinarchitectureout.mcp.server import create_mcp_server, init_server
     except ImportError:
         click.echo("The MCP server needs the 'mcp' extra: pip install \"archilens[mcp]\"", err=True)
         sys.exit(1)
 
     if refresh:
-        from archilens.mcp.cache import invalidate_cache
+        from codeinarchitectureout.mcp.cache import invalidate_cache
 
         invalidate_cache(repo_path)
         click.echo(f"Cache invalidated for {repo_path.name}", err=True)
@@ -593,7 +593,7 @@ def serve(repo: str, host: str, port: int, use_ai: bool, debug: bool) -> None:
     try:
         import flask  # noqa: F401  (create_app only imports it when called)
 
-        from archilens.viewer.app import create_app
+        from codeinarchitectureout.viewer.app import create_app
     except ImportError:
         # "\\[" keeps Rich from reading [viewer] as a markup tag
         console.print("[red]The viewer needs the 'viewer' extra:[/] pip install \"archilens\\[viewer]\"")

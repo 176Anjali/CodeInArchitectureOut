@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "codeinarchitectureout"
-dynamic = ["version"]  # single source: archilens/__init__.py
+version = "1.0.0"
 description = "AI-powered layered architecture & process flow visualization for Git repositories"
 readme = "README.md"
 license = { text = "MIT" }
@@ -73,7 +73,6 @@ mcp = [
 ]
 
 [project.scripts]
-archilens = "archilens.cli:main"
 
 [project.urls]
 Homepage = "https://176Anjali.github.io/CodeInArchitectureOut/"
@@ -82,10 +81,10 @@ Issues = "https://github.com/176Anjali/CodeInArchitectureOut/issues"
 Changelog = "https://github.com/176Anjali/CodeInArchitectureOut/releases"
 
 [tool.hatch.version]
-path = "archilens/__init__.py"
+path = "codeinarchitectureout/__init__.py"
 
 [tool.hatch.build.targets.wheel]
-packages = ["archilens"]
+packages = ["codeinarchitectureout"]
 
 [tool.ruff]
 target-version = "py310"

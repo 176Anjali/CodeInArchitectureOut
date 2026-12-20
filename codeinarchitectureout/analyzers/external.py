@@ -21,7 +21,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from archilens.models import DetectedSystem
+from codeinarchitectureout.models import DetectedSystem
 
 #: Which package ecosystem a language's imports belong to.
 _ECOSYSTEM = {

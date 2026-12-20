@@ -16,8 +16,8 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from archilens.config import CodeInArchitectureOutConfig
-from archilens.generators.base import (
+from codeinarchitectureout.config import CodeInArchitectureOutConfig
+from codeinarchitectureout.generators.base import (
     L1_MAX_EDGES,
     L2_MAX_COMPONENTS,
     STORES,
@@ -32,13 +32,13 @@ from archilens.generators.base import (
     shorten,
     stroke_width,
 )
-from archilens.models import (
+from codeinarchitectureout.models import (
     ArchSnapshot,
     EdgeType,
     NodeType,
     ProcessFlow,
 )
-from archilens.utils import md_inline
+from codeinarchitectureout.utils import md_inline
 
 
 class MermaidGenerator(DiagramGenerator):

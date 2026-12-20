@@ -15,10 +15,10 @@ import subprocess
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from archilens.analyzers.entry_points import detect_entry_points
-from archilens.analyzers.layout import ModuleLayout
-from archilens.config import CodeInArchitectureOutConfig
-from archilens.utils import has_control_chars, inside
+from codeinarchitectureout.analyzers.entry_points import detect_entry_points
+from codeinarchitectureout.analyzers.layout import ModuleLayout
+from codeinarchitectureout.config import CodeInArchitectureOutConfig
+from codeinarchitectureout.utils import has_control_chars, inside
 
 logger = logging.getLogger(__name__)
 

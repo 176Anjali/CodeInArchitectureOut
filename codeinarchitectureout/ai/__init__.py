@@ -19,9 +19,9 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, cast
 
-from archilens.ai.cache import AICache, cache_key
-from archilens.config import AIConfig
-from archilens.models import (
+from codeinarchitectureout.ai.cache import AICache, cache_key
+from codeinarchitectureout.config import AIConfig
+from codeinarchitectureout.models import (
     AIUsage,
     ArchDiff,
     ArchNode,

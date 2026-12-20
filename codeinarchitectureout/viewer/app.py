@@ -22,8 +22,8 @@ from typing import TYPE_CHECKING, Any
 if TYPE_CHECKING:
     from flask import Flask, Response
 
-    from archilens.config import CodeInArchitectureOutConfig
-    from archilens.models import ArchSnapshot
+    from codeinarchitectureout.config import CodeInArchitectureOutConfig
+    from codeinarchitectureout.models import ArchSnapshot
 
 logger = logging.getLogger(__name__)
 
@@ -60,15 +60,15 @@ def create_app(repo_path: str | Path, use_ai: bool = False, host: str = "127.0.0
     except ImportError as exc:
         raise RuntimeError("Flask is required for the viewer. Install with: pip install archilens[viewer]") from exc
 
-    from archilens.config import load_config
-    from archilens.engine import analyze_repository
-    from archilens.generators.mermaid import (
+    from codeinarchitectureout.config import load_config
+    from codeinarchitectureout.engine import analyze_repository
+    from codeinarchitectureout.generators.mermaid import (
         generate_component_detail,
         generate_module_architecture,
         generate_process_flow,
         generate_system_context,
     )
-    from archilens.viewer.layout import layered_layout, node_size
+    from codeinarchitectureout.viewer.layout import layered_layout, node_size
 
     app = Flask(__name__, template_folder=str(Path(__file__).parent / "templates"))
     repo_path = Path(repo_path).resolve()
@@ -346,7 +346,7 @@ def create_app(repo_path: str | Path, use_ai: bool = False, host: str = "127.0.0
         _cache.clear()
         return jsonify({"status": "cache cleared"})
 
-    from archilens.viewer.github_ui import register_github_routes
+    from codeinarchitectureout.viewer.github_ui import register_github_routes
 
     register_github_routes(app, use_ai=use_ai)
 

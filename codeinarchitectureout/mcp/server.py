@@ -32,13 +32,13 @@ import subprocess
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
-from archilens.models import EdgeType, NodeType
+from codeinarchitectureout.models import EdgeType, NodeType
 
 if TYPE_CHECKING:
     from mcp.server.fastmcp import FastMCP
 
-    from archilens.config import CodeInArchitectureOutConfig, CIRule
-    from archilens.models import ArchNode, ArchSnapshot
+    from codeinarchitectureout.config import CodeInArchitectureOutConfig, CIRule
+    from codeinarchitectureout.models import ArchNode, ArchSnapshot
 
 logger = logging.getLogger(__name__)
 
@@ -133,8 +133,8 @@ def _ensure_loaded() -> ArchSnapshot:
     if _snapshot is not None and key == _loaded_key:
         return _snapshot
 
-    from archilens.config import load_config
-    from archilens.mcp.cache import load_snapshot, save_snapshot
+    from codeinarchitectureout.config import load_config
+    from codeinarchitectureout.mcp.cache import load_snapshot, save_snapshot
 
     _config = load_config(_repo_path)
 
@@ -146,7 +146,7 @@ def _ensure_loaded() -> ArchSnapshot:
         return _snapshot
 
     logger.info("Analysing %s (%s) ...", _repo_path, key)
-    from archilens.engine import analyze_repository
+    from codeinarchitectureout.engine import analyze_repository
 
     _snapshot = analyze_repository(_repo_path, _config, use_ai=False, git_ref=_current_head(_repo_path))
     _loaded_key = key
@@ -206,7 +206,7 @@ def proposed_dependency_verdict(
     """
     import networkx as nx
 
-    from archilens.rules import forbids
+    from codeinarchitectureout.rules import forbids
 
     modules = {n.id.removeprefix("module:"): n for n in snap.get_module_nodes()}
     target_module = target if target in modules else (_module_path_for(f"{target}/_", list(modules)) or target)

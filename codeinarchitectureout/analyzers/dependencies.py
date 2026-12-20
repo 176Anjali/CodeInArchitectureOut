@@ -16,12 +16,12 @@ from pathlib import Path
 
 import networkx as nx
 
-from archilens.analyzers.discovery import LANGUAGE_NAMES, Module, SourceFile, _candidate_paths
-from archilens.analyzers.embedded import SCRIPT_HOSTS, script_source
-from archilens.analyzers.layout import ROOT_MODULE
-from archilens.analyzers.resolution import ImportResolver
-from archilens.analyzers.treesitter import DYNAMIC_IMPORT, TSExtractionResult, extract_from_file
-from archilens.models import (
+from codeinarchitectureout.analyzers.discovery import LANGUAGE_NAMES, Module, SourceFile, _candidate_paths
+from codeinarchitectureout.analyzers.embedded import SCRIPT_HOSTS, script_source
+from codeinarchitectureout.analyzers.layout import ROOT_MODULE
+from codeinarchitectureout.analyzers.resolution import ImportResolver
+from codeinarchitectureout.analyzers.treesitter import DYNAMIC_IMPORT, TSExtractionResult, extract_from_file
+from codeinarchitectureout.models import (
     ArchEdge,
     ArchNode,
     DiagramLevel,

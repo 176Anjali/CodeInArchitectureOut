@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import re
 
-from archilens.generators.base import (
+from codeinarchitectureout.generators.base import (
     STORES,
     DiagramGenerator,
     l0_systems,
@@ -25,7 +25,7 @@ from archilens.generators.base import (
     select_l2,
     stroke_width,
 )
-from archilens.models import (
+from codeinarchitectureout.models import (
     ArchSnapshot,
     EdgeType,
     NodeType,

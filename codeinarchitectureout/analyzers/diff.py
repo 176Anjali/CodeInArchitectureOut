@@ -9,9 +9,9 @@ result as the PR comment.
 
 from __future__ import annotations
 
-from archilens.config import CIRule
-from archilens.models import ArchDiff, ArchEdge, ArchNode, ArchSnapshot, DiffEntry, EdgeType, NodeType
-from archilens.rules import evaluate_rules
+from codeinarchitectureout.config import CIRule
+from codeinarchitectureout.models import ArchDiff, ArchEdge, ArchNode, ArchSnapshot, DiffEntry, EdgeType, NodeType
+from codeinarchitectureout.rules import evaluate_rules
 
 _MODULE = "module:"
 

@@ -26,13 +26,13 @@ from datetime import datetime
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
-from archilens.analyzers.dependencies import analyze_dependencies
-from archilens.analyzers.discovery import discover_files
-from archilens.models import EdgeType, NodeType
-from archilens.utils import contained_path, md_inline
+from codeinarchitectureout.analyzers.dependencies import analyze_dependencies
+from codeinarchitectureout.analyzers.discovery import discover_files
+from codeinarchitectureout.models import EdgeType, NodeType
+from codeinarchitectureout.utils import contained_path, md_inline
 
 if TYPE_CHECKING:
-    from archilens.config import CodeInArchitectureOutConfig
+    from codeinarchitectureout.config import CodeInArchitectureOutConfig
 
 logger = logging.getLogger(__name__)
 
@@ -428,7 +428,7 @@ def _try_int(s: str) -> int:
 
 
 def _get_lang_extensions(config: CodeInArchitectureOutConfig) -> set[str]:
-    from archilens.analyzers.discovery import EXTENSION_MAP
+    from codeinarchitectureout.analyzers.discovery import EXTENSION_MAP
 
     if config.analysis.languages:
         return {ext for ext, lang in EXTENSION_MAP.items() if lang in config.analysis.languages}

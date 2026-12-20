@@ -28,7 +28,7 @@ class TestPhase3GeneratorsAndWeb(unittest.TestCase):
 
         self.assertTrue(l0.startswith("flowchart TD"))
         self.assertIn("subgraph", l1)
-        self.assertTrue(l2.startswith("flowchart TD"))
+        self.assertTrue(l2.startswith("classDiagram"))
         self.assertIn("## Modules & Responsibilities", docs)
         self.assertIn("## Known Limitations", docs)
 
