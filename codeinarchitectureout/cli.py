@@ -73,7 +73,7 @@ def _configured_output_dir(repo_path: Path, config: CodeInArchitectureOutConfig)
 
 
 @click.group()
-@click.version_option(package_name="archilens")
+@click.version_option(package_name="codeinarchitectureout")
 def main() -> None:
     """CodeInArchitectureOut — AI-powered architecture visualization for Git repositories."""
     _tolerant_streams()
