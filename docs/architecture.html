@@ -224,9 +224,9 @@
   <div class="container">
     <span class="eyebrow">The pipeline</span>
     <h2>Seven steps from a repository to a snapshot.</h2>
-    <p class="sub">The orchestrator is one function in <code>archilens/engine</code>. Each step is a module under <code>archilens/analyzers</code> that knows nothing about diagrams or AI.</p>
+    <p class="sub">The orchestrator is one function in <code>codeinarchitectureout/engine</code>. Each step is a module under <code>codeinarchitectureout/analyzers</code> that knows nothing about diagrams or AI.</p>
     <ol class="pipeline">
-      <li class="step"><h3>Configuration</h3><p>Loads <code>.archilens.yml</code> into typed dataclasses and rejects a rule that could never fire.</p><span class="file">config/</span></li>
+      <li class="step"><h3>Configuration</h3><p>Loads <code>.codeinarchitectureout.yml</code> into typed dataclasses and rejects a rule that could never fire.</p><span class="file">config/</span></li>
       <li class="step"><h3>Discovery</h3><p>Lists files with <code>git ls-files</code>, so <code>.gitignore</code> is respected. Detects languages and marks test files.</p><span class="file">analyzers/discovery.py</span></li>
       <li class="step"><h3>Modules</h3><p>Groups files into modules. A module is a directory, found from source roots such as <code>src/main/java</code> and from workspace packages.</p><span class="file">analyzers/layout.py</span></li>
       <li class="step"><h3>Parsing</h3><p>Tree-sitter queries extract imports, classes and functions. Vue and Svelte files are read through their <code>&lt;script&gt;</code> blocks.</p><span class="file">analyzers/treesitter.py</span></li>
@@ -281,7 +281,7 @@ weight 1</pre><p>Every such import adds to the edge's weight, which the diagram 
       <script type="text/plain" class="mermaid-src">
 flowchart LR
     repo[("Git repository")] --> an["Analyzers<br/><small>discover · parse · resolve</small>"]
-    cfg[".archilens.yml"] --> an
+    cfg[".codeinarchitectureout.yml"] --> an
     an --> snap{{"ArchSnapshot"}}
     ai["AI enrichment<br/><small>summaries · flows</small>"] -.-> snap
     snap --> gen["Generators"] --> o1["Mermaid · D2 · PlantUML"]
@@ -303,9 +303,9 @@ flowchart LR
   <div class="container">
     <span class="eyebrow">Its own architecture</span>
     <h2>CodeInArchitectureOut, as CodeInArchitectureOut sees it.</h2>
-    <p class="sub">This is the module diagram CodeInArchitectureOut generates for its own repository: every box and arrow below comes from its imports. The five groups are business capabilities declared in its <code>.archilens.yml</code>, and line width shows how many imports a dependency carries.</p>
+    <p class="sub">This is the module diagram CodeInArchitectureOut generates for its own repository: every box and arrow below comes from its imports. The five groups are business capabilities declared in its <code>.codeinarchitectureout.yml</code>, and line width shows how many imports a dependency carries.</p>
     <div class="diagram">
-      <div class="bar"><span class="real"><b>Real output</b> · <code>archilens analyze</code> on this repository at v1.0.0</span><span>drawn top-down here to fit the page</span></div>
+      <div class="bar"><span class="real"><b>Real output</b> · <code>codeinarchitectureout analyze</code> on this repository at v1.0.0</span><span>drawn top-down here to fit the page</span></div>
       <div class="canvas"><div class="mermaid-out" style="--min:900px" role="img" aria-label="Module diagram of CodeInArchitectureOut. Core holds the CLI, config, engine, models, rules and utils. Static Analysis holds the analyzers. Diagram Generation holds the generators. AI Enrichment holds the AI module. Integrations holds the viewer and the MCP server. The engine depends on analyzers, generators and AI; nothing depends on the CLI; models depend on nothing."></div></div>
       <script type="text/plain" class="mermaid-src">
 flowchart TB
@@ -313,71 +313,71 @@ flowchart TB
     classDef small fill:#2a74c4,stroke:#7cb4ec,color:#fff
 
     subgraph Core["Core"]
-        module_archilens["CodeInArchitectureOut"]:::module
-        module_archilens_config["Config"]:::module
-        module_archilens_engine["Engine"]:::module
-        module_archilens_models["Models"]:::module
-        module_archilens_rules["Rules"]:::module
-        module_archilens_utils["Utils"]:::module
+        module_codeinarchitectureout["CodeInArchitectureOut"]:::module
+        module_codeinarchitectureout_config["Config"]:::module
+        module_codeinarchitectureout_engine["Engine"]:::module
+        module_codeinarchitectureout_models["Models"]:::module
+        module_codeinarchitectureout_rules["Rules"]:::module
+        module_codeinarchitectureout_utils["Utils"]:::module
     end
 
     subgraph Static_Analysis["Static Analysis"]
-        module_archilens_analyzers["Analyzers"]:::module
+        module_codeinarchitectureout_analyzers["Analyzers"]:::module
     end
 
     subgraph Diagram_Generation["Diagram Generation"]
-        module_archilens_generators["Generators"]:::module
+        module_codeinarchitectureout_generators["Generators"]:::module
     end
 
     subgraph AI_Enrichment["AI Enrichment"]
-        module_archilens_ai["Ai"]:::module
+        module_codeinarchitectureout_ai["Ai"]:::module
     end
 
     subgraph Integrations["Integrations"]
-        module_archilens_mcp["Mcp"]:::module
-        module_archilens_viewer["Viewer"]:::module
+        module_codeinarchitectureout_mcp["Mcp"]:::module
+        module_codeinarchitectureout_viewer["Viewer"]:::module
     end
 
     module_scripts["Scripts<br/><small>345 LOC</small>"]:::module
 
-    module_archilens --> module_archilens_analyzers
-    module_archilens --> module_archilens_config
-    module_archilens --> module_archilens_engine
-    module_archilens --> module_archilens_generators
-    module_archilens --> module_archilens_mcp
-    module_archilens --> module_archilens_models
-    module_archilens --> module_archilens_rules
-    module_archilens --> module_archilens_viewer
-    module_archilens_ai --> module_archilens_config
-    module_archilens_ai --> module_archilens_models
-    module_archilens_analyzers --> module_archilens_config
-    module_archilens_analyzers --> module_archilens_models
-    module_archilens_analyzers --> module_archilens_rules
-    module_archilens_analyzers --> module_archilens_utils
-    module_archilens_engine --> module_archilens_ai
-    module_archilens_engine --> module_archilens_analyzers
-    module_archilens_engine --> module_archilens_config
-    module_archilens_engine --> module_archilens_generators
-    module_archilens_engine --> module_archilens_models
-    module_archilens_engine --> module_archilens_utils
-    module_archilens_generators --> module_archilens_config
-    module_archilens_generators --> module_archilens_models
-    module_archilens_generators --> module_archilens_utils
-    module_archilens_mcp --> module_archilens_config
-    module_archilens_mcp --> module_archilens_engine
-    module_archilens_mcp --> module_archilens_models
-    module_archilens_mcp --> module_archilens_rules
-    module_archilens_rules --> module_archilens_config
-    module_archilens_rules --> module_archilens_models
-    module_archilens_rules --> module_archilens_utils
-    module_archilens_viewer --> module_archilens_config
-    module_archilens_viewer --> module_archilens_engine
-    module_archilens_viewer --> module_archilens_generators
-    module_archilens_viewer --> module_archilens_models
-    module_scripts --> module_archilens_config
-    module_scripts --> module_archilens_engine
-    module_scripts --> module_archilens_generators
-    module_scripts --> module_archilens_models
+    module_codeinarchitectureout --> module_codeinarchitectureout_analyzers
+    module_codeinarchitectureout --> module_codeinarchitectureout_config
+    module_codeinarchitectureout --> module_codeinarchitectureout_engine
+    module_codeinarchitectureout --> module_codeinarchitectureout_generators
+    module_codeinarchitectureout --> module_codeinarchitectureout_mcp
+    module_codeinarchitectureout --> module_codeinarchitectureout_models
+    module_codeinarchitectureout --> module_codeinarchitectureout_rules
+    module_codeinarchitectureout --> module_codeinarchitectureout_viewer
+    module_codeinarchitectureout_ai --> module_codeinarchitectureout_config
+    module_codeinarchitectureout_ai --> module_codeinarchitectureout_models
+    module_codeinarchitectureout_analyzers --> module_codeinarchitectureout_config
+    module_codeinarchitectureout_analyzers --> module_codeinarchitectureout_models
+    module_codeinarchitectureout_analyzers --> module_codeinarchitectureout_rules
+    module_codeinarchitectureout_analyzers --> module_codeinarchitectureout_utils
+    module_codeinarchitectureout_engine --> module_codeinarchitectureout_ai
+    module_codeinarchitectureout_engine --> module_codeinarchitectureout_analyzers
+    module_codeinarchitectureout_engine --> module_codeinarchitectureout_config
+    module_codeinarchitectureout_engine --> module_codeinarchitectureout_generators
+    module_codeinarchitectureout_engine --> module_codeinarchitectureout_models
+    module_codeinarchitectureout_engine --> module_codeinarchitectureout_utils
+    module_codeinarchitectureout_generators --> module_codeinarchitectureout_config
+    module_codeinarchitectureout_generators --> module_codeinarchitectureout_models
+    module_codeinarchitectureout_generators --> module_codeinarchitectureout_utils
+    module_codeinarchitectureout_mcp --> module_codeinarchitectureout_config
+    module_codeinarchitectureout_mcp --> module_codeinarchitectureout_engine
+    module_codeinarchitectureout_mcp --> module_codeinarchitectureout_models
+    module_codeinarchitectureout_mcp --> module_codeinarchitectureout_rules
+    module_codeinarchitectureout_rules --> module_codeinarchitectureout_config
+    module_codeinarchitectureout_rules --> module_codeinarchitectureout_models
+    module_codeinarchitectureout_rules --> module_codeinarchitectureout_utils
+    module_codeinarchitectureout_viewer --> module_codeinarchitectureout_config
+    module_codeinarchitectureout_viewer --> module_codeinarchitectureout_engine
+    module_codeinarchitectureout_viewer --> module_codeinarchitectureout_generators
+    module_codeinarchitectureout_viewer --> module_codeinarchitectureout_models
+    module_scripts --> module_codeinarchitectureout_config
+    module_scripts --> module_codeinarchitectureout_engine
+    module_scripts --> module_codeinarchitectureout_generators
+    module_scripts --> module_codeinarchitectureout_models
     linkStyle 1,2,3,5,6,7,8,9,12,16,17,18,19,23,24,26,27,28,29,30,31,32,33,34,35,36,37 stroke-width:1px
     linkStyle 4,14,20,25 stroke-width:2px
     linkStyle 10,13,22 stroke-width:2.5px
@@ -409,11 +409,11 @@ flowchart TB
     <p class="sub">The diff is not a text diff. CodeInArchitectureOut analyses the base commit and the head commit separately and compares the two snapshots. It reads both trees straight from Git's object store into temporary directories, so the working tree is never touched and no hook runs.</p>
     <div class="diagram">
       <div class="bar"><b>What the GitHub Action does on each push to a pull request</b><span>the model step runs only with <code>enable-ai</code></span></div>
-      <div class="canvas"><div class="mermaid-out" style="--min:760px" role="img" aria-label="Sequence: the GitHub Action passes the base and head commits to archilens diff, which reads both trees from Git, analyses each, compares the snapshots, asks the rule engine which violations are new, optionally asks a model for a review, and returns a report that the action posts as one updated comment."></div></div>
+      <div class="canvas"><div class="mermaid-out" style="--min:760px" role="img" aria-label="Sequence: the GitHub Action passes the base and head commits to codeinarchitectureout diff, which reads both trees from Git, analyses each, compares the snapshots, asks the rule engine which violations are new, optionally asks a model for a review, and returns a report that the action posts as one updated comment."></div></div>
       <script type="text/plain" class="mermaid-src">
 sequenceDiagram
     participant A as GitHub Action
-    participant D as archilens diff
+    participant D as codeinarchitectureout diff
     participant G as Git objects
     participant R as Rule engine
     participant M as Model

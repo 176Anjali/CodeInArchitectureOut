@@ -585,7 +585,7 @@
     </div>
 
     <div class="terminal reveal" style="--i:3" aria-label="Terminal session">
-      <div class="term-bar"><i class="r"></i><i class="y"></i><i class="g"></i><span>archilens — a real run on this repository, v0.13.0</span></div>
+      <div class="term-bar"><i class="r"></i><i class="y"></i><i class="g"></i><span>codeinarchitectureout — a real run on this repository, v0.13.0</span></div>
       <div class="term-body" id="term"></div>
     </div>
 
@@ -623,7 +623,7 @@
         <div class="pipe-node"><div class="ic">🌳</div><h4>Parse</h4><p>Tree-sitter reads classes, functions, imports and inheritance with line precision. Vue and Svelte components are read through their script blocks.</p><span class="k">tree-sitter</span></div>
         <div class="pipe-node"><div class="ic">🧭</div><h4>Resolve</h4><p>Imports become files, per language: Python packages and <code>src/</code>, tsconfig paths and workspaces, Java and Kotlin packages, Go modules.</p><span class="k">per-language</span></div>
         <div class="pipe-node"><div class="ic">🕸️</div><h4>Graph</h4><p>Modules from your source roots, dependency edges weighted by import count, cycles and fan-out measured.</p><span class="k">networkx</span></div>
-        <div class="pipe-node"><div class="ic">🛡️</div><h4>Rules</h4><p>Forbidden dependencies by path or capability, no cycles, max fan-out. On a PR, only <em>new</em> violations fail.</p><span class="k">archilens check</span></div>
+        <div class="pipe-node"><div class="ic">🛡️</div><h4>Rules</h4><p>Forbidden dependencies by path or capability, no cycles, max fan-out. On a PR, only <em>new</em> violations fail.</p><span class="k">codeinarchitectureout check</span></div>
         <div class="pipe-node"><div class="ic">🗺️</div><h4>Diagrams</h4><p>Four levels in Mermaid, D2 or PlantUML, rendered natively on GitHub. Plus a diff and a timeline.</p><span class="k">L0 → L3</span></div>
       </div>
       <div class="pipe-ai">
@@ -673,7 +673,7 @@
           </div>
           <div class="stage-foot">
             <span id="stageFile"><code>L0_system_context.md</code></span>
-            <span>Mermaid · also D2 and PlantUML · <a href="https://github.com/176Anjali/CodeInArchitectureOut/tree/master/.archilens.yml">the config behind it</a></span>
+            <span>Mermaid · also D2 and PlantUML · <a href="https://github.com/176Anjali/CodeInArchitectureOut/tree/master/.codeinarchitectureout.yml">the config behind it</a></span>
           </div>
         </div>
       </div>
@@ -738,7 +738,7 @@
         <div class="glare"></div><div class="ic">🛡️</div>
         <h3>Rules as code</h3>
         <p>Declare the dependencies that must never exist, by path or by capability. Checked locally and on every PR.</p>
-<pre><span class="c"># .archilens.yml</span>
+<pre><span class="c"># .codeinarchitectureout.yml</span>
 - <span class="k">name</span>: <span class="s">"analysis-without-ai"</span>
   <span class="k">type</span>: <span class="s">"forbidden-dependency"</span>
   <span class="k">from_capability</span>: <span class="s">"Static Analysis"</span>
@@ -749,7 +749,7 @@
       <div class="card tilt reveal" style="--i:2">
         <div class="glare"></div><div class="ic">🔀</div>
         <h3>Architecture diff between any two refs</h3>
-        <p><code>archilens diff --base main --head HEAD</code> extracts both trees from Git without touching your checkout, and reports added, removed, resized and moved modules and dependencies.</p>
+        <p><code>codeinarchitectureout diff --base main --head HEAD</code> extracts both trees from Git without touching your checkout, and reports added, removed, resized and moved modules and dependencies.</p>
         <div class="legend"><span><i style="background:#2ea043"></i> new</span><span><i style="background:#da3633"></i> removed</span><span><i style="background:#9e6a03"></i> resized ≥ 20%</span><span><i style="background:#cf222e;height:4px"></i> breaks a rule</span></div>
       </div>
 
@@ -758,7 +758,7 @@
         <h3>An MCP server for coding agents</h3>
         <p>Claude Code or Cursor asks where a file belongs and whether a new import is allowed, <em>before</em> it edits. Re-analyses when the repo changes.</p>
 <pre><span class="c">// check_dependency_allowed(</span>
-<span class="c">//   "archilens/analyzers/diff.py", "archilens/generators")</span>
+<span class="c">//   "codeinarchitectureout/analyzers/diff.py", "codeinarchitectureout/generators")</span>
 { <span class="k">"allowed"</span>: <span class="n">false</span>,
   <span class="k">"rule"</span>: <span class="s">"analysis-without-rendering"</span>,
   <span class="k">"action"</span>: <span class="s">"fail"</span> }</pre>
@@ -775,7 +775,7 @@
         <div class="glare"></div><div class="ic">⏳</div>
         <h3>Evolution timeline</h3>
         <p>Point it at your semver tags and see modules appear, grow and disappear across releases, with the dependencies that came and went.</p>
-        <span class="tag">archilens history</span>
+        <span class="tag">codeinarchitectureout history</span>
       </div>
 
       <div class="card tilt reveal" style="--i:3">
@@ -814,7 +814,7 @@
     <div class="install-layout">
       <div class="howto reveal">
         <div class="row"><div class="n">1</div><div><h4>Install</h4><p>Python 3.10+ on macOS, Linux and Windows. Add <code>[ai]</code> for Claude, <code>[viewer]</code> for the web app, <code>[mcp]</code> for agents.</p></div></div>
-        <div class="row"><div class="n">2</div><div><h4>Init, then analyse</h4><p><code>archilens init</code> looks at your repo and writes a config that names its languages and modules. Then <code>analyze</code>.</p></div></div>
+        <div class="row"><div class="n">2</div><div><h4>Init, then analyse</h4><p><code>codeinarchitectureout init</code> looks at your repo and writes a config that names its languages and modules. Then <code>analyze</code>.</p></div></div>
         <div class="row"><div class="n">3</div><div><h4>Put it on your PRs</h4><p>One step from the Marketplace. Add your own key when you want the AI review.</p></div></div>
       </div>
 
@@ -828,16 +828,16 @@
           <button class="btn btn-ghost btn-sm copy-pane" id="copyPane">⧉ Copy</button>
         </div>
 <pre class="on" data-pane="cli"><span class="c"># static analysis only</span>
-<span class="cmd">pip install</span> archilens
+<span class="cmd">pip install</span> codeinarchitectureout
 <span class="c"># with Claude summaries, flows and reviews</span>
-<span class="cmd">pip install</span> <span class="s">"archilens[ai]"</span>
+<span class="cmd">pip install</span> <span class="s">"codeinarchitectureout[ai]"</span>
 
-<span class="cmd">archilens</span> init                                  <span class="c"># a config for this repo</span>
-<span class="cmd">archilens</span> analyze <span class="k">--repo</span> .                      <span class="c"># L0–L3 into .archilens/diagrams</span>
-<span class="cmd">archilens</span> check <span class="k">--repo</span> .                        <span class="c"># exit 1 on a failing rule</span>
-<span class="cmd">archilens</span> diff <span class="k">--base</span> main <span class="k">--head</span> HEAD <span class="k">--ai</span>     <span class="c"># the PR report, locally</span>
-<span class="cmd">archilens</span> history <span class="k">--repo</span> .                      <span class="c"># across your semver tags</span>
-<span class="cmd">archilens</span> serve <span class="k">--repo</span> .                        <span class="c"># interactive viewer</span></pre>
+<span class="cmd">codeinarchitectureout</span> init                                  <span class="c"># a config for this repo</span>
+<span class="cmd">codeinarchitectureout</span> analyze <span class="k">--repo</span> .                      <span class="c"># L0–L3 into .codeinarchitectureout/diagrams</span>
+<span class="cmd">codeinarchitectureout</span> check <span class="k">--repo</span> .                        <span class="c"># exit 1 on a failing rule</span>
+<span class="cmd">codeinarchitectureout</span> diff <span class="k">--base</span> main <span class="k">--head</span> HEAD <span class="k">--ai</span>     <span class="c"># the PR report, locally</span>
+<span class="cmd">codeinarchitectureout</span> history <span class="k">--repo</span> .                      <span class="c"># across your semver tags</span>
+<span class="cmd">codeinarchitectureout</span> serve <span class="k">--repo</span> .                        <span class="c"># interactive viewer</span></pre>
 <pre data-pane="action"><span class="c"># .github/workflows/architecture.yml</span>
 <span class="k">name</span>: Architecture
 <span class="k">on</span>: [pull_request]
@@ -845,7 +845,7 @@
   <span class="k">contents</span>: read
   <span class="k">pull-requests</span>: write          <span class="c"># to post the comment</span>
 <span class="k">jobs</span>:
-  <span class="k">archilens</span>:
+  <span class="k">codeinarchitectureout</span>:
     <span class="k">runs-on</span>: ubuntu-latest
     <span class="k">steps</span>:
       - <span class="k">uses</span>: actions/checkout@v7
@@ -856,13 +856,13 @@
           <span class="c"># optional AI review, billed to your own key:</span>
           <span class="k">enable-ai</span>: <span class="s">"true"</span>
           <span class="k">anthropic-api-key</span>: ${{ secrets.ANTHROPIC_API_KEY }}</pre>
-<pre data-pane="mcp"><span class="cmd">pip install</span> <span class="s">"archilens[mcp]"</span>
+<pre data-pane="mcp"><span class="cmd">pip install</span> <span class="s">"codeinarchitectureout[mcp]"</span>
 
 <span class="c"># Claude Code (stdio)</span>
-<span class="cmd">claude mcp add</span> archilens -- codeinarchitectureout serve-mcp <span class="k">--repo</span> /path/to/repo
+<span class="cmd">claude mcp add</span> codeinarchitectureout -- codeinarchitectureout serve-mcp <span class="k">--repo</span> /path/to/repo
 
 <span class="c"># or an HTTP/SSE endpoint for other clients (binds to 127.0.0.1)</span>
-<span class="cmd">archilens</span> serve-mcp <span class="k">--repo</span> /path/to/repo <span class="k">--transport</span> sse <span class="k">--port</span> 8766
+<span class="cmd">codeinarchitectureout</span> serve-mcp <span class="k">--repo</span> /path/to/repo <span class="k">--transport</span> sse <span class="k">--port</span> 8766
 
 <span class="c"># tools: get_architecture_context · get_module_context</span>
 <span class="c">#        check_dependency_allowed · find_capability_owner</span></pre>
@@ -1021,17 +1021,17 @@
     ['out', '  Stage 3: Analyzing dependencies...'],
     ['out', '    Built graph: <span class="t-hi">55</span> nodes, <span class="t-hi">39</span> edges'],
     ['out', '  Stage 4: AI-powered analysis...'],
-    ['out', '    Inferring process flows from <span class="t-hi">3</span> detected entry points: archilens/cli.py, archilens/mcp/server.py, archilens/viewer/app.py'],
+    ['out', '    Inferring process flows from <span class="t-hi">3</span> detected entry points: codeinarchitectureout/cli.py, codeinarchitectureout/mcp/server.py, codeinarchitectureout/viewer/app.py'],
     ['out', '    Inferred flow: <span class="t-ai">Analyze Repository CLI Flow</span> (11 steps)'],
     ['out', '    Inferred flow: <span class="t-ai">MCP Tool Invocation Flow</span> (11 steps)'],
     ['out', '    Inferred flow: <span class="t-ai">Interactive Architecture Viewer Request Flow</span> (13 steps)'],
     ['out', '    Summarized <span class="t-hi">12</span> modules'],
     ['out', '    Detected patterns: <span class="t-ai">layered</span>, <span class="t-ai">factory</span>'],
     ['out', '    AI usage: 9 requests: 17,503 input and 1,879 output tokens <span class="t-dim">(7 more from cache)</span>'],
-    ['out', '<span class="t-ok">OK</span> Generated <span class="t-hi">11</span> diagrams in .archilens/diagrams'],
+    ['out', '<span class="t-ok">OK</span> Generated <span class="t-hi">11</span> diagrams in .codeinarchitectureout/diagrams'],
     ['out', '  <span class="t-dim">-> L0_system_context.md  L1_module_architecture.md  L2_analyzers_components.md …</span>'],
     ['out', '  <span class="t-dim">-> L3_mcp_tool_invocation_flow.md  L3_analyze_repository_cli_flow.md …</span>'],
-    ['cmd', '<span class="t-prompt">$</span> <span class="t-cmd">archilens check</span> <span class="t-flag">--repo</span> <span class="t-arg">.</span>'],
+    ['cmd', '<span class="t-prompt">$</span> <span class="t-cmd">codeinarchitectureout check</span> <span class="t-flag">--repo</span> <span class="t-arg">.</span>'],
     ['out', '<span class="t-ok">No rule violations</span> (7 rule(s) checked).'],
   ];
   const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -1095,83 +1095,83 @@
 `flowchart LR
     classDef module fill:#1168bd,stroke:#5aa0e6,color:#fff
     subgraph Core["Core"]
-        module_archilens["CodeInArchitectureOut<br/><small>Top-level CodeInArchitectureOut package whose CLI entry point exposes…</small>"]:::module
-        module_archilens_config["Config<br/><small>Defines typed configuration dataclasses for CodeInArchitectureOut…</small>"]:::module
-        module_archilens_engine["Engine<br/><small>Orchestrates the end-to-end CodeInArchitectureOut workflow by…</small>"]:::module
-        module_archilens_models["Models<br/><small>Defines the core Pydantic data models and enums for…</small>"]:::module
-        module_archilens_rules["Rules<br/><small>Evaluates configured CI architecture rules against an…</small>"]:::module
-        module_archilens_utils["Utils<br/><small>Provides shared helper utilities for the archilens…</small>"]:::module
+        module_codeinarchitectureout["CodeInArchitectureOut<br/><small>Top-level CodeInArchitectureOut package whose CLI entry point exposes…</small>"]:::module
+        module_codeinarchitectureout_config["Config<br/><small>Defines typed configuration dataclasses for CodeInArchitectureOut…</small>"]:::module
+        module_codeinarchitectureout_engine["Engine<br/><small>Orchestrates the end-to-end CodeInArchitectureOut workflow by…</small>"]:::module
+        module_codeinarchitectureout_models["Models<br/><small>Defines the core Pydantic data models and enums for…</small>"]:::module
+        module_codeinarchitectureout_rules["Rules<br/><small>Evaluates configured CI architecture rules against an…</small>"]:::module
+        module_codeinarchitectureout_utils["Utils<br/><small>Provides shared helper utilities for the codeinarchitectureout…</small>"]:::module
     end
     subgraph Static_Analysis["Static Analysis"]
-        module_archilens_analyzers["Analyzers<br/><small>Performs static analysis of source repositories by…</small>"]:::module
+        module_codeinarchitectureout_analyzers["Analyzers<br/><small>Performs static analysis of source repositories by…</small>"]:::module
     end
     subgraph Diagram_Generation["Diagram Generation"]
-        module_archilens_generators["Generators<br/><small>Renders architecture snapshots, process flows, and…</small>"]:::module
+        module_codeinarchitectureout_generators["Generators<br/><small>Renders architecture snapshots, process flows, and…</small>"]:::module
     end
     subgraph AI_Enrichment["AI Enrichment"]
-        module_archilens_ai["Ai<br/><small>Provides an LLM client with structured tool-based output…</small>"]:::module
+        module_codeinarchitectureout_ai["Ai<br/><small>Provides an LLM client with structured tool-based output…</small>"]:::module
     end
     subgraph Integrations["Integrations"]
-        module_archilens_mcp["Mcp<br/><small>Exposes an MCP (Model Context Protocol) server that serves…</small>"]:::module
-        module_archilens_viewer["Viewer<br/><small>Provides a Flask web application that serves interactive…</small>"]:::module
+        module_codeinarchitectureout_mcp["Mcp<br/><small>Exposes an MCP (Model Context Protocol) server that serves…</small>"]:::module
+        module_codeinarchitectureout_viewer["Viewer<br/><small>Provides a Flask web application that serves interactive…</small>"]:::module
     end
     module_scripts["Scripts<br/><small>321 LOC</small>"]:::module
-    module_archilens --> module_archilens_analyzers
-    module_archilens --> module_archilens_config
-    module_archilens --> module_archilens_engine
-    module_archilens --> module_archilens_generators
-    module_archilens --> module_archilens_mcp
-    module_archilens --> module_archilens_models
-    module_archilens --> module_archilens_rules
-    module_archilens --> module_archilens_viewer
-    module_archilens_ai --> module_archilens_config
-    module_archilens_ai --> module_archilens_models
-    module_archilens_analyzers --> module_archilens_config
-    module_archilens_analyzers --> module_archilens_models
-    module_archilens_analyzers --> module_archilens_rules
-    module_archilens_engine --> module_archilens_ai
-    module_archilens_engine --> module_archilens_analyzers
-    module_archilens_engine --> module_archilens_config
-    module_archilens_engine --> module_archilens_generators
-    module_archilens_engine --> module_archilens_models
-    module_archilens_engine --> module_archilens_utils
-    module_archilens_generators --> module_archilens_config
-    module_archilens_generators --> module_archilens_models
-    module_archilens_mcp --> module_archilens_config
-    module_archilens_mcp --> module_archilens_engine
-    module_archilens_mcp --> module_archilens_models
-    module_archilens_mcp --> module_archilens_rules
-    module_archilens_rules --> module_archilens_config
-    module_archilens_rules --> module_archilens_models
-    module_archilens_rules --> module_archilens_utils
-    module_archilens_viewer --> module_archilens_config
-    module_archilens_viewer --> module_archilens_engine
-    module_archilens_viewer --> module_archilens_generators
-    module_archilens_viewer --> module_archilens_models
-    module_scripts --> module_archilens_config
-    module_scripts --> module_archilens_engine
-    module_scripts --> module_archilens_generators
-    module_scripts --> module_archilens_models
+    module_codeinarchitectureout --> module_codeinarchitectureout_analyzers
+    module_codeinarchitectureout --> module_codeinarchitectureout_config
+    module_codeinarchitectureout --> module_codeinarchitectureout_engine
+    module_codeinarchitectureout --> module_codeinarchitectureout_generators
+    module_codeinarchitectureout --> module_codeinarchitectureout_mcp
+    module_codeinarchitectureout --> module_codeinarchitectureout_models
+    module_codeinarchitectureout --> module_codeinarchitectureout_rules
+    module_codeinarchitectureout --> module_codeinarchitectureout_viewer
+    module_codeinarchitectureout_ai --> module_codeinarchitectureout_config
+    module_codeinarchitectureout_ai --> module_codeinarchitectureout_models
+    module_codeinarchitectureout_analyzers --> module_codeinarchitectureout_config
+    module_codeinarchitectureout_analyzers --> module_codeinarchitectureout_models
+    module_codeinarchitectureout_analyzers --> module_codeinarchitectureout_rules
+    module_codeinarchitectureout_engine --> module_codeinarchitectureout_ai
+    module_codeinarchitectureout_engine --> module_codeinarchitectureout_analyzers
+    module_codeinarchitectureout_engine --> module_codeinarchitectureout_config
+    module_codeinarchitectureout_engine --> module_codeinarchitectureout_generators
+    module_codeinarchitectureout_engine --> module_codeinarchitectureout_models
+    module_codeinarchitectureout_engine --> module_codeinarchitectureout_utils
+    module_codeinarchitectureout_generators --> module_codeinarchitectureout_config
+    module_codeinarchitectureout_generators --> module_codeinarchitectureout_models
+    module_codeinarchitectureout_mcp --> module_codeinarchitectureout_config
+    module_codeinarchitectureout_mcp --> module_codeinarchitectureout_engine
+    module_codeinarchitectureout_mcp --> module_codeinarchitectureout_models
+    module_codeinarchitectureout_mcp --> module_codeinarchitectureout_rules
+    module_codeinarchitectureout_rules --> module_codeinarchitectureout_config
+    module_codeinarchitectureout_rules --> module_codeinarchitectureout_models
+    module_codeinarchitectureout_rules --> module_codeinarchitectureout_utils
+    module_codeinarchitectureout_viewer --> module_codeinarchitectureout_config
+    module_codeinarchitectureout_viewer --> module_codeinarchitectureout_engine
+    module_codeinarchitectureout_viewer --> module_codeinarchitectureout_generators
+    module_codeinarchitectureout_viewer --> module_codeinarchitectureout_models
+    module_scripts --> module_codeinarchitectureout_config
+    module_scripts --> module_codeinarchitectureout_engine
+    module_scripts --> module_codeinarchitectureout_generators
+    module_scripts --> module_codeinarchitectureout_models
     linkStyle 1,2,3,5,6,7,8,9,12,15,16,17,18,21,22,24,25,26,27,28,29,30,31,32,33,34,35 stroke-width:1px
     linkStyle 4,13,14,19,23 stroke-width:2.5px
     linkStyle 10,11 stroke-width:3px
     linkStyle 0,20 stroke-width:4px`,
 `classDiagram
     class C0["DiagramGenerator"] {
-        +archilens/generators/base.py
+        +codeinarchitectureout/generators/base.py
     }
     class C1["D2Generator"] {
-        +archilens/generators/d2.py
+        +codeinarchitectureout/generators/d2.py
     }
     class C2["MermaidGenerator"] {
-        +archilens/generators/mermaid.py
+        +codeinarchitectureout/generators/mermaid.py
     }
     class C3["PlantUMLGenerator"] {
-        +archilens/generators/plantuml.py
+        +codeinarchitectureout/generators/plantuml.py
     }
     class C4["base.py"] {
         <<functions>>
-        +archilens/generators/base.py
+        +codeinarchitectureout/generators/base.py
         10 functions, 8 listed
         +select_l1_edges()
         +stroke_width()
@@ -1184,12 +1184,12 @@
     }
     class C5["diff_report.py"] {
         <<functions>>
-        +archilens/generators/diff_report.py
+        +codeinarchitectureout/generators/diff_report.py
         +format_diff_as_markdown()
     }
     class C6["mermaid.py"] {
         <<functions>>
-        +archilens/generators/mermaid.py
+        +codeinarchitectureout/generators/mermaid.py
         +generate_all_diagrams()
         +generate_system_context()
         +generate_module_architecture()
@@ -1226,7 +1226,7 @@
     p1->>p1: Return in-memory snapshot
     end
     alt key changed or no snapshot
-    p1->>p4: load_config (.archilens.yml)
+    p1->>p4: load_config (.codeinarchitectureout.yml)
     end
     alt worktree clean
     p1->>p5: load_snapshot from disk cache
@@ -1271,7 +1271,7 @@
     steps.forEach(s => sio.observe(s));
   }
   async function renderDiagrams() {
-    if (!window.mermaid) { views.forEach(v => v.innerHTML = '<div class="fallback">Diagram library did not load. The same diagrams are in the repository under <code>.archilens/diagrams</code>.</div>'); return; }
+    if (!window.mermaid) { views.forEach(v => v.innerHTML = '<div class="fallback">Diagram library did not load. The same diagrams are in the repository under <code>.codeinarchitectureout/diagrams</code>.</div>'); return; }
     mermaid.initialize({
       startOnLoad: false, theme: 'base',
       themeVariables: {
