@@ -605,8 +605,7 @@ def register_github_routes(app: Flask, use_ai: bool = False) -> None:
                         "modules": modules,
                         "stats": {
                             "modules": len(module_nodes),
-                            "files": getattr(snapshot, "total_files", None)
-                            or sum(len(getattr(n, "files", [])) for n in module_nodes),
+                            "files": len(getattr(snapshot, "nodes", [])) or len(module_nodes),
                         },
                     }
                 )
